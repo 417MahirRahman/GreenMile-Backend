@@ -47,8 +47,11 @@ const getChargingStatus = (current) => {
 
 
 // Only trusted internal simulation may supply a clock. Raw device requests use server time.
-export async function processBatteryReading({ batteryId, voltageValue, currentValue, temperatureValue, ratedCapacityMah, initialSoc }, { now = new Date(), simulated = false } = {}) {
-    return await prisma.$transaction(async (tx) => {
+// `db` lets the demo simulator run this same pipeline against an in-memory batch
+// that it then writes in one round trip; normal ingestion always uses a transaction.
+export async function processBatteryReading({ batteryId, voltageValue, currentValue, temperatureValue, ratedCapacityMah, initialSoc }, { now = new Date(), simulated = false, db } = {}) {
+    const run = db ? (work) => work(db) : (work) => prisma.$transaction(work);
+    return await run(async (tx) => {
       // ============================================
       // GET BATTERY STATE
       // ============================================

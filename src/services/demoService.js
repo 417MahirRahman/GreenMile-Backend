@@ -1,6 +1,7 @@
 import { prisma } from "../lib/prisma.js";
 import { processBatteryReading } from "./batteryProcessingService.js";
-import { runAutomaticSoHPrediction } from "./sohPredictionService.js";
+import { requestCyclePrediction } from "./sohPredictionService.js";
+import { checkAIHealth } from "./aiService.js";
 import { ApiError } from "../utils/validation.js";
 
 export const DEMO_BATTERY_PREFIX = "greenmile-demo:";
@@ -40,6 +41,69 @@ export async function ensureDemoVehicle(user) {
   return vehicle;
 }
 
+// Hosted SoH service may be asleep; give it time to boot once, then predict in parallel.
+const SOH_WAKE_TIMEOUT_MS = 75000;
+const SOH_PREDICT_TIMEOUT_MS = 30000;
+const SAMPLE_SECONDS = 30;
+const CYCLE_SECONDS = 270;
+
+const isDate = (value) => Object.prototype.toString.call(value) === "[object Date]";
+const copy = (value) => (value ? Object.fromEntries(Object.entries(value).map(([key, item]) => [key, isDate(item) ? new Date(item.getTime()) : Array.isArray(item) ? [...item] : item])) : value);
+const newId = () => globalThis.crypto?.randomUUID?.() ?? `demo-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+const STATE_FIELDS = ["estimatedSoc", "usedCapacityMah", "totalDischargedCapacityMah", "ratedCapacityMah", "lastCurrent", "lastTimestamp", "activeDischargeStartedAt", "completedDischargeCycles"];
+
+// In-memory stand-in for the Prisma calls processBatteryReading makes, so a whole demo
+// batch runs through the normal pipeline without one database round trip per reading.
+// Everything it records is written afterwards in a single transaction.
+function demoBatch({ state, latestCycleNumber, sessionReadings }) {
+  let current = copy(state);
+  const readings = [];
+  const cycles = [];
+  const known = [...sessionReadings];
+  const inRange = (row, where) => Object.entries(where).every(([key, value]) => {
+    const plain = (v) => (isDate(v) ? v.getTime() : v);
+    if (isDate(value) || typeof value !== "object" || value === null) return plain(row[key]) === plain(value);
+    const field = plain(row[key]);
+    const bound = plain;
+    return (!("gte" in value) || field >= bound(value.gte)) && (!("lt" in value) || field < bound(value.lt));
+  });
+  const db = {
+    batteryState: {
+      findUnique: async () => copy(current),
+      create: async ({ data }) => { current = { id: newId(), ...copy(data) }; return copy(current); },
+      update: async ({ data }) => { current = { ...current, ...copy(data) }; return copy(current); },
+    },
+    batteryReading: {
+      create: async ({ data }) => { const row = { id: newId(), ...copy(data) }; readings.push(row); known.push(row); return copy(row); },
+      findMany: async ({ where }) => known.filter((row) => inRange(row, where)).sort((a, b) => a.timestamp - b.timestamp).map(copy),
+    },
+    batteryCycleFeature: {
+      findFirst: async () => {
+        const last = cycles.at(-1)?.cycleNumber ?? latestCycleNumber;
+        return last === null || last === undefined ? null : { cycleNumber: last };
+      },
+      create: async ({ data }) => { const row = { id: newId(), ...copy(data) }; cycles.push(row); return copy(row); },
+    },
+  };
+  return { db, readings, cycles, state: () => copy(current) };
+}
+
+async function saveBatch(batteryId, previous, batch) {
+  const next = batch.state();
+  const fields = Object.fromEntries(STATE_FIELDS.map((key) => [key, next[key]]));
+  await prisma.$transaction(async (tx) => {
+    if (previous) {
+      // Optimistic check: another writer must not have moved this battery's clock meanwhile.
+      const { count } = await tx.batteryState.updateMany({ where: { batteryId, lastTimestamp: previous.lastTimestamp }, data: fields });
+      if (count !== 1) throw new ApiError(409, "The demo battery changed during simulation. Try again.");
+    } else {
+      await tx.batteryState.create({ data: { batteryId, ...fields } });
+    }
+    if (batch.readings.length) await tx.batteryReading.createMany({ data: batch.readings });
+    if (batch.cycles.length) await tx.batteryCycleFeature.createMany({ data: batch.cycles });
+  });
+}
+
 export async function simulateCycles(user, cycles = 1) {
   assertDemoAccess(user);
   if (!Number.isInteger(cycles) || cycles < 1 || cycles > 10) throw new ApiError(400, "cycles must be an integer from 1 to 10.");
@@ -47,24 +111,53 @@ export async function simulateCycles(user, cycles = 1) {
   if (simulations.has(batteryId)) throw new ApiError(409, "A simulation is already running for this demo battery.");
   simulations.add(batteryId);
   try {
-    const vehicle = await ensureDemoVehicle(user);
-    const state = await prisma.batteryState.findUnique({ where: { batteryId } });
+    // Start waking the SoH service now so it boots while the readings are prepared and saved.
+    const sohReady = checkAIHealth(SOH_WAKE_TIMEOUT_MS).then(() => true, () => false);
+    const [vehicle, state, latestCycle] = await Promise.all([
+      ensureDemoVehicle(user),
+      prisma.batteryState.findUnique({ where: { batteryId } }),
+      prisma.batteryCycleFeature.findFirst({ where: { batteryId }, orderBy: { cycleNumber: "desc" }, select: { cycleNumber: true } }),
+    ]);
     const end = Date.now();
-    const start = end - cycles * 270000;
+    const start = end - cycles * CYCLE_SECONDS * 1000;
     // Backfill isolated demo readings, never write future timestamps or move
     // existing battery time backwards. Subsequent batches require elapsed time.
     if (state?.lastTimestamp && new Date(state.lastTimestamp).getTime() >= start) throw new ApiError(409, "Not enough elapsed time for another chronological demo batch. Wait before simulating again.");
-    const results = [];
+    const sessionReadings = state?.activeDischargeStartedAt
+      ? await prisma.batteryReading.findMany({ where: { batteryId, timestamp: { gte: state.activeDischargeStartedAt } }, orderBy: { timestamp: "asc" } })
+      : [];
+    const batch = demoBatch({ state, latestCycleNumber: latestCycle?.cycleNumber ?? null, sessionReadings });
+    const completed = [];
     const priorCycles = Number(state?.completedDischargeCycles) || 0;
     for (let cycle = 0; cycle < cycles; cycle++) {
       let result;
       for (let sample = 0; sample <= 8; sample++) {
-        const now = new Date(start + cycle * 270000 + sample * 30000);
-        result = await processBatteryReading({ batteryId, ...demoSample(sample, priorCycles + cycle), ratedCapacityMah: 2000, initialSoc: 90 }, { now, simulated: true });
+        const now = new Date(start + (cycle * CYCLE_SECONDS + sample * SAMPLE_SECONDS) * 1000);
+        result = await processBatteryReading({ batteryId, ...demoSample(sample, priorCycles + cycle), ratedCapacityMah: 2000, initialSoc: 90 }, { now, simulated: true, db: batch.db });
       }
-      const automaticSoH = result.aiCycle.completedCycle ? await runAutomaticSoHPrediction(batteryId) : { triggered: false, readyForPrediction: false };
-      results.push({ cycleFeature: result.aiCycle.completedCycle, automaticSoH });
+      completed.push(result.aiCycle.completedCycle);
     }
+    await saveBatch(batteryId, state, batch);
+
+    // Readings are committed. One Ridge prediction per completed cycle, requested in parallel.
+    const awake = await sohReady;
+    const outcomes = await Promise.all(completed.map((cycle) => cycle
+      ? requestCyclePrediction(batteryId, cycle, awake ? SOH_PREDICT_TIMEOUT_MS : SOH_WAKE_TIMEOUT_MS).then((value) => ({ value }), () => ({ error: true }))
+      : null));
+    // Increasing timestamps keep "latest SoH" equal to the newest cycle's prediction.
+    const base = Date.now() - outcomes.length;
+    const rows = outcomes.map((outcome, index) => outcome?.value ? { id: newId(), ...outcome.value.data, predictionTime: new Date(base + index) } : null);
+    const saved = rows.filter(Boolean);
+    let saveFailed = false;
+    if (saved.length) await prisma.aIPrediction.createMany({ data: saved }).catch(() => { saveFailed = true; });
+    const results = completed.map((cycle, index) => {
+      const outcome = outcomes[index];
+      let automaticSoH;
+      if (!cycle) automaticSoH = { triggered: false, readyForPrediction: false };
+      else if (!outcome?.value || saveFailed) automaticSoH = { triggered: false, readyForPrediction: false, error: "SoH prediction unavailable; battery reading remains saved." };
+      else automaticSoH = { triggered: true, readyForPrediction: true, cycleUsed: cycle.cycleNumber, prediction: outcome.value.prediction, savedPrediction: rows[index] };
+      return { cycleFeature: cycle, automaticSoH };
+    });
     return { simulation: true, telemetryModel: "nasa-like-2A-discharge", vehicle, readingsGenerated: cycles * 9, cyclesCompleted: results.filter((result) => result.cycleFeature).length, results };
   } finally { simulations.delete(batteryId); }
 }

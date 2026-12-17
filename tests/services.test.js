@@ -114,3 +114,48 @@ test("JS Ridge reference used by tests matches the exported model file", async (
   const served = JSON.parse(await readFile(new URL("./fixtures/greenmile_ridge_soh.json", import.meta.url), "utf8"));
   assert.deepEqual(plain(RIDGE_MODEL), served);
 });
+test("batched demo writes exactly what per-reading ingestion would, continues across batches, and predicts in parallel", async () => {
+  const clock = { now: Date.parse("2026-01-01") };
+  const strip = (rows) => plain(rows).map(({ id, ...row }) => row);
+  // Reference: the same samples sent one by one through the normal transactional pipeline.
+  const reference = memoryDatabase(clock);
+  const { processBatteryReading } = await loadModule("src/services/batteryProcessingService.js", { prisma: reference.prisma, clock });
+  const batteryId = "greenmile-demo:guest";
+  const { demoSample } = await loadModule("src/services/demoService.js", { prisma: {} });
+  const run = async (startMs, cycles, prior) => {
+    for (let cycle = 0; cycle < cycles; cycle++) for (let sample = 0; sample <= 8; sample++) {
+      await processBatteryReading({ batteryId, ...demoSample(sample, prior + cycle), ratedCapacityMah: 2000, initialSoc: 90 }, { now: new Date(startMs + (cycle * 270 + sample * 30) * 1000), simulated: true });
+    }
+  };
+  let inFlight = 0, peak = 0;
+  const slowAI = { ...ridgeAI, predictSoH: async (input) => { inFlight++; peak = Math.max(peak, inFlight); await new Promise((done) => setTimeout(done, 20)); inFlight--; return ridgeAI.predictSoH(input); } };
+  const { prisma, store } = memoryDatabase(clock);
+  const { simulateCycles } = await loadModule("src/services/demoService.js", { prisma, clock, ai: slowAI });
+  const guest = { id: "guest", role: "GUEST" };
+  await simulateCycles(guest, 3); await run(clock.now - 3 * 270000, 3, 0);
+  clock.now += 3 * 270000 + 1000;
+  const second = await simulateCycles(guest, 2); await run(clock.now - 2 * 270000, 2, 3);
+  assert.equal(peak, 3);
+  assert.deepEqual(plain(second.results.map((result) => result.cycleFeature.cycleNumber)), [3, 4]);
+  assert.deepEqual(strip(store.readings).map(({ timestamp, ...row }) => row), strip(reference.store.readings).map(({ timestamp, ...row }) => row));
+  assert.deepEqual(store.readings.map((row) => +row.timestamp), reference.store.readings.map((row) => +row.timestamp));
+  assert.deepEqual(strip(store.features), strip(reference.store.features));
+  const { id, timestamp, ...state } = plain(store.states[0]);
+  const { id: _id, timestamp: _t, ...expectedState } = plain(reference.store.states[0]);
+  assert.deepEqual(state, expectedState);
+  // Latest saved prediction belongs to the newest cycle.
+  const latest = [...store.predictions].sort((a, b) => b.predictionTime - a.predictionTime)[0];
+  const { toModelFeatures } = await loadModule("src/services/sohPredictionService.js", { prisma: {} });
+  assert.equal(latest.soh, (await ridgeAI.predictSoH({ batteryId, features: toModelFeatures(store.features.at(-1)) })).predictedSoH);
+});
+test("demo keeps readings when the SoH service is down and reports the failure", async () => {
+  const clock = { now: Date.parse("2026-01-01") };
+  const { prisma, store } = memoryDatabase(clock);
+  const downAI = { checkAIHealth: async () => { throw new Error("down"); }, predictSoH: async () => { throw new Error("down"); } };
+  const { simulateCycles } = await loadModule("src/services/demoService.js", { prisma, clock, ai: downAI });
+  const result = await simulateCycles({ id: "guest", role: "GUEST" }, 2);
+  assert.equal(store.readings.length, 18);
+  assert.equal(store.features.length, 2);
+  assert.equal(store.predictions.length, 0);
+  assert.ok(result.results.every((entry) => entry.automaticSoH.error));
+});

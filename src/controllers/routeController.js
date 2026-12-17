@@ -2,6 +2,7 @@ import { isIdentifier, isFiniteValue, isPositiveValue, sendError } from "../util
 import { prisma } from "../lib/prisma.js";
 import { optimizeRoutes, clamp, TIME_WEIGHT, ENERGY_WEIGHT, BATTERY_WEIGHT } from "../services/routeOptimizationService.js";
 import { getGoogleRoutes } from "../services/googleRoutesService.js";
+import { isValidPrediction } from "../services/sohPredictionService.js";
 
 export const calculateRoutes = async (req, res) => {
   try {
@@ -107,7 +108,9 @@ export const calculateRoutes = async (req, res) => {
 
     const realSoc = clamp(Number(batteryState.estimatedSoc), 0, 100);
 
-    const realSoh = latestPrediction
+    // Report Section 3.13: use the latest valid SoH, clamped to 0.1-1.0.
+    // No prediction, or a latest prediction flagged out of training range, falls back to 1.0.
+    const realSoh = isValidPrediction(latestPrediction)
       ? clamp(Number(latestPrediction.soh), 0.1, 1)
       : 1;
 

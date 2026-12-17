@@ -6,14 +6,17 @@ export const isIdentifier = (value) => typeof value === "string" && value.length
 export const isFiniteValue = (value) => (typeof value === "number" || (typeof value === "string" && value.trim() !== "")) && Number.isFinite(Number(value));
 export const isPositiveValue = (value) => isFiniteValue(value) && Number(value) > 0;
 
-export const AI_FEATURES = ["cycle_input_raw", "voltage_mean_v", "voltage_min_v", "current_abs_mean_a", "temperature_mean_c", "temperature_max_c", "discharge_duration_s"];
-export function validateAIRecords(records) {
-  if (!Array.isArray(records) || records.length !== 10) throw new ApiError(400, "Exactly 10 cycle-level records are required for SoH prediction");
-  if (records.some((record) => !record || AI_FEATURES.some((field) => !isFiniteValue(record[field])))) throw new ApiError(400, "Each AI record must contain the seven finite numeric features");
+// Five physical features of one completed discharge cycle (Ridge SoH model, report Table 3.2).
+export const AI_FEATURES = ["voltage_mean_v", "voltage_min_v", "current_abs_mean_a", "temperature_mean_c", "temperature_max_c"];
+export function validateAIFeatures(features) {
+  if (!features || typeof features !== "object" || Array.isArray(features)) throw new ApiError(400, "features must be an object with the five cycle features");
+  const missing = AI_FEATURES.filter((field) => !isFiniteValue(features[field]));
+  if (missing.length) throw new ApiError(400, "features must contain the five finite numeric cycle features", { required: AI_FEATURES, invalid: missing });
 }
 export function validateSoH(prediction, batteryId) {
   if (!prediction || !isFiniteValue(prediction.predictedSoH) || Number(prediction.predictedSoH) < 0 || Number(prediction.predictedSoH) > 1) throw new ApiError(502, "FastAPI returned an invalid fractional SoH value");
   if (prediction.batteryId !== undefined && prediction.batteryId !== batteryId) throw new ApiError(502, "FastAPI returned a different battery identity");
+  if (prediction.outOfTrainingRange !== undefined && !Array.isArray(prediction.outOfTrainingRange)) throw new ApiError(502, "FastAPI returned an invalid range flag");
   return Number(prediction.predictedSoH);
 }
 export function sendError(res, error, fallback, fallbackStatus = 500) {

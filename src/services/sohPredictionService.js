@@ -1,34 +1,40 @@
 import { prisma } from "../lib/prisma.js";
 import { predictSoH } from "./aiService.js";
-import { validateAIRecords, validateSoH } from "../utils/validation.js";
+import { validateAIFeatures, validateSoH } from "../utils/validation.js";
+
+// The Ridge model needs one completed discharge cycle (report Section 3.12).
+export const REQUIRED_CYCLES = 1;
+
+export const toModelFeatures = (cycle) => ({
+  voltage_mean_v: Number(cycle.voltageMeanV),
+  voltage_min_v: Number(cycle.voltageMinV),
+  current_abs_mean_a: Number(cycle.currentAbsMeanA),
+  temperature_mean_c: Number(cycle.temperatureMeanC),
+  temperature_max_c: Number(cycle.temperatureMaxC),
+});
 
 export async function predictFromCycleFeatures(batteryId) {
-  const cycleFeatures = await prisma.batteryCycleFeature.findMany({ where: { batteryId }, orderBy: { cycleNumber: "desc" }, take: 10 });
-  if (cycleFeatures.length < 10) return { readyForPrediction: false, availableCycles: cycleFeatures.length, requiredCycles: 10, remainingCycles: 10 - cycleFeatures.length };
-  cycleFeatures.reverse();
-  const records = cycleFeatures.map((cycle) => ({
-    cycle_input_raw: Number(cycle.cycleInputRaw),
-    voltage_mean_v: Number(cycle.voltageMeanV),
-    voltage_min_v: Number(cycle.voltageMinV),
-    current_abs_mean_a: Number(cycle.currentAbsMeanA),
-    temperature_mean_c: Number(cycle.temperatureMeanC),
-    temperature_max_c: Number(cycle.temperatureMaxC),
-    discharge_duration_s: Number(cycle.dischargeDurationS),
-  }));
-  validateAIRecords(records);
-  const prediction = await predictSoH({ batteryId, records });
+  const latestCycle = await prisma.batteryCycleFeature.findFirst({ where: { batteryId }, orderBy: { cycleNumber: "desc" } });
+  if (!latestCycle) return { readyForPrediction: false, availableCycles: 0, requiredCycles: REQUIRED_CYCLES, remainingCycles: REQUIRED_CYCLES };
+  const features = toModelFeatures(latestCycle);
+  validateAIFeatures(features);
+  const prediction = await predictSoH({ batteryId, features });
   const sohValue = validateSoH(prediction, batteryId);
-  const savedPrediction = await prisma.aIPrediction.create({ data: { batteryId, soh: sohValue, futureDegradation: null, predictionTime: new Date() } });
-  return { readyForPrediction: true, cyclesUsed: cycleFeatures.map((cycle) => cycle.cycleNumber), records, prediction, savedPrediction };
+  const outOfTrainingRange = prediction.outOfTrainingRange || [];
+  const savedPrediction = await prisma.aIPrediction.create({ data: { batteryId, soh: sohValue, futureDegradation: null, outOfTrainingRange, modelVersion: prediction.modelVersion ?? null, predictionTime: new Date() } });
+  return { readyForPrediction: true, cycleUsed: latestCycle.cycleNumber, features, prediction, savedPrediction };
 }
 
 export async function runAutomaticSoHPrediction(batteryId) {
   try {
     const result = await predictFromCycleFeatures(batteryId);
     if (!result.readyForPrediction) return { triggered: false, ...result, message: `Need ${result.remainingCycles} more completed cycle(s) for SoH prediction` };
-    return { triggered: true, readyForPrediction: true, cyclesUsed: result.cyclesUsed, prediction: result.prediction, savedPrediction: result.savedPrediction };
+    return { triggered: true, readyForPrediction: true, cycleUsed: result.cycleUsed, prediction: result.prediction, savedPrediction: result.savedPrediction };
   } catch {
     // Reading/state transaction already committed. Do not suggest retrying ingestion.
     return { triggered: false, readyForPrediction: false, error: "SoH prediction unavailable; battery reading remains saved." };
   }
 }
+
+// A prediction is a valid SoH only if no input was outside the training range.
+export const isValidPrediction = (prediction) => Boolean(prediction) && (!Array.isArray(prediction.outOfTrainingRange) || prediction.outOfTrainingRange.length === 0);

@@ -1,6 +1,7 @@
 import { requireAuth } from "../middleware/authMiddleware.js";
 import { requireBatteryOwnership } from "../middleware/batteryOwnershipMiddleware.js";
 import { requireResearchPermission } from "../middleware/validationMiddleware.js";
+import { requireDeviceKey } from "../middleware/deviceAuthMiddleware.js";
 import express from "express";
 
 import {
@@ -16,9 +17,12 @@ import {
 
 const router = express.Router();
 
-// Device trust boundary: unchanged until device provisioning/authentication is defined.
+// ESP32 device path. Protected by X-Device-Key when DEVICE_API_KEY is set.
+// Lets the device check Wi-Fi, TLS and its key before sending readings.
+router.get("/device-ping", requireDeviceKey, (req, res) => res.json({ success: true, message: "GreenMile backend reachable", serverTime: new Date().toISOString() }));
+
 // Save battery reading
-router.post("/readings", createBatteryReading);
+router.post("/readings", requireDeviceKey, createBatteryReading);
 
 // Get latest battery reading
 router.get("/latest", requireAuth, requireBatteryOwnership(), getLatestBatteryReading);

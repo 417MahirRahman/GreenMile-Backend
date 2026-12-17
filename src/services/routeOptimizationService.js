@@ -2,22 +2,31 @@
 // EV / ROUTE CONFIGURATION
 // ======================================================
 
-const AUXILIARY_POWER_W = Number(process.env.EV_AUXILIARY_POWER_W) || 200;
+// Reads a numeric setting. An explicit 0 is respected (the old `Number(x) || d`
+// silently replaced 0 with the default, e.g. EV_AUXILIARY_POWER_W=0 gave 200 W).
+const envNumber = (name, fallback) => {
+  const raw = process.env[name];
+  if (raw === undefined || String(raw).trim() === "") return fallback;
+  const value = Number(raw);
+  return Number.isFinite(value) && value >= 0 ? value : fallback;
+};
+
+const AUXILIARY_POWER_W = envNumber("EV_AUXILIARY_POWER_W", 200);
 
 const EV_BATTERY_CAPACITY_KWH =
-  Number(process.env.EV_BATTERY_CAPACITY_KWH) || 15;
+  envNumber("EV_BATTERY_CAPACITY_KWH", 15) || 15;
 
-const EV_MIN_RESERVE_SOC = Number(process.env.EV_MIN_RESERVE_SOC) || 20;
+const EV_MIN_RESERVE_SOC = envNumber("EV_MIN_RESERVE_SOC", 20);
 
 // ======================================================
 // GREENMILE ROUTE WEIGHTS
 // ======================================================
 
-const TIME_WEIGHT = Number(process.env.ROUTE_TIME_WEIGHT) || 0.3;
+const TIME_WEIGHT = envNumber("ROUTE_TIME_WEIGHT", 0.3);
 
-const ENERGY_WEIGHT = Number(process.env.ROUTE_ENERGY_WEIGHT) || 0.3;
+const ENERGY_WEIGHT = envNumber("ROUTE_ENERGY_WEIGHT", 0.3);
 
-const BATTERY_WEIGHT = Number(process.env.ROUTE_BATTERY_WEIGHT) || 0.4;
+const BATTERY_WEIGHT = envNumber("ROUTE_BATTERY_WEIGHT", 0.4);
 
 // ======================================================
 // BATTERY STRESS COMPONENT WEIGHTS

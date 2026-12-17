@@ -22,13 +22,21 @@ The VM-based test harness requires `--experimental-vm-modules`, already included
 
 Frozen response fixtures were captured before production refactoring. They cover energy speed bands, traffic stress, relative normalization, battery stress, scoring, feasibility, recommendation tiers, ties and missing-SoH fallback. Battery fixtures cover initialization, positive/negative/idle currents, integration, EFC, energy, long gaps and completed cycle features. Do not regenerate these expectations to conceal a regression.
 
-Route calculation order, constants, rounding, clamps, penalties, reserve/recommendation rules, SoC/EFC math, discharge sessions, ten-cycle chronological sequence and seven LSTM fields remain unchanged. Normal route capacity comes from the authenticated user's resolved vehicle. The global capacity remains a default for direct service/research calls, never a fallback for invalid normal vehicle capacity.
+Route calculation order, constants, rounding, clamps, penalties, reserve/recommendation rules, SoC/EFC math and discharge sessions remain unchanged. Numeric route settings now honour an explicit 0 (previously `EV_AUXILIARY_POWER_W=0` silently became 200 W).
+
+## SoH model (Ridge regression)
+
+SoH comes from the GreenMile-SoH-API FastAPI service (`AI_SERVICE_URL`), which serves the Ridge regression model selected in the report (Sections 3.9 to 3.12). After every completed discharge session the backend sends the five physical features of that **one** cycle (`voltage_mean_v`, `voltage_min_v`, `current_abs_mean_a`, `temperature_mean_c`, `temperature_max_c`) as `{ batteryId, features }` to `POST /predict/soh`. SoH is therefore available after the first completed session. Cycle number and duration are still stored for the dashboard but are not model inputs.
+
+The service returns `outOfTrainingRange`. Predictions are stored with that list (`AIPrediction.outOfTrainingRange`, migration `20261217220000_add_soh_range_flag`). `GET /api/ai/soh/latest` adds `valid` and `displaySoHPercent` (null when flagged). Routing uses the latest prediction only if it is valid; otherwise it falls back to SoH 1.0. `POST /api/ai/soh` (research only) now takes `{ batteryId, features }`.
+
+`scripts/routeSensitivity.js` recomputes report Tables 5.7 to 5.10 with the real `optimizeRoutes()` on the fixture routes. Normal route capacity comes from the authenticated user's resolved vehicle. The global capacity remains a default for direct service/research calls, never a fallback for invalid normal vehicle capacity.
 
 ## User-facing authorization
 
 Send `Authorization: Bearer <Firebase ID token>` to auth, vehicle, battery reads, cycle-feature reads, AI latest/auto and route endpoints. Call `GET /api/auth/me` to create/load the Prisma profile first. Battery operations resolve the vehicle and require its `userId` to match the authenticated profile. Missing and foreign batteries both return 404.
 
-`POST /api/battery/readings` intentionally retains the existing unauthenticated ESP32 device path. It remains a separate, incomplete production trust boundary. Do not expose it publicly until device authentication/provisioning and appropriate access controls are defined. A caller-supplied timestamp is ignored; normal ingestion uses server time.
+`POST /api/battery/readings` is the ESP32 device path. When `DEVICE_API_KEY` is set on the server, the device must send it in the `X-Device-Key` header (401 otherwise); when unset the endpoint stays open as before. `GET /api/battery/device-ping` lets the device check Wi-Fi, HTTPS and its key. A working ESP32 sketch is in `firmware/greenmile_esp32_uploader/` (HTTPS via WiFiClientSecure, JSON content type, 30 s interval). The batteryId must belong to an existing vehicle. A caller-supplied timestamp is ignored; normal ingestion uses server time. A shared key is still not per-device provisioning.
 
 Public `/` and `/api/ai/health` remain available. `POST /api/users` now returns 410 directing callers to Firebase; database password registration is not restored. The legacy route file was retained.
 
@@ -61,11 +69,11 @@ The current schema supports isolation without migrations. These authenticated en
 |---|---|---|
 | `POST /api/demo/vehicle` | `{}` | Idempotently creates/returns the caller's dedicated demo vehicle. |
 | `POST /api/demo/simulate-cycle` | `{ "cycles": 1 }` | Creates the demo vehicle if needed and processes one discharge session. |
-| `POST /api/demo/simulate-cycle` | `{ "cycles": 10 }` | Optional bounded ten-session batch for AI demonstration. |
+| `POST /api/demo/simulate-cycle` | `{ "cycles": 10 }` | Optional bounded ten-session batch, showing SoH falling over cycles. |
 
 The target is derived from the authenticated profile: `greenmile-demo:<Prisma user ID>`. Ordinary vehicle creation cannot claim this reserved prefix. Caller-supplied `batteryId`, `vehicleId` or `userId` is rejected. Even ADMIN simulation is confined to that administrator's own dedicated demo vehicle.
 
-Each session produces eight negative-current readings and a final idle reading, at 30-second intervals, with gradually falling voltage and slightly changing temperature. These are clearly labeled **illustrative cell telemetry**, not a calibrated 15 kWh pack model or trained-model validation dataset. A demo vehicle uses the existing 15 kWh prototype capacity; illustrative cell integration initializes at 2,000 mAh and 90% SoC. Completed discharge sessions are not asserted to be full EFCs.
+Each session produces eight readings at about 2 A discharge and a final idle reading, at 30-second intervals, with NASA-like voltage and temperature inside the Ridge model's training range, so the demo yields a valid SoH. Later demo cycles lower voltage and raise temperature slightly, so demo SoH falls gradually (about 0.99 to 0.84, capped). This is still simulated telemetry, not a calibrated 15 kWh pack model. A demo vehicle uses the existing 15 kWh prototype capacity; illustrative cell integration initializes at 2,000 mAh and 90% SoC. Completed discharge sessions are not asserted to be full EFCs.
 
 The simulator calls `processBatteryReading` for every reading and the same automatic SoH service after completed sessions. It never inserts cycle features or predictions directly. AI persistence occurs only after the existing upstream model returns a valid result. AI unavailability leaves successfully processed readings/features saved and reports prediction unavailability.
 
@@ -75,7 +83,7 @@ No demo vehicle/data was created in the actual configured database. The new endp
 
 ## Validation and upstream safety
 
-Identifiers must be non-empty strings; numbers must be finite, with valid coordinates and positive capacities. Cycle-feature query limits are integers from 1 to 100. AI inputs retain exactly ten records with seven finite numeric features; model output must be fractional SoH in [0, 1]. An upstream battery identity, if returned, must match the request.
+Identifiers must be non-empty strings; numbers must be finite, with valid coordinates and positive capacities. Cycle-feature query limits are integers from 1 to 100. AI input is one object with the five finite numeric features; model output must be fractional SoH in [0, 1] with an array range flag. An upstream battery identity, if returned, must match the request.
 
 Google and FastAPI requests have a 15-second per-request timeout covering headers and JSON reading. The existing Google secondary-key fallback on HTTP 429 is preserved; no ingestion retry was introduced. Errors sent to clients do not include raw database invocations or upstream credential-bearing details. Logs report error names/codes instead of full exception objects.
 

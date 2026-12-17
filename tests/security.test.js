@@ -112,22 +112,44 @@ test("demo rejects normal accounts and caller-selected targets", async () => {
 
 test("authorized auto and manual AI endpoints preserve their different storage contracts", async () => {
   const f = fixture({ role: "ADMIN", env: { GREENMILE_VALIDATION_ENABLED: "true" } });
-  for (let n = 0; n < 10; n++) f.store.features.push({ batteryId: "battery-A", cycleNumber: n, cycleInputRaw: n, voltageMeanV: 4, voltageMinV: 3.8, currentAbsMeanA: 2, temperatureMeanC: 29, temperatureMaxC: 30, dischargeDurationS: 210 });
-  let records;
-  const ai = { checkAIHealth: async () => ({}), predictSoH: async (payload) => { records = payload.records; return { predictedSoH: 0.91 }; } };
+  f.store.features.push({ batteryId: "battery-A", cycleNumber: 0, cycleInputRaw: 0, voltageMeanV: 3.5, voltageMinV: 2.4, currentAbsMeanA: 1.85, temperatureMeanC: 32.5, temperatureMaxC: 39.9, dischargeDurationS: 3000 });
+  let features;
+  const ai = { checkAIHealth: async () => ({}), predictSoH: async (payload) => { features = payload.features; return { predictedSoH: 0.91, outOfTrainingRange: [] }; } };
   const { default: router } = await loadModule("src/routes/aiRoutes.js", { ...f.options, ai });
   const before = f.store.predictions.length;
   const auto = await dispatch(router, "post", "/soh/auto", f.request("body"));
   assert.equal(auto.statusCode, 200);
   assert.equal(auto.body.readyForPrediction, true);
-  assert.equal(auto.body.data.recordsSentToAI.length, 10);
+  assert.deepEqual(Object.keys(auto.body.data.featuresSentToModel), ["voltage_mean_v", "voltage_min_v", "current_abs_mean_a", "temperature_mean_c", "temperature_max_c"]);
   assert.equal(auto.body.data.savedPrediction.soh, 0.91);
-  const manual = await dispatch(router, "post", "/soh", f.request("body", "battery-A", "A", { records }));
+  const manual = await dispatch(router, "post", "/soh", f.request("body", "battery-A", "A", { features }));
   assert.equal(manual.statusCode, 200);
   assert.equal(manual.body.data.predictedSoH, 0.91);
   assert.equal(f.store.predictions.length, before + 1);
+  const bad = await dispatch(router, "post", "/soh", f.request("body", "battery-A", "A", { features: { voltage_mean_v: 3.5 } }));
+  assert.equal(bad.statusCode, 400);
 });
-
+test("latest SoH marks out-of-range predictions as not valid for display", async () => {
+  const f = fixture();
+  const { default: router } = await loadModule("src/routes/aiRoutes.js", f.options);
+  f.store.predictions.push({ batteryId: "battery-A", soh: 0.9, outOfTrainingRange: [], predictionTime: new Date(f.options.clock.now + 1000) });
+  let latest = await dispatch(router, "get", "/soh/latest", f.request("query"));
+  assert.equal(latest.body.data.valid, true);
+  assert.equal(latest.body.data.displaySoHPercent, 90);
+  f.store.predictions.push({ batteryId: "battery-A", soh: 1, outOfTrainingRange: ["voltage_mean_v"], predictionTime: new Date(f.options.clock.now + 2000) });
+  latest = await dispatch(router, "get", "/soh/latest", f.request("query"));
+  assert.equal(latest.body.data.valid, false);
+  assert.equal(latest.body.data.displaySoHPercent, null);
+});
+test("ESP32 device key is enforced only when DEVICE_API_KEY is configured", async () => {
+  for (const [env, headers, status] of [[{}, {}, 404], [{ DEVICE_API_KEY: "k1" }, {}, 401], [{ DEVICE_API_KEY: "k1" }, { "x-device-key": "k2" }, 401], [{ DEVICE_API_KEY: "k1" }, { "x-device-key": "k1" }, 404]]) {
+    const f = fixture({ env });
+    const { default: router } = await loadModule("src/routes/batteryRoutes.js", f.options);
+    const result = await dispatch(router, "post", "/readings", { headers, body: { batteryId: "unknown-battery", voltage: 3.7, current: -1, temperature: 30 } });
+    assert.equal(result.statusCode, status);
+    assert.equal((await dispatch(router, "get", "/device-ping", { headers })).statusCode, status === 401 ? 401 : 200);
+  }
+});
 test("restricted legacy aggregation preserves feature values and helpful error details", async () => {
   const f = fixture({ role: "ADMIN", env: { GREENMILE_VALIDATION_ENABLED: "true" } });
   f.store.readings.push({ batteryId: "battery-A", cycleCount: 0, current: -2, voltage: 4, temperature: 28, timestamp: new Date(f.options.clock.now - 60000) }, { batteryId: "battery-A", cycleCount: 0, current: -2, voltage: 3.8, temperature: 30, timestamp: new Date(f.options.clock.now) });

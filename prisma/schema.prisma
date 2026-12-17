@@ -108,6 +108,10 @@ model AIPrediction {
 
   futureDegradation Float?
 
+  // Ridge model inputs outside the training range. Empty = valid SoH.
+  outOfTrainingRange String[] @default([])
+  modelVersion       String?
+
   predictionTime DateTime
   createdAt      DateTime @default(now())
 
@@ -157,7 +161,8 @@ model BatteryCycleFeature {
 
   cycleNumber Int
 
-  // 7 LSTM features
+  // Cycle features. The Ridge SoH model uses the five physical ones;
+  // cycleInputRaw and dischargeDurationS are stored for the dashboard.
   cycleInputRaw      Float
   voltageMeanV       Float
   voltageMinV        Float

@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
+import { ridgeAI, outOfTrainingRange as referenceRange } from "./helpers/ridgeReference.js";
 import { loadModule, memoryDatabase, response, dispatch, plain } from "./helpers/runtime.js";
 import { routeScenarios, routeBody, batteryTimeline } from "./helpers/scenarios.js";
 
@@ -32,7 +33,8 @@ test("battery initialization, discharge, charge, idle, long gaps and completed c
   const start = clock.now;
   const { prisma, store } = memoryDatabase(clock);
   store.vehicles.push({ batteryId: "fixture-battery" });
-  const { createBatteryReading } = await loadModule("src/controllers/batteryController.js", { prisma, clock, ai: { predictSoH: async () => { throw new Error("Not enough fixture cycles for prediction"); } } });
+  // Ridge reference as the FastAPI mock: with one required cycle, each completed session now triggers SoH.
+  const { createBatteryReading } = await loadModule("src/controllers/batteryController.js", { prisma, clock, ai: ridgeAI });
   const results = [];
   for (const reading of batteryTimeline) {
     clock.now = start + reading.seconds * 1000;
@@ -41,9 +43,26 @@ test("battery initialization, discharge, charge, idle, long gaps and completed c
     assert.equal(res.statusCode, 201);
     results.push(res.body);
   }
+  // Intended change (Ridge needs 1 cycle, not 10): the two completed sessions trigger a
+  // prediction instead of "Need N more cycles". The fixture's 4 V / 30 C cell telemetry is
+  // outside the NASA training range, so both are saved but flagged as not valid.
+  // Every other field must still equal the frozen fixture.
+  for (const index of [2, 8]) {
+    const soh = results[index].data.automaticSoH;
+    assert.equal(soh.triggered, true);
+    assert.equal(soh.cycleUsed, index === 2 ? 0 : 1);
+    assert.equal(soh.prediction.valid, false);
+    assert.ok(soh.prediction.outOfTrainingRange.includes("voltage_mean_v"));
+    assert.deepEqual(plain(soh.savedPrediction.outOfTrainingRange), plain(soh.prediction.outOfTrainingRange));
+    results[index] = { ...results[index], data: { ...results[index].data, automaticSoH: expected.battery.results[index].data.automaticSoH } };
+  }
+  assert.equal(store.predictions.length, 2);
   actual.battery = plain({ results, state: store.states, features: store.features });
   assert.equal(store.features.length, 2);
   assert.equal(store.features[0].dischargeDurationS, 60);
   assert.equal(results[6].data.energyWh, 0);
-  assert.deepEqual(actual.battery, expected.battery);
+  // Mock row ids come from one shared counter, so the two new prediction rows shift later ids.
+  // Ids carry no formula meaning; compare everything else exactly.
+  const withoutIds = (value) => JSON.parse(JSON.stringify(value), (key, entry) => key === "id" ? undefined : entry);
+  assert.deepEqual(withoutIds(actual.battery), withoutIds(expected.battery));
 });

@@ -1,0 +1,42 @@
+// Re-computes report Tables 5.7 to 5.10 by running the real optimizeRoutes()
+// on the five fixture routes (tests/helpers/scenarios.js). No network, no database.
+// Usage: node scripts/routeSensitivity.js
+import { googleRoutes } from "../tests/helpers/scenarios.js";
+
+const load = async (env = {}) => {
+  const saved = { ...process.env };
+  Object.assign(process.env, env);
+  const mod = await import(`../src/services/routeOptimizationService.js?${new URLSearchParams(env)}`);
+  process.env = saved;
+  return mod.optimizeRoutes;
+};
+const optimize = await load();
+const run = (soc, soh, weights = [0.3, 0.3, 0.4], fn = optimize) => fn({ googleData: { routes: googleRoutes }, batteryId: "fixture", soc, soh, realSoc: soc, realSoh: soh, activeTimeWeight: weights[0], activeEnergyWeight: weights[1], activeBatteryWeight: weights[2], batteryCapacityKWh: 15 }).data;
+const pick = (d) => `Route ${d.recommendedRouteIndex + 1}`;
+
+console.log("Table 5.7  Route scores at 90% SoC, SoH 0.95");
+for (const r of run(90, 0.95).routes) console.log(`  Route ${r.routeIndex + 1}: ${r.distanceKm} km, ${r.durationSeconds} s, ${r.estimatedEnergyWh} Wh, arrival ${r.projectedArrivalSoc}%, stress ${r.batteryStressScore}, score ${r.finalScore}${r.recommended ? "  <- recommended" : ""}`);
+
+console.log("\nTable 5.8  Battery-condition scenarios");
+for (const [soc, soh] of [[90, 0.95], [21, 0.95], [0.5, 0.5]]) {
+  const d = run(soc, soh); const best = d.routes[d.recommendedRouteIndex];
+  console.log(`  SoC ${soc}%, SoH ${soh}: ${pick(d)}, stress ${best.batteryStressScore}, ${d.recommendationLevel}`);
+}
+
+console.log("\nTable 5.9  Effect of SoH at 22% SoC");
+for (const soh of [1, 0.9, 0.8, 0.7, 0.6, 0.5]) {
+  const d = run(22, soh);
+  console.log(`  SoH ${soh.toFixed(2)}: Route 1 arrival ${d.routes[0].projectedArrivalSoc}%, Route 2 arrival ${d.routes[1].projectedArrivalSoc}%, ${d.recommendationLevel}, ${pick(d)}`);
+}
+const at90 = [0.95, 0.5].map((soh) => run(90, soh).routes[1].finalScore);
+console.log(`  (90% SoC: Route 2 score SoH 0.95 = ${at90[0]}, SoH 0.50 = ${at90[1]}, change ${(at90[1] - at90[0]).toFixed(4)})`);
+
+console.log("\nTable 5.10  Selected route under different score weights");
+const norm = (w) => { const s = w.reduce((a, b) => a + b, 0); return w.map((x) => Number((x / s).toFixed(4))); };
+const base = [0.3, 0.3, 0.4];
+const sets = [["Default", base], ["Time x 0.5", norm([0.15, 0.3, 0.4])], ["Time x 1.5", norm([0.45, 0.3, 0.4])], ["Energy x 0.5", norm([0.3, 0.15, 0.4])], ["Energy x 1.5", norm([0.3, 0.45, 0.4])], ["Battery x 0.5", norm([0.3, 0.3, 0.2])], ["Battery x 1.5", norm([0.3, 0.3, 0.6])], ["Equal", [1 / 3, 1 / 3, 1 / 3]], ["Time only", [1, 0, 0]], ["Energy only", [0, 1, 0]], ["Battery only", [0, 0, 1]]];
+for (const [name, w] of sets) console.log(`  ${name.padEnd(14)} (${w.map((x) => x.toFixed(2)).join(", ")}): ${[[90, 0.95], [21, 0.95], [22, 0.6]].map(([soc, soh]) => pick(run(soc, soh, w))).join(" | ")}`);
+
+console.log("\nParameter sensitivity (auxiliary power, reserve)");
+for (const aux of ["0", "100", "400"]) { const fn = await load({ EV_AUXILIARY_POWER_W: aux }); console.log(`  Aux ${aux} W: 90% -> ${pick(run(90, 0.95, base, fn))}, 21% -> ${pick(run(21, 0.95, base, fn))}`); }
+{ const fn = await load({ EV_MIN_RESERVE_SOC: "25" }); const d = run(22, 0.6, base, fn); console.log(`  Reserve 25%: 22% SoC, SoH 0.60 -> ${pick(d)}, ${d.recommendationLevel}`); }

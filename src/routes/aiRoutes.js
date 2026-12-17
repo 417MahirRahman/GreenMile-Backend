@@ -12,10 +12,10 @@ import {
 
 const router = express.Router();
 
-// FastAPI connection test
+// Model information / health
 router.get("/health", getAIHealth);
 
-// Manual 10-record test
+// Manual single-cycle test (research only)
 router.post("/soh", requireAuth, requireBatteryOwnership("body"), requireResearchPermission, predictBatterySoH);
 
 // Automatic prediction using DB cycle features

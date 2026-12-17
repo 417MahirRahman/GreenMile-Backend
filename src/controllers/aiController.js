@@ -1,11 +1,11 @@
 import { prisma } from "../lib/prisma.js";
 
-import { predictFromCycleFeatures } from "../services/sohPredictionService.js";
-import { validateAIRecords, validateSoH, sendError } from "../utils/validation.js";
+import { predictFromCycleFeatures, isValidPrediction, REQUIRED_CYCLES } from "../services/sohPredictionService.js";
+import { validateAIFeatures, validateSoH, sendError } from "../utils/validation.js";
 import { checkAIHealth, predictSoH } from "../services/aiService.js";
 
 // ======================================================
-// CHECK AI SERVICE
+// CHECK FASTAPI SOH SERVICE
 // ======================================================
 
 const getAIHealth = async (req, res) => {
@@ -14,23 +14,23 @@ const getAIHealth = async (req, res) => {
 
     res.json({
       success: true,
-      message: "FastAPI AI service is connected",
+      message: "FastAPI SoH service is connected",
       data,
     });
   } catch (error) {
     console.error("FastAPI health check error:", error.code || error.name || "Error");
 
-    return sendError(res, error, "Unable to connect to FastAPI AI service", 503);
+    return sendError(res, error, "Unable to connect to FastAPI SoH service", 503);
   }
 };
 
 // ======================================================
-// TEST SOH PREDICTION THROUGH NODE
+// MANUAL SOH PREDICTION (research only, not stored)
 // ======================================================
 
 const predictBatterySoH = async (req, res) => {
   try {
-    const { batteryId, records } = req.body;
+    const { batteryId, features } = req.body;
 
     if (!batteryId) {
       return res.status(400).json({
@@ -39,33 +39,13 @@ const predictBatterySoH = async (req, res) => {
       });
     }
 
-    if (!Array.isArray(records)) {
-      return res.status(400).json({
-        success: false,
-        message: "records must be an array",
-      });
-    }
-
-    if (records.length !== 10) {
-      return res.status(400).json({
-        success: false,
-        message:
-          "Exactly 10 cycle-level records are required for SoH prediction",
-      });
-    }
-
-    validateAIRecords(records);
-    const prediction = await predictSoH({
-      batteryId,
-      records,
-    });
+    validateAIFeatures(features);
+    const prediction = await predictSoH({ batteryId, features });
 
     validateSoH(prediction, batteryId);
     res.json({
       success: true,
-
       message: "SoH prediction received successfully",
-
       data: prediction,
     });
   } catch (error) {
@@ -83,20 +63,12 @@ const predictSoHFromDatabase = async (req, res) => {
   try {
     const { batteryId } = req.body;
 
-    // --------------------------------------------------
-    // Validate batteryId
-    // --------------------------------------------------
-
     if (!batteryId) {
       return res.status(400).json({
         success: false,
         message: "batteryId is required",
       });
     }
-
-    // ==================================================
-    // CHECK VEHICLE EXISTS
-    // ==================================================
 
     const vehicle = await prisma.vehicle.findUnique({
       where: {
@@ -111,34 +83,21 @@ const predictSoHFromDatabase = async (req, res) => {
       });
     }
 
-    // ==================================================
-    // GET LATEST 10 CYCLE FEATURES
-    // ==================================================
-
     const result = await predictFromCycleFeatures(batteryId);
-    if (!result.readyForPrediction) return res.status(200).json({ success: false, readyForPrediction: false, message: `Not enough completed cycles for SoH prediction. Need ${result.remainingCycles} more cycle(s).`, data: { batteryId, availableCycles: result.availableCycles, requiredCycles: 10, remainingCycles: result.remainingCycles } });
-    const { cyclesUsed, records, prediction, savedPrediction } = result;
-
-    // ==================================================
-    // RESPONSE
-    // ==================================================
+    if (!result.readyForPrediction) return res.status(200).json({ success: false, readyForPrediction: false, message: "No completed discharge cycle yet. SoH becomes available after the first completed discharge cycle.", data: { batteryId, availableCycles: result.availableCycles, requiredCycles: REQUIRED_CYCLES, remainingCycles: result.remainingCycles } });
+    const { cycleUsed, features, prediction, savedPrediction } = result;
 
     return res.json({
       success: true,
-
       readyForPrediction: true,
-
-      message: "SoH predicted and saved successfully",
-
+      message: prediction.valid
+        ? "SoH predicted and saved successfully"
+        : "SoH saved, but some inputs are outside the model's training range, so it is not used as a valid SoH",
       data: {
         batteryId,
-
-        cyclesUsed,
-
-        recordsSentToAI: records,
-
+        cycleUsed,
+        featuresSentToModel: features,
         prediction,
-
         savedPrediction,
       },
     });
@@ -168,7 +127,6 @@ const getLatestSoHPrediction = async (req, res) => {
       where: {
         batteryId,
       },
-
       orderBy: {
         predictionTime: "desc",
       },
@@ -177,18 +135,21 @@ const getLatestSoHPrediction = async (req, res) => {
     if (!prediction) {
       return res.status(404).json({
         success: false,
-
         message: "No SoH prediction found for this battery",
       });
     }
 
+    const valid = isValidPrediction(prediction);
+
     return res.json({
       success: true,
-
       data: {
         ...prediction,
-
+        outOfTrainingRange: prediction.outOfTrainingRange || [],
+        valid,
         sohPercent: Number(prediction.soh) * 100,
+        // Out-of-range estimates are not shown as a valid SoH (report Section 3.12).
+        displaySoHPercent: valid ? Number(prediction.soh) * 100 : null,
       },
     });
   } catch (error) {
@@ -197,10 +158,6 @@ const getLatestSoHPrediction = async (req, res) => {
     return sendError(res, error, "Failed to get latest SoH prediction");
   }
 };
-
-// ======================================================
-// EXPORTS
-// ======================================================
 
 export {
   getAIHealth,

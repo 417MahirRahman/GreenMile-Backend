@@ -10,8 +10,9 @@ const AI_SERVICE_URL = process.env.AI_SERVICE_URL || "http://127.0.0.1:8000";
 // discharge cycle and receives SoH plus any features outside the training range.
 // ======================================================
 
-const checkAIHealth = async () => {
-  const { response, data } = await requestJSON(`${AI_SERVICE_URL}/health`);
+// A sleeping hosted SoH service (e.g. Render free tier) can take close to a minute to boot.
+const checkAIHealth = async (timeoutMs) => {
+  const { response, data } = await requestJSON(`${AI_SERVICE_URL}/health`, {}, timeoutMs);
 
   if (!response.ok) {
     throw new Error(`FastAPI health check failed with status ${response.status}`);
@@ -20,7 +21,7 @@ const checkAIHealth = async () => {
   return data;
 };
 
-const predictSoH = async ({ batteryId, features }) => {
+const predictSoH = async ({ batteryId, features }, timeoutMs) => {
   const { response, data } = await requestJSON(`${AI_SERVICE_URL}/predict/soh`, {
     method: "POST",
     headers: {
@@ -30,7 +31,7 @@ const predictSoH = async ({ batteryId, features }) => {
       batteryId,
       features,
     }),
-  });
+  }, timeoutMs);
 
   if (!response.ok) {
     throw new Error(

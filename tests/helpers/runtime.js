@@ -57,6 +57,8 @@ export function memoryDatabase(clock) {
       return copy(take === undefined ? found : found.slice(0, take));
     },
     async create({ data }) { const row = { id: `row-${++id}`, timestamp: new Date(clock.now), ...copy(data) }; rows.push(row); return copy(row); },
+    async createMany({ data }) { for (const item of data) await this.create({ data: item }); return { count: data.length }; },
+    async updateMany({ where, data }) { const found = rows.filter((entry) => matches(entry, where)); found.forEach((row) => Object.assign(row, copy(data))); return { count: found.length }; },
     async update({ where, data }) { const row = rows.find((entry) => matches(entry, where)); if (!row) throw new Error("Missing fixture row"); Object.assign(row, copy(data)); return copy(row); },
     async upsert({ where, create, update }) { return rows.some((row) => matches(row, where)) ? this.update({ where, data: update }) : this.create({ data: create }); },
     async aggregate({ where }) { return { _sum: { energyWh: rows.filter((row) => matches(row, where)).reduce((sum, row) => sum + row.energyWh, 0) } }; },

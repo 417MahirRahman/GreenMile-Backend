@@ -13,15 +13,20 @@ export const toModelFeatures = (cycle) => ({
   temperature_max_c: Number(cycle.temperatureMaxC),
 });
 
+// Validated Ridge prediction for one stored cycle, ready to save (predictionTime is added by the caller).
+export async function requestCyclePrediction(batteryId, cycle, timeoutMs) {
+  const features = toModelFeatures(cycle);
+  validateAIFeatures(features);
+  const prediction = await predictSoH({ batteryId, features }, timeoutMs);
+  const soh = validateSoH(prediction, batteryId);
+  return { features, prediction, data: { batteryId, soh, futureDegradation: null, outOfTrainingRange: prediction.outOfTrainingRange || [], modelVersion: prediction.modelVersion ?? null } };
+}
+
 export async function predictFromCycleFeatures(batteryId) {
   const latestCycle = await prisma.batteryCycleFeature.findFirst({ where: { batteryId }, orderBy: { cycleNumber: "desc" } });
   if (!latestCycle) return { readyForPrediction: false, availableCycles: 0, requiredCycles: REQUIRED_CYCLES, remainingCycles: REQUIRED_CYCLES };
-  const features = toModelFeatures(latestCycle);
-  validateAIFeatures(features);
-  const prediction = await predictSoH({ batteryId, features });
-  const sohValue = validateSoH(prediction, batteryId);
-  const outOfTrainingRange = prediction.outOfTrainingRange || [];
-  const savedPrediction = await prisma.aIPrediction.create({ data: { batteryId, soh: sohValue, futureDegradation: null, outOfTrainingRange, modelVersion: prediction.modelVersion ?? null, predictionTime: new Date() } });
+  const { features, prediction, data } = await requestCyclePrediction(batteryId, latestCycle);
+  const savedPrediction = await prisma.aIPrediction.create({ data: { ...data, predictionTime: new Date() } });
   return { readyForPrediction: true, cycleUsed: latestCycle.cycleNumber, features, prediction, savedPrediction };
 }
 

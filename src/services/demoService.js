@@ -10,11 +10,11 @@ const simulations = new Set();
 // Demo discharge profile inside the Ridge model's training range (report Section 4.13):
 // about 2 A constant-current discharge with NASA-like voltage and temperature.
 // "age" is the number of earlier demo cycles; it lowers voltage and raises temperature
-// slightly so the demo SoH falls gradually (about 0.99 to 0.84). Capped so every
+// slightly so the demo SoH falls gradually (about 0.99 to 0.89). Capped so every
 // feature stays inside the training range.
-const DEMO_VOLTAGE_CURVE = [4.15, 3.82, 3.68, 3.6, 3.53, 3.46, 3.34, 2.69];
+const DEMO_VOLTAGE_CURVE = [4.11, 3.82, 3.68, 3.6, 3.53, 3.46, 3.34, 2.69];
 const DEMO_CURRENT_A = -1.98;
-const DEMO_MAX_AGE = 55;
+const DEMO_MAX_AGE = 45;
 export function demoSample(sample, age) {
   const a = Math.min(Math.max(age, 0), DEMO_MAX_AGE);
   if (sample >= DEMO_VOLTAGE_CURVE.length) return { voltageValue: 3.45, currentValue: 0, temperatureValue: 37 + 0.015 * a };
@@ -55,7 +55,7 @@ const STATE_FIELDS = ["estimatedSoc", "usedCapacityMah", "totalDischargedCapacit
 // In-memory stand-in for the Prisma calls processBatteryReading makes, so a whole demo
 // batch runs through the normal pipeline without one database round trip per reading.
 // Everything it records is written afterwards in a single transaction.
-function demoBatch({ state, latestCycleNumber, sessionReadings }) {
+function demoBatch({ state, latestCycleNumber, latestPrediction, sessionReadings }) {
   let current = copy(state);
   const readings = [];
   const cycles = [];
@@ -77,6 +77,8 @@ function demoBatch({ state, latestCycleNumber, sessionReadings }) {
       create: async ({ data }) => { const row = { id: newId(), ...copy(data) }; readings.push(row); known.push(row); return copy(row); },
       findMany: async ({ where }) => known.filter((row) => inRange(row, where)).sort((a, b) => a.timestamp - b.timestamp).map(copy),
     },
+    // The latest saved SoH; this batch's own predictions are requested only after its readings.
+    aIPrediction: { findFirst: async () => latestPrediction },
     batteryCycleFeature: {
       findFirst: async () => {
         const last = cycles.at(-1)?.cycleNumber ?? latestCycleNumber;
@@ -113,10 +115,11 @@ export async function simulateCycles(user, cycles = 1) {
   try {
     // Start waking the SoH service now so it boots while the readings are prepared and saved.
     const sohReady = checkAIHealth(SOH_WAKE_TIMEOUT_MS).then(() => true, () => false);
-    const [vehicle, state, latestCycle] = await Promise.all([
+    const [vehicle, state, latestCycle, latestPrediction] = await Promise.all([
       ensureDemoVehicle(user),
       prisma.batteryState.findUnique({ where: { batteryId } }),
       prisma.batteryCycleFeature.findFirst({ where: { batteryId }, orderBy: { cycleNumber: "desc" }, select: { cycleNumber: true } }),
+      prisma.aIPrediction.findFirst({ where: { batteryId }, orderBy: { predictionTime: "desc" } }),
     ]);
     const end = Date.now();
     const start = end - cycles * CYCLE_SECONDS * 1000;
@@ -126,7 +129,7 @@ export async function simulateCycles(user, cycles = 1) {
     const sessionReadings = state?.activeDischargeStartedAt
       ? await prisma.batteryReading.findMany({ where: { batteryId, timestamp: { gte: state.activeDischargeStartedAt } }, orderBy: { timestamp: "asc" } })
       : [];
-    const batch = demoBatch({ state, latestCycleNumber: latestCycle?.cycleNumber ?? null, sessionReadings });
+    const batch = demoBatch({ state, latestCycleNumber: latestCycle?.cycleNumber ?? null, latestPrediction, sessionReadings });
     const completed = [];
     const priorCycles = Number(state?.completedDischargeCycles) || 0;
     for (let cycle = 0; cycle < cycles; cycle++) {

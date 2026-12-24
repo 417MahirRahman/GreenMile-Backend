@@ -18,7 +18,9 @@
             "nominalBatteryWh": 15000,
             "effectiveBatteryWh": 14250,
             "availableBatteryWh": 12825,
-            "minimumReserveSoc": 20
+            "minimumReserveSoc": 20,
+            "sohSource": "prediction",
+            "sohWarning": null
           },
           "realBatteryValues": {
             "soc": 90,
@@ -241,7 +243,9 @@
             "nominalBatteryWh": 15000,
             "effectiveBatteryWh": 14250,
             "availableBatteryWh": 2992.5,
-            "minimumReserveSoc": 20
+            "minimumReserveSoc": 20,
+            "sohSource": "prediction",
+            "sohWarning": null
           },
           "realBatteryValues": {
             "soc": 21,
@@ -265,8 +269,8 @@
             "note": "Energy-rate values and battery-stress component weights are GreenMile prototype calibration values. Battery stress is not directly measured degradation."
           },
           "recommendationLevel": "LOW_RESERVE",
-          "recommendationMessage": "No route maintains the configured battery reserve. The recommended route is physically feasible but arrives below the preferred reserve level.",
-          "recommendedRouteIndex": 1,
+          "recommendationMessage": "No route maintains the configured battery reserve. The recommended route keeps the most charge, but it arrives below the preferred reserve level.",
+          "recommendedRouteIndex": 0,
           "routes": [
             {
               "routeIndex": 0,
@@ -303,7 +307,7 @@
               "timeScore": 0.6667,
               "energyScore": 0,
               "finalScore": 0.2236,
-              "recommended": false
+              "recommended": true
             },
             {
               "routeIndex": 1,
@@ -338,7 +342,7 @@
               "timeScore": 0,
               "energyScore": 0.4423,
               "finalScore": 0.1527,
-              "recommended": true
+              "recommended": false
             },
             {
               "routeIndex": 2,
@@ -464,7 +468,9 @@
             "nominalBatteryWh": 15000,
             "effectiveBatteryWh": 7500,
             "availableBatteryWh": 37.5,
-            "minimumReserveSoc": 20
+            "minimumReserveSoc": 20,
+            "sohSource": "prediction",
+            "sohWarning": null
           },
           "realBatteryValues": {
             "soc": 0.5,
@@ -488,8 +494,8 @@
             "note": "Energy-rate values and battery-stress component weights are GreenMile prototype calibration values. Battery stress is not directly measured degradation."
           },
           "recommendationLevel": "NO_FEASIBLE_ROUTE",
-          "recommendationMessage": "Current battery energy is insufficient for all returned routes.",
-          "recommendedRouteIndex": 1,
+          "recommendationMessage": "Current battery energy is insufficient for all returned routes. The route needing the least energy is shown. Charge before driving.",
+          "recommendedRouteIndex": 0,
           "routes": [
             {
               "routeIndex": 0,
@@ -526,7 +532,7 @@
               "timeScore": 0.6667,
               "energyScore": 0,
               "finalScore": 1.3269,
-              "recommended": false
+              "recommended": true
             },
             {
               "routeIndex": 1,
@@ -561,7 +567,7 @@
               "timeScore": 0,
               "energyScore": 0.4423,
               "finalScore": 1.2554,
-              "recommended": true
+              "recommended": false
             },
             {
               "routeIndex": 2,
@@ -687,7 +693,9 @@
             "nominalBatteryWh": 15000,
             "effectiveBatteryWh": 15000,
             "availableBatteryWh": 13500,
-            "minimumReserveSoc": 20
+            "minimumReserveSoc": 20,
+            "sohSource": "prediction",
+            "sohWarning": null
           },
           "realBatteryValues": {
             "soc": 90,
@@ -810,7 +818,9 @@
             "nominalBatteryWh": 15000,
             "effectiveBatteryWh": 15000,
             "availableBatteryWh": 13500,
-            "minimumReserveSoc": 20
+            "minimumReserveSoc": 20,
+            "sohSource": "prediction",
+            "sohWarning": null
           },
           "realBatteryValues": {
             "soc": 90,
@@ -921,18 +931,20 @@
           "battery": {
             "batteryId": "fixture-battery",
             "soc": 90,
-            "soh": 1,
-            "sohPercent": 100,
+            "soh": 0.8,
+            "sohPercent": 80,
             "routingBatteryCapacityKWh": 15,
             "nominalBatteryWh": 15000,
-            "effectiveBatteryWh": 15000,
-            "availableBatteryWh": 13500,
-            "minimumReserveSoc": 20
+            "effectiveBatteryWh": 12000,
+            "availableBatteryWh": 10800,
+            "minimumReserveSoc": 20,
+            "sohSource": "assumed-default",
+            "sohWarning": "Battery health is not known yet. 80% is assumed for this route, so the real range may differ."
           },
           "realBatteryValues": {
             "soc": 90,
-            "soh": 1,
-            "sohPercent": 100
+            "soh": null,
+            "sohPercent": null
           },
           "scoring": {
             "timeWeight": 0.3,
@@ -973,12 +985,12 @@
               "slowTrafficRatio": 0,
               "trafficJamRatio": 0,
               "trafficStressScore": 0.2,
-              "projectedSocDrop": 1.667,
-              "projectedArrivalSoc": 88.33,
+              "projectedSocDrop": 2.083,
+              "projectedArrivalSoc": 87.92,
               "reservePenalty": 0,
-              "depletionRatio": 0.016667,
-              "healthAdjustedLoad": 0.016667,
-              "batteryStressScore": 0.04,
+              "depletionRatio": 0.020833,
+              "healthAdjustedLoad": 0.026042,
+              "batteryStressScore": 0.0435,
               "feasible": true,
               "reserveSafe": true,
               "safeForBattery": true,
@@ -986,7 +998,7 @@
               "routeLabels": [],
               "timeScore": 0,
               "energyScore": 0,
-              "finalScore": 0.016,
+              "finalScore": 0.0174,
               "recommended": true
             }
           ]
@@ -1065,8 +1077,10 @@
             "averageCurrentA": -2,
             "transferredCapacityMah": -33.333333333333336,
             "socChangePercent": -1.6666666666666667,
-            "usedCapacityMah": 233.3333333333333,
-            "elapsedSeconds": 60
+            "usedCapacityMah": 233.3333333333334,
+            "elapsedSeconds": 60,
+            "usableCapacityMah": 2000,
+            "capacityBasis": "rated"
           },
           "cycleInformation": {
             "equivalentFullCycles": 0.016666666666666666,
@@ -1110,8 +1124,10 @@
             "averageCurrentA": -1,
             "transferredCapacityMah": -16.666666666666668,
             "socChangePercent": -0.8333333333333334,
-            "usedCapacityMah": 249.99999999999994,
-            "elapsedSeconds": 60
+            "usedCapacityMah": 250,
+            "elapsedSeconds": 60,
+            "usableCapacityMah": 2000,
+            "capacityBasis": "rated"
           },
           "cycleInformation": {
             "equivalentFullCycles": 0.025,
@@ -1172,8 +1188,10 @@
             "averageCurrentA": 1,
             "transferredCapacityMah": 16.666666666666668,
             "socChangePercent": 0.8333333333333334,
-            "usedCapacityMah": 233.3333333333333,
-            "elapsedSeconds": 60
+            "usedCapacityMah": 233.3333333333334,
+            "elapsedSeconds": 60,
+            "usableCapacityMah": 2000,
+            "capacityBasis": "rated"
           },
           "cycleInformation": {
             "equivalentFullCycles": 0.025,
@@ -1217,8 +1235,10 @@
             "averageCurrentA": 1,
             "transferredCapacityMah": 16.666666666666668,
             "socChangePercent": 0.8333333333333334,
-            "usedCapacityMah": 216.66666666666663,
-            "elapsedSeconds": 60
+            "usedCapacityMah": 216.6666666666668,
+            "elapsedSeconds": 60,
+            "usableCapacityMah": 2000,
+            "capacityBasis": "rated"
           },
           "cycleInformation": {
             "equivalentFullCycles": 0.025,
@@ -1262,8 +1282,10 @@
             "averageCurrentA": 0,
             "transferredCapacityMah": 0,
             "socChangePercent": 0,
-            "usedCapacityMah": 216.66666666666663,
-            "elapsedSeconds": 60
+            "usedCapacityMah": 216.6666666666668,
+            "elapsedSeconds": 60,
+            "usableCapacityMah": 2000,
+            "capacityBasis": "rated"
           },
           "cycleInformation": {
             "equivalentFullCycles": 0.025,
@@ -1307,8 +1329,10 @@
             "averageCurrentA": -2,
             "transferredCapacityMah": 0,
             "socChangePercent": 0,
-            "usedCapacityMah": 216.66666666666663,
-            "elapsedSeconds": 301
+            "usedCapacityMah": 216.6666666666668,
+            "elapsedSeconds": 301,
+            "usableCapacityMah": 2000,
+            "capacityBasis": "rated"
           },
           "cycleInformation": {
             "equivalentFullCycles": 0.025,
@@ -1352,8 +1376,10 @@
             "averageCurrentA": -2,
             "transferredCapacityMah": -33.333333333333336,
             "socChangePercent": -1.6666666666666667,
-            "usedCapacityMah": 249.99999999999997,
-            "elapsedSeconds": 60
+            "usedCapacityMah": 250.00000000000023,
+            "elapsedSeconds": 60,
+            "usableCapacityMah": 2000,
+            "capacityBasis": "rated"
           },
           "cycleInformation": {
             "equivalentFullCycles": 0.04166666666666667,
@@ -1397,8 +1423,10 @@
             "averageCurrentA": -1,
             "transferredCapacityMah": -16.666666666666668,
             "socChangePercent": -0.8333333333333334,
-            "usedCapacityMah": 266.66666666666663,
-            "elapsedSeconds": 60
+            "usedCapacityMah": 266.66666666666686,
+            "elapsedSeconds": 60,
+            "usableCapacityMah": 2000,
+            "capacityBasis": "rated"
           },
           "cycleInformation": {
             "equivalentFullCycles": 0.05000000000000001,
@@ -1442,7 +1470,7 @@
         "timestamp": "2026-01-01T00:00:00.000Z",
         "batteryId": "fixture-battery",
         "estimatedSoc": 86.66666666666666,
-        "usedCapacityMah": 266.66666666666663,
+        "usedCapacityMah": 266.66666666666686,
         "totalDischargedCapacityMah": 100.00000000000001,
         "ratedCapacityMah": 2000,
         "lastCurrent": 0,

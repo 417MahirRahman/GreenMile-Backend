@@ -18,6 +18,12 @@ const EV_BATTERY_CAPACITY_KWH =
 
 const EV_MIN_RESERVE_SOC = envNumber("EV_MIN_RESERVE_SOC", 20);
 
+// SoH assumed when a battery has no valid prediction. 80% is the usual end-of-life
+// threshold for EV batteries, so an unknown battery is treated as worn, not as new.
+const configuredDefaultSoh = envNumber("ROUTE_DEFAULT_SOH", 0.8);
+const DEFAULT_SOH =
+  configuredDefaultSoh >= 0.1 && configuredDefaultSoh <= 1 ? configuredDefaultSoh : 0.8;
+
 // ======================================================
 // GREENMILE ROUTE WEIGHTS
 // ======================================================
@@ -236,7 +242,7 @@ const calculateTrafficIntervalStats = (intervals) => {
 };
 
 
-export function optimizeRoutes({ googleData, batteryId, soc, soh, realSoc, realSoh, batteryDataSource = "database", weightSource = "environment", activeTimeWeight = TIME_WEIGHT, activeEnergyWeight = ENERGY_WEIGHT, activeBatteryWeight = BATTERY_WEIGHT, batteryCapacityKWh = EV_BATTERY_CAPACITY_KWH }) {
+export function optimizeRoutes({ googleData, batteryId, soc, soh, sohSource = "prediction", realSoc, realSoh, batteryDataSource = "database", weightSource = "environment", activeTimeWeight = TIME_WEIGHT, activeEnergyWeight = ENERGY_WEIGHT, activeBatteryWeight = BATTERY_WEIGHT, batteryCapacityKWh = EV_BATTERY_CAPACITY_KWH }) {
   const sohPercent = soh * 100;
   const nominalBatteryWh = batteryCapacityKWh * 1000;
   const effectiveBatteryWh = nominalBatteryWh * soh;
@@ -583,13 +589,25 @@ export function optimizeRoutes({ googleData, batteryId, soc, soh, realSoc, realS
     }
 
     // ==================================================
-    // FIND LOWEST SCORE
+    // SELECT ROUTE
     // ==================================================
+    //
+    // Battery-safe routes: lowest score wins.
+    // Below the reserve: keeping charge matters more than time, so the route
+    // that uses the least energy (highest arrival SoC) wins. Score breaks ties.
+    // ==================================================
+
+    const saveCharge = recommendationLevel !== "BATTERY_SAFE";
+
+    const isBetter = (route, best) =>
+      saveCharge && route.estimatedEnergyWh !== best.estimatedEnergyWh
+        ? route.estimatedEnergyWh < best.estimatedEnergyWh
+        : route.finalScore < best.finalScore;
 
     let bestRoute = candidates[0];
 
     for (let i = 1; i < candidates.length; i++) {
-      if (candidates[i].finalScore < bestRoute.finalScore) {
+      if (isBetter(candidates[i], bestRoute)) {
         bestRoute = candidates[i];
       }
     }
@@ -613,10 +631,10 @@ export function optimizeRoutes({ googleData, batteryId, soc, soh, realSoc, realS
         "Recommended route is physically feasible and maintains the configured battery reserve.";
     } else if (recommendationLevel === "LOW_RESERVE") {
       recommendationMessage =
-        "No route maintains the configured battery reserve. The recommended route is physically feasible but arrives below the preferred reserve level.";
+        "No route maintains the configured battery reserve. The recommended route keeps the most charge, but it arrives below the preferred reserve level.";
     } else {
       recommendationMessage =
-        "Current battery energy is insufficient for all returned routes.";
+        "Current battery energy is insufficient for all returned routes. The route needing the least energy is shown. Charge before driving.";
     }
 
     return {
@@ -643,6 +661,13 @@ export function optimizeRoutes({ googleData, batteryId, soc, soh, realSoc, realS
 
           sohPercent: Number(sohPercent.toFixed(2)),
 
+          sohSource,
+
+          sohWarning:
+            sohSource === "assumed-default"
+              ? `Battery health is not known yet. ${Number(sohPercent.toFixed(2))}% is assumed for this route, so the real range may differ.`
+              : null,
+
           routingBatteryCapacityKWh: batteryCapacityKWh,
 
           nominalBatteryWh: Number(nominalBatteryWh.toFixed(2)),
@@ -657,9 +682,11 @@ export function optimizeRoutes({ googleData, batteryId, soc, soh, realSoc, realS
         realBatteryValues: {
           soc: Number(realSoc.toFixed(2)),
 
-          soh: Number(realSoh.toFixed(6)),
+          // null when the battery has no valid SoH prediction.
+          soh: realSoh === null ? null : Number(realSoh.toFixed(6)),
 
-          sohPercent: Number((realSoh * 100).toFixed(2)),
+          sohPercent:
+            realSoh === null ? null : Number((realSoh * 100).toFixed(2)),
         },
 
         scoring: {
@@ -701,4 +728,4 @@ export function optimizeRoutes({ googleData, batteryId, soc, soh, realSoc, realS
     };
 }
 
-export { clamp, TIME_WEIGHT, ENERGY_WEIGHT, BATTERY_WEIGHT };
+export { clamp, DEFAULT_SOH, TIME_WEIGHT, ENERGY_WEIGHT, BATTERY_WEIGHT };

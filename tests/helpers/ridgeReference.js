@@ -11,7 +11,8 @@ export function ridgeSoH(features) {
 }
 
 export function outOfTrainingRange(features) {
-  return FEATURES.filter((name) => { const [low, high] = RIDGE_MODEL.training_feature_range[name]; const value = Number(features[name]); return !(value >= low && value <= high); });
+  const outside = ([name, [low, high]]) => { const value = Number(features[name]); return !(value >= low && value <= high); };
+  return [...FEATURES.map((name) => [name, RIDGE_MODEL.training_feature_range[name]]), ...Object.entries(RIDGE_MODEL.input_check_range)].filter(outside).map(([name]) => name);
 }
 
 export const ridgeAI = {

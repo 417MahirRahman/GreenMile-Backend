@@ -1,6 +1,6 @@
 import { isIdentifier, isFiniteValue, isPositiveValue, sendError } from "../utils/validation.js";
 import { prisma } from "../lib/prisma.js";
-import { optimizeRoutes, clamp, TIME_WEIGHT, ENERGY_WEIGHT, BATTERY_WEIGHT } from "../services/routeOptimizationService.js";
+import { optimizeRoutes, clamp, DEFAULT_SOH, TIME_WEIGHT, ENERGY_WEIGHT, BATTERY_WEIGHT } from "../services/routeOptimizationService.js";
 import { getGoogleRoutes } from "../services/googleRoutesService.js";
 import { isValidPrediction } from "../services/sohPredictionService.js";
 
@@ -109,10 +109,11 @@ export const calculateRoutes = async (req, res) => {
     const realSoc = clamp(Number(batteryState.estimatedSoc), 0, 100);
 
     // Report Section 3.13: use the latest valid SoH, clamped to 0.1-1.0.
-    // No prediction, or a latest prediction flagged out of training range, falls back to 1.0.
+    // With no prediction, or one flagged out of training range, the health is unknown.
+    // Routing then assumes a worn battery instead of a perfect one, and warns the driver.
     const realSoh = isValidPrediction(latestPrediction)
       ? clamp(Number(latestPrediction.soh), 0.1, 1)
-      : 1;
+      : null;
 
     // ==================================================
     // OPTIONAL TEST BATTERY
@@ -120,7 +121,9 @@ export const calculateRoutes = async (req, res) => {
 
     let soc = realSoc;
 
-    let soh = realSoh;
+    let soh = realSoh ?? DEFAULT_SOH;
+
+    let sohSource = realSoh === null ? "assumed-default" : "prediction";
 
     let batteryDataSource = "database";
 
@@ -151,6 +154,8 @@ export const calculateRoutes = async (req, res) => {
         }
 
         soh = testSoh;
+
+        sohSource = "validation-test";
       }
 
       batteryDataSource = "validation-test";
@@ -238,7 +243,7 @@ export const calculateRoutes = async (req, res) => {
     }
 
 
-    return res.json(optimizeRoutes({ googleData, batteryId, soc, soh, realSoc, realSoh, batteryDataSource, weightSource, activeTimeWeight, activeEnergyWeight, activeBatteryWeight, batteryCapacityKWh }));
+    return res.json(optimizeRoutes({ googleData, batteryId, soc, soh, sohSource, realSoc, realSoh, batteryDataSource, weightSource, activeTimeWeight, activeEnergyWeight, activeBatteryWeight, batteryCapacityKWh }));
   } catch (error) {
     console.error("Route calculation error:", error.code || error.name || "Error");
 

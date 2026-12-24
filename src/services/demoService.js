@@ -10,11 +10,11 @@ const simulations = new Set();
 // Demo discharge profile inside the Ridge model's training range (report Section 4.13):
 // about 2 A constant-current discharge with NASA-like voltage and temperature.
 // "age" is the number of earlier demo cycles; it lowers voltage and raises temperature
-// slightly so the demo SoH falls gradually (about 0.99 to 0.84). Capped so every
+// slightly so the demo SoH falls gradually (about 0.99 to 0.89). Capped so every
 // feature stays inside the training range.
-const DEMO_VOLTAGE_CURVE = [4.15, 3.82, 3.68, 3.6, 3.53, 3.46, 3.34, 2.69];
+const DEMO_VOLTAGE_CURVE = [4.11, 3.82, 3.68, 3.6, 3.53, 3.46, 3.34, 2.69];
 const DEMO_CURRENT_A = -1.98;
-const DEMO_MAX_AGE = 55;
+const DEMO_MAX_AGE = 45;
 export function demoSample(sample, age) {
   const a = Math.min(Math.max(age, 0), DEMO_MAX_AGE);
   if (sample >= DEMO_VOLTAGE_CURVE.length) return { voltageValue: 3.45, currentValue: 0, temperatureValue: 37 + 0.015 * a };

@@ -23,7 +23,7 @@ test("SoH is ready after the first completed cycle, not the tenth", async () => 
   const { prisma, store } = memoryDatabase(clock);
   const { predictFromCycleFeatures } = await loadModule("src/services/sohPredictionService.js", { prisma, clock, ai: ridgeAI });
   assert.deepEqual(plain(await predictFromCycleFeatures("A")), { readyForPrediction: false, availableCycles: 0, requiredCycles: 1, remainingCycles: 1 });
-  store.features.push({ batteryId: "A", cycleNumber: 0, cycleInputRaw: 0, voltageMeanV: 3.5, voltageMinV: 2.4, currentAbsMeanA: 1.85, temperatureMeanC: 32.5, temperatureMaxC: 39.9, dischargeDurationS: 3000 });
+  store.features.push({ batteryId: "A", cycleNumber: 0, cycleInputRaw: 0, voltageMeanV: 3.5, voltageMinV: 2.4, currentAbsMeanA: 2, temperatureMeanC: 32.5, temperatureMaxC: 39.9, dischargeDurationS: 3000 });
   const result = await predictFromCycleFeatures("A");
   assert.equal(result.readyForPrediction, true);
   assert.equal(result.prediction.valid, true);

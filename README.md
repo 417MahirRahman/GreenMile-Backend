@@ -20,15 +20,21 @@ The VM-based test harness requires `--experimental-vm-modules`, already included
 
 `server.js` starts the listener; `app.js` mounts existing routes plus the demo router. Controllers handle HTTP boundaries. Services handle optimization, Google requests, battery transactions, legacy cycle aggregation, shared SoH prediction, user profiles and isolated demo simulation. Prisma remains the data layer without per-model repository wrappers.
 
-Frozen response fixtures were captured before production refactoring. They cover energy speed bands, traffic stress, relative normalization, battery stress, scoring, feasibility, recommendation tiers, ties and missing-SoH fallback. Battery fixtures cover initialization, positive/negative/idle currents, integration, EFC, energy, long gaps and completed cycle features. Do not regenerate these expectations to conceal a regression.
+Frozen response fixtures were captured before production refactoring. They cover energy speed bands, traffic stress, relative normalization, battery stress, scoring, feasibility, recommendation tiers, ties and the missing-SoH default. Battery fixtures cover initialization, positive/negative/idle currents, integration, EFC, energy, long gaps and completed cycle features. Do not regenerate these expectations to conceal a regression.
 
-Route calculation order, constants, rounding, clamps, penalties, reserve/recommendation rules, SoC/EFC math and discharge sessions remain unchanged. Numeric route settings now honour an explicit 0 (previously `EV_AUXILIARY_POWER_W=0` silently became 200 W).
+Route energy, scoring, rounding, clamps and penalties are unchanged. Three rules were corrected on purpose, and the fixtures were updated for them:
+
+- **Low charge:** when no route keeps the reserve (`LOW_RESERVE`) or none is feasible (`NO_FEASIBLE_ROUTE`), the route that uses the least energy, and so keeps the most charge, is recommended. The lowest score decides only among battery-safe routes.
+- **Unknown SoH:** without a valid prediction, routing assumes `ROUTE_DEFAULT_SOH` (default 0.8) instead of 1.0. The response reports `battery.sohSource` (`prediction`, `assumed-default` or `validation-test`) and a `battery.sohWarning` for the driver. `realBatteryValues.soh` is then `null`.
+- **SoC:** charge is counted against rated capacity x latest valid SoH, so a worn cell reaches 0% when it is really empty. Until a valid SoH exists, the rated capacity is used; `socCalculation.capacityBasis` says which one applied. EFC still uses the rated capacity.
+
+Numeric route settings now honour an explicit 0 (previously `EV_AUXILIARY_POWER_W=0` silently became 200 W).
 
 ## SoH model (Ridge regression)
 
 SoH comes from the GreenMile-SoH-API FastAPI service (`AI_SERVICE_URL`), which serves the Ridge regression model selected in the report (Sections 3.9 to 3.12). After every completed discharge session the backend sends the five physical features of that **one** cycle (`voltage_mean_v`, `voltage_min_v`, `current_abs_mean_a`, `temperature_mean_c`, `temperature_max_c`) as `{ batteryId, features }` to `POST /predict/soh`. SoH is therefore available after the first completed session. Cycle number and duration are still stored for the dashboard but are not model inputs.
 
-The service returns `outOfTrainingRange`. Predictions are stored with that list (`AIPrediction.outOfTrainingRange`, migration `20261217220000_add_soh_range_flag`). `GET /api/ai/soh/latest` adds `valid` and `displaySoHPercent` (null when flagged). Routing uses the latest prediction only if it is valid; otherwise it falls back to SoH 1.0. `POST /api/ai/soh` (research only) now takes `{ batteryId, features }`.
+The service returns `outOfTrainingRange`. Predictions are stored with that list (`AIPrediction.outOfTrainingRange`, migration `20261217220000_add_soh_range_flag`). `GET /api/ai/soh/latest` adds `valid` and `displaySoHPercent` (null when flagged). Routing uses the latest prediction only if it is valid; otherwise it assumes `ROUTE_DEFAULT_SOH` and returns a warning. `POST /api/ai/soh` (research only) now takes `{ batteryId, features }`.
 
 `scripts/routeSensitivity.js` recomputes report Tables 5.7 to 5.10 with the real `optimizeRoutes()` on the fixture routes. Normal route capacity comes from the authenticated user's resolved vehicle. The global capacity remains a default for direct service/research calls, never a fallback for invalid normal vehicle capacity.
 
@@ -93,4 +99,4 @@ Google and FastAPI requests have a 15-second per-request timeout covering header
 
 Existing `DATABASE_URL`, Firebase Admin fields, Google Routes keys, `AI_SERVICE_URL`, `PORT` and research model settings remain in use. No `.env`, credential, Firebase project, Google key, Prisma connection or model configuration was edited. Never print or commit their values.
 
-Before production deployment, review raw-device authentication, proof of battery possession, per-battery concurrent ingestion/locking, distributed simulation exclusion, request rate limits, CORS origins, readiness/graceful shutdown, telemetry/prediction freshness, guest cleanup, and cross-service integration. The real Supabase/PostgreSQL and FastAPI/model deployment were not exercised. Missing SoH still uses the original fallback of 1.0. CORS remains permissive to preserve current configuration.
+Before production deployment, review raw-device authentication, proof of battery possession, per-battery concurrent ingestion/locking, distributed simulation exclusion, request rate limits, CORS origins, readiness/graceful shutdown, telemetry/prediction freshness, guest cleanup, and cross-service integration. The real Supabase/PostgreSQL and FastAPI/model deployment were not exercised. CORS remains permissive to preserve current configuration.

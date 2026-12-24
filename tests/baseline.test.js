@@ -6,11 +6,14 @@ import { ridgeAI, outOfTrainingRange as referenceRange } from "./helpers/ridgeRe
 import { loadModule, memoryDatabase, response, dispatch, plain } from "./helpers/runtime.js";
 import { routeScenarios, routeBody, batteryTimeline } from "./helpers/scenarios.js";
 
-// Captured from the original implementation before refactoring.
+// Captured from the original implementation before refactoring, then updated once for three
+// intended changes: (1) below the reserve the route keeping the most charge is recommended,
+// (2) an unknown SoH is assumed to be 0.80 with a warning instead of 1.0, (3) SoC and used
+// capacity are counted against rated capacity x SoH, with the basis reported.
 const file = new URL("./fixtures/baseline.json", import.meta.url);
 const expected = JSON.parse(await readFile(file, "utf8"));
 const actual = { routes: [], battery: null };
-test("extracted route calculation text matches the original, normalizing line endings", async () => {
+test("route calculation text matches the reviewed version, normalizing line endings", async () => {
   const hashes = JSON.parse(await readFile(new URL("./fixtures/formula-hashes.json", import.meta.url), "utf8"));
   const source = (await readFile("src/services/routeOptimizationService.js", "utf8")).replaceAll("\r\n", "\n");
   const start = source.indexOf("    const routeCalculations =");

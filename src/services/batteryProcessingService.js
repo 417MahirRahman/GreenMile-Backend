@@ -1,5 +1,6 @@
 import { ApiError } from "../utils/validation.js";
 import { prisma } from "../lib/prisma.js";
+import { isValidPrediction } from "./sohPredictionService.js";
 // ======================================================
 // CONSTANTS
 // ======================================================
@@ -192,6 +193,22 @@ export async function processBatteryReading({ batteryId, voltageValue, currentVa
 
       const capacity = Number(batteryState.ratedCapacityMah);
 
+      // A worn battery holds less than its rated charge, so SoC is counted against
+      // rated capacity x latest valid SoH. Until a valid SoH exists, the rated
+      // capacity is used and reported in capacityBasis.
+      const latestPrediction = await tx.aIPrediction.findFirst({
+        where: { batteryId },
+        orderBy: { predictionTime: "desc" },
+      });
+
+      const hasValidSoh =
+        isValidPrediction(latestPrediction) &&
+        Number.isFinite(Number(latestPrediction.soh));
+
+      const usableCapacityMah = hasValidSoh
+        ? capacity * clamp(Number(latestPrediction.soh), 0.1, 1)
+        : capacity;
+
       const previousCurrent =
         batteryState.lastCurrent !== null
           ? Number(batteryState.lastCurrent)
@@ -272,16 +289,14 @@ export async function processBatteryReading({ batteryId, voltageValue, currentVa
         // ==========================================
 
         socChangePercent =
-          ((COULOMBIC_EFFICIENCY * transferredCapacityMah) / capacity) * 100;
+          ((COULOMBIC_EFFICIENCY * transferredCapacityMah) /
+            usableCapacityMah) *
+          100;
 
         newSoc = clamp(previousSoc + socChangePercent, 0, 100);
 
-        newUsedCapacityMah = clamp(
-          previousUsedCapacityMah -
-            COULOMBIC_EFFICIENCY * transferredCapacityMah,
-          0,
-          capacity,
-        );
+        // Derived from SoC so both stay consistent when a new SoH changes the usable capacity.
+        newUsedCapacityMah = usableCapacityMah * (1 - newSoc / 100);
 
         socStatus = "SoC updated using published coulomb-counting method";
 
@@ -556,6 +571,10 @@ export async function processBatteryReading({ batteryId, voltageValue, currentVa
           status: socStatus,
 
           ratedCapacityMah: capacity,
+
+          usableCapacityMah,
+
+          capacityBasis: hasValidSoh ? "rated-x-soh" : "rated",
 
           coulombicEfficiency: COULOMBIC_EFFICIENCY,
 

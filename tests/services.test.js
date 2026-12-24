@@ -133,6 +133,9 @@ test("batched demo writes exactly what per-reading ingestion would, continues ac
   const { simulateCycles } = await loadModule("src/services/demoService.js", { prisma, clock, ai: slowAI });
   const guest = { id: "guest", role: "GUEST" };
   await simulateCycles(guest, 3); await run(clock.now - 3 * 270000, 3, 0);
+  // The first batch saved SoH predictions, which now set the usable capacity for SoC.
+  assert.ok(store.predictions.length === 3);
+  reference.store.predictions.push(...store.predictions);
   clock.now += 3 * 270000 + 1000;
   const second = await simulateCycles(guest, 2); await run(clock.now - 2 * 270000, 2, 3);
   assert.equal(peak, 3);

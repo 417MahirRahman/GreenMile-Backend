@@ -55,7 +55,7 @@ const STATE_FIELDS = ["estimatedSoc", "usedCapacityMah", "totalDischargedCapacit
 // In-memory stand-in for the Prisma calls processBatteryReading makes, so a whole demo
 // batch runs through the normal pipeline without one database round trip per reading.
 // Everything it records is written afterwards in a single transaction.
-function demoBatch({ state, latestCycleNumber, sessionReadings }) {
+function demoBatch({ state, latestCycleNumber, latestPrediction, sessionReadings }) {
   let current = copy(state);
   const readings = [];
   const cycles = [];
@@ -77,6 +77,8 @@ function demoBatch({ state, latestCycleNumber, sessionReadings }) {
       create: async ({ data }) => { const row = { id: newId(), ...copy(data) }; readings.push(row); known.push(row); return copy(row); },
       findMany: async ({ where }) => known.filter((row) => inRange(row, where)).sort((a, b) => a.timestamp - b.timestamp).map(copy),
     },
+    // The latest saved SoH; this batch's own predictions are requested only after its readings.
+    aIPrediction: { findFirst: async () => latestPrediction },
     batteryCycleFeature: {
       findFirst: async () => {
         const last = cycles.at(-1)?.cycleNumber ?? latestCycleNumber;
@@ -113,10 +115,11 @@ export async function simulateCycles(user, cycles = 1) {
   try {
     // Start waking the SoH service now so it boots while the readings are prepared and saved.
     const sohReady = checkAIHealth(SOH_WAKE_TIMEOUT_MS).then(() => true, () => false);
-    const [vehicle, state, latestCycle] = await Promise.all([
+    const [vehicle, state, latestCycle, latestPrediction] = await Promise.all([
       ensureDemoVehicle(user),
       prisma.batteryState.findUnique({ where: { batteryId } }),
       prisma.batteryCycleFeature.findFirst({ where: { batteryId }, orderBy: { cycleNumber: "desc" }, select: { cycleNumber: true } }),
+      prisma.aIPrediction.findFirst({ where: { batteryId }, orderBy: { predictionTime: "desc" } }),
     ]);
     const end = Date.now();
     const start = end - cycles * CYCLE_SECONDS * 1000;
@@ -126,7 +129,7 @@ export async function simulateCycles(user, cycles = 1) {
     const sessionReadings = state?.activeDischargeStartedAt
       ? await prisma.batteryReading.findMany({ where: { batteryId, timestamp: { gte: state.activeDischargeStartedAt } }, orderBy: { timestamp: "asc" } })
       : [];
-    const batch = demoBatch({ state, latestCycleNumber: latestCycle?.cycleNumber ?? null, sessionReadings });
+    const batch = demoBatch({ state, latestCycleNumber: latestCycle?.cycleNumber ?? null, latestPrediction, sessionReadings });
     const completed = [];
     const priorCycles = Number(state?.completedDischargeCycles) || 0;
     for (let cycle = 0; cycle < cycles; cycle++) {

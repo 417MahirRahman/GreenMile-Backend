@@ -77,7 +77,7 @@ test("when no route is feasible, the route needing the least energy is recommend
   assert.equal(data.routes[data.recommendedRouteIndex].estimatedEnergyWh, Math.min(...data.routes.map((item) => item.estimatedEnergyWh)));
 });
 
-// Eq. 3.28: B = clip(F_T x (0.30 D + 0.15 L + 0.15 I) + 0.25 P_R + 0.15 T_s)
+// Report Eq. 3.30: B = clip(F_T x (0.30 D + 0.15 L + 0.15 I) + 0.25 P_R + 0.15 T_s)
 const healthy = { soh: 0.95, outOfTrainingRange: [] };
 
 test("average current of a route is its power over the usable battery energy, full stress at 1C", async () => {

@@ -11,6 +11,7 @@ test("real Express HTTP mounting, JSON parsing, authentication and owned route r
   store.users.push({ id: "owner", firebaseUid: "uid", role: "USER" });
   store.vehicles.push({ id: "vehicle", userId: "owner", batteryId: routeBody.batteryId, batteryCapacityKWh: 15 });
   store.states.push({ batteryId: routeBody.batteryId, estimatedSoc: 90 });
+  store.predictions.push({ batteryId: routeBody.batteryId, soh: 0.95, outOfTrainingRange: [], predictionTime: new Date(clock.now) });
   const { default: app } = await loadModule("src/app.js", { prisma, clock, env: { GOOGLE_ROUTES_API_KEY: "fixture" }, firebaseAuth: { verifyIdToken: async () => ({ uid: "uid" }) }, modules: { express: { default: express }, cors: { default: cors }, "dotenv/config": {} }, fetch: async () => ({ ok: true, status: 200, json: async () => ({ routes: googleRoutes }) }) });
   const server = app.listen(0, "127.0.0.1");
   await new Promise((resolve, reject) => { server.once("listening", resolve); server.once("error", reject); });

@@ -134,7 +134,7 @@ test("batched demo writes exactly what per-reading ingestion would, continues ac
   const guest = { id: "guest", role: "GUEST" };
   await simulateCycles(guest, 4);
   assert.equal(store.predictions.length, 4);
-  // Session 1 has no SoH yet; its prediction sets the usable capacity for the rest of the batch.
+  // Session 1 has no SoH yet, so SoC uses the rated capacity; its prediction sets the usable capacity for the rest of the batch.
   await run(clock.now - 4 * 270000, 1, 0);
   reference.store.predictions.push(store.predictions[0]);
   await run(clock.now - 3 * 270000, 3, 1);
@@ -168,7 +168,7 @@ test("a new demo battery uses its own SoH after session 1 and ends above the 20%
   assert.ok(soc.every((value, index) => !index || value <= soc[index - 1]));
   const session1 = store.readings[8].cycleCount * 2000; // mAh given in session 1
   const later = store.states[0].totalDischargedCapacityMah - session1;
-  const expected = 90 - (session1 / (2000 * 0.8)) * 100 - (later / (2000 * store.predictions[0].soh)) * 100;
+  const expected = 90 - (session1 / 2000) * 100 - (later / (2000 * store.predictions[0].soh)) * 100;
   assert.ok(Math.abs(soc.at(-1) - expected) < 1e-6, `${soc.at(-1)} should be ${expected}`);
   assert.ok(soc.at(-1) > 20);
 });

@@ -18,12 +18,6 @@ const EV_BATTERY_CAPACITY_KWH =
 
 const EV_MIN_RESERVE_SOC = envNumber("EV_MIN_RESERVE_SOC", 20);
 
-// SoH assumed when a battery has no valid prediction. 80% is the usual end-of-life
-// threshold for EV batteries, so an unknown battery is treated as worn, not as new.
-const configuredDefaultSoh = envNumber("ROUTE_DEFAULT_SOH", 0.8);
-const DEFAULT_SOH =
-  configuredDefaultSoh >= 0.1 && configuredDefaultSoh <= 1 ? configuredDefaultSoh : 0.8;
-
 // ======================================================
 // GREENMILE ROUTE WEIGHTS
 // ======================================================
@@ -67,9 +61,6 @@ const FULL_STRESS_C_RATE = 1;
 const REFERENCE_TEMPERATURE_C = 25;
 const MAX_STRESS_TEMPERATURE_C = 45;
 
-// Used when the battery has no recent, plausible temperature reading: a warm battery,
-// the middle of the heat range, so unknown heat is not treated as no heat.
-const DEFAULT_TEMPERATURE_C = 35;
 const MAX_TEMPERATURE_AGE_MS = 60 * 60 * 1000;
 
 // ======================================================
@@ -147,8 +138,9 @@ const clamp = (value, min, max) => {
   return Math.min(Math.max(value, min), max);
 };
 
+// Without a temperature, heat is left out: a multiplier of 1 changes nothing.
 const temperatureStressFactor = (temperatureC) =>
-  1 + clamp((temperatureC - REFERENCE_TEMPERATURE_C) / (MAX_STRESS_TEMPERATURE_C - REFERENCE_TEMPERATURE_C), 0, 1);
+  temperatureC === null ? 1 : 1 + clamp((temperatureC - REFERENCE_TEMPERATURE_C) / (MAX_STRESS_TEMPERATURE_C - REFERENCE_TEMPERATURE_C), 0, 1);
 
 // The latest reading counts only if it is at most an hour old and physically plausible.
 // A DS18B20 reports -127 C when disconnected and 85 C after a power-on reset.
@@ -161,7 +153,7 @@ const routingTemperature = (reading, now = Date.now()) => {
 
   return usable
     ? { temperatureC, temperatureSource: "sensor" }
-    : { temperatureC: DEFAULT_TEMPERATURE_C, temperatureSource: "assumed-default" };
+    : { temperatureC: null, temperatureSource: "unavailable" };
 };
 
 const parseDurationSeconds = (duration) => {
@@ -278,9 +270,28 @@ const calculateTrafficIntervalStats = (intervals) => {
   };
 };
 
+// Without a valid SoH the usable energy of the battery is unknown, so every value that
+// depends on it is returned as null instead of being calculated from an invented SoH.
+const UNKNOWN_BATTERY_VALUES = {
+  projectedSocDrop: null,
+  projectedArrivalSoc: null,
+  reservePenalty: null,
+  depletionRatio: null,
+  healthAdjustedLoad: null,
+  averageCRate: null,
+  currentStress: null,
+  batteryStressScore: null,
+  finalScore: null,
+  feasible: null,
+  reserveSafe: null,
+  safeForBattery: null,
+};
 
-export function optimizeRoutes({ googleData, batteryId, soc, soh, sohSource = "prediction", temperatureC = DEFAULT_TEMPERATURE_C, temperatureSource = "assumed-default", realSoc, realSoh, batteryDataSource = "database", weightSource = "environment", activeTimeWeight = TIME_WEIGHT, activeEnergyWeight = ENERGY_WEIGHT, activeBatteryWeight = BATTERY_WEIGHT, batteryCapacityKWh = EV_BATTERY_CAPACITY_KWH }) {
-  const sohPercent = soh * 100;
+const round = (value, digits) => value === null ? null : Number(value.toFixed(digits));
+
+export function optimizeRoutes({ googleData, batteryId, soc, soh, sohSource = "prediction", temperatureC = null, temperatureSource = "unavailable", realSoc, realSoh, batteryDataSource = "database", weightSource = "environment", activeTimeWeight = TIME_WEIGHT, activeEnergyWeight = ENERGY_WEIGHT, activeBatteryWeight = BATTERY_WEIGHT, batteryCapacityKWh = EV_BATTERY_CAPACITY_KWH }) {
+  const healthKnown = soh !== null;
+  const sohPercent = healthKnown ? soh * 100 : null;
   const nominalBatteryWh = batteryCapacityKWh * 1000;
   const effectiveBatteryWh = nominalBatteryWh * soh;
   const availableBatteryWh = effectiveBatteryWh * (soc / 100);
@@ -617,6 +628,8 @@ export function optimizeRoutes({ googleData, batteryId, soc, soh, sohSource = "p
 
         finalScore: Number(finalScore.toFixed(4)),
 
+        ...(healthKnown ? {} : UNKNOWN_BATTERY_VALUES),
+
         recommended: false,
       };
     });
@@ -634,7 +647,11 @@ export function optimizeRoutes({ googleData, batteryId, soc, soh, sohSource = "p
     let candidates;
     let recommendationLevel;
 
-    if (batterySafeRoutes.length > 0) {
+    if (!healthKnown) {
+      candidates = [];
+
+      recommendationLevel = "HEALTH_UNKNOWN";
+    } else if (batterySafeRoutes.length > 0) {
       candidates = batterySafeRoutes;
 
       recommendationLevel = "BATTERY_SAFE";
@@ -655,6 +672,7 @@ export function optimizeRoutes({ googleData, batteryId, soc, soh, sohSource = "p
     // Battery-safe routes: lowest score wins.
     // Below the reserve: keeping charge matters more than time, so the route
     // that uses the least energy (highest arrival SoC) wins. Score breaks ties.
+    // Without a valid SoH there are no candidates, so no route is recommended.
     // ==================================================
 
     const saveCharge = recommendationLevel !== "BATTERY_SAFE";
@@ -664,7 +682,7 @@ export function optimizeRoutes({ googleData, batteryId, soc, soh, sohSource = "p
         ? route.estimatedEnergyWh < best.estimatedEnergyWh
         : route.finalScore < best.finalScore;
 
-    let bestRoute = candidates[0];
+    let bestRoute = candidates[0] ?? null;
 
     for (let i = 1; i < candidates.length; i++) {
       if (isBetter(candidates[i], bestRoute)) {
@@ -673,7 +691,7 @@ export function optimizeRoutes({ googleData, batteryId, soc, soh, sohSource = "p
     }
 
     const bestRouteArrayIndex = scoredRoutes.findIndex(
-      (route) => route.routeIndex === bestRoute.routeIndex,
+      (route) => route.routeIndex === bestRoute?.routeIndex,
     );
 
     if (bestRouteArrayIndex >= 0) {
@@ -686,7 +704,10 @@ export function optimizeRoutes({ googleData, batteryId, soc, soh, sohSource = "p
 
     let recommendationMessage;
 
-    if (recommendationLevel === "BATTERY_SAFE") {
+    if (recommendationLevel === "HEALTH_UNKNOWN") {
+      recommendationMessage =
+        "Routes are shown with time, distance, energy and traffic only. Complete one discharge cycle to get a battery-based recommendation.";
+    } else if (recommendationLevel === "BATTERY_SAFE") {
       recommendationMessage =
         "Recommended route is physically feasible and maintains the configured battery reserve.";
     } else if (recommendationLevel === "LOW_RESERVE") {
@@ -717,35 +738,35 @@ export function optimizeRoutes({ googleData, batteryId, soc, soh, sohSource = "p
 
           soc: Number(soc.toFixed(2)),
 
-          soh: Number(soh.toFixed(6)),
+          soh: round(soh, 6),
 
-          sohPercent: Number(sohPercent.toFixed(2)),
+          sohPercent: round(sohPercent, 2),
 
           sohSource,
 
           sohWarning:
-            sohSource === "assumed-default"
-              ? `Battery health is not known yet. ${Number(sohPercent.toFixed(2))}% is assumed for this route, so the real range may differ.`
+            !healthKnown
+              ? "Battery health (SoH) is not available for this battery yet. It is estimated after one complete discharge cycle within the conditions the model was trained on. Until then, arrival charge, battery stress and a recommended route are not shown."
               : null,
 
-          temperatureC: Number(temperatureC.toFixed(2)),
+          temperatureC: round(temperatureC, 2),
 
           temperatureSource,
 
           temperatureWarning:
-            temperatureSource === "assumed-default"
-              ? `No recent battery temperature. ${temperatureC} °C is assumed for the battery-stress score.`
+            healthKnown && temperatureC === null
+              ? "There is no recent battery temperature, so battery heat is not included in the battery-stress score."
               : null,
 
-          temperatureStressFactor: Number(temperatureFactor.toFixed(4)),
+          temperatureStressFactor: temperatureC === null ? null : round(temperatureFactor, 4),
 
           routingBatteryCapacityKWh: batteryCapacityKWh,
 
           nominalBatteryWh: Number(nominalBatteryWh.toFixed(2)),
 
-          effectiveBatteryWh: Number(effectiveBatteryWh.toFixed(2)),
+          effectiveBatteryWh: healthKnown ? round(effectiveBatteryWh, 2) : null,
 
-          availableBatteryWh: Number(availableBatteryWh.toFixed(2)),
+          availableBatteryWh: healthKnown ? round(availableBatteryWh, 2) : null,
 
           minimumReserveSoc: EV_MIN_RESERVE_SOC,
         },
@@ -794,11 +815,11 @@ export function optimizeRoutes({ googleData, batteryId, soc, soh, sohSource = "p
 
         recommendationMessage,
 
-        recommendedRouteIndex: bestRoute.routeIndex,
+        recommendedRouteIndex: bestRoute?.routeIndex ?? null,
 
         routes: scoredRoutes,
       },
     };
 }
 
-export { clamp, routingTemperature, DEFAULT_SOH, TIME_WEIGHT, ENERGY_WEIGHT, BATTERY_WEIGHT };
+export { clamp, routingTemperature, TIME_WEIGHT, ENERGY_WEIGHT, BATTERY_WEIGHT };

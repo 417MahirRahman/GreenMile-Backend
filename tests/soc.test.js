@@ -5,12 +5,12 @@ import { loadModule, memoryDatabase } from "./helpers/runtime.js";
 const batteryId = "cell";
 
 // Discharges a 2000 mAh cell at 2 A in one-minute steps and returns the last result.
-async function discharge({ prediction, minutes, initialSoc = 100, current = -2, env, onMinute }) {
+async function discharge({ prediction, minutes, initialSoc = 100, current = -2, onMinute }) {
   const clock = { now: Date.parse("2026-01-01T00:00:00Z") };
   const start = clock.now;
   const { prisma, store } = memoryDatabase(clock);
   if (prediction) store.predictions.push({ batteryId, predictionTime: new Date(start - 1000), outOfTrainingRange: [], ...prediction });
-  const { processBatteryReading } = await loadModule("src/services/batteryProcessingService.js", { prisma, clock, env });
+  const { processBatteryReading } = await loadModule("src/services/batteryProcessingService.js", { prisma, clock });
   let result;
   for (let minute = 0; minute <= minutes; minute++) {
     clock.now = start + minute * 60000;
@@ -33,35 +33,30 @@ test("charging a worn cell also counts against its usable capacity", async () =>
   near((await discharge({ prediction: { soh: 0.5 }, minutes: 15, initialSoc: 20, current: 2 })).batteryState.estimatedSoc, 70); // 500 of 1000 mAh
 });
 
-test("without a valid SoH the routing default of 0.80 is assumed and reported", async () => {
+test("without a valid SoH, SoC is counted against the rated capacity and reported as such", async () => {
   for (const prediction of [null, { soh: 0.5, outOfTrainingRange: ["voltage_mean_v"] }]) {
-    const result = await discharge({ prediction, minutes: 24 }); // 800 of 1600 mAh
+    const result = await discharge({ prediction, minutes: 30 }); // 1000 of 2000 mAh
     near(result.batteryState.estimatedSoc, 50);
-    near(result.batteryState.usedCapacityMah, 800);
-    near(result.socCalculation.usableCapacityMah, 1600);
-    assert.equal(result.socCalculation.capacityBasis, "rated-x-assumed-soh");
+    near(result.batteryState.usedCapacityMah, 1000);
+    near(result.socCalculation.usableCapacityMah, 2000);
+    assert.equal(result.socCalculation.capacityBasis, "rated");
   }
 });
 
-test("the first reading already uses and reports the assumed SoH", async () => {
+test("the first reading already reports the capacity it is based on", async () => {
   const result = await discharge({ minutes: 0, initialSoc: 90 });
-  near(result.batteryState.estimatedSoc, 90);
-  near(result.batteryState.usedCapacityMah, 160); // 10% of 1600 mAh
-  near(result.socCalculation.usableCapacityMah, 1600);
-  assert.equal(result.socCalculation.capacityBasis, "rated-x-assumed-soh");
-});
-
-test("SoC follows the same ROUTE_DEFAULT_SOH setting as routing", async () => {
-  near((await discharge({ minutes: 30, env: { ROUTE_DEFAULT_SOH: "0.5" } })).batteryState.estimatedSoc, 0); // 1000 of 1000 mAh
+  near(result.batteryState.usedCapacityMah, 200); // 10% of 2000 mAh
+  near(result.socCalculation.usableCapacityMah, 2000);
+  assert.equal(result.socCalculation.capacityBasis, "rated");
 });
 
 test("the first valid SoH changes the rate of discharge but SoC does not jump", async () => {
   const at = async (minutes) => discharge({ minutes, onMinute: ({ minute, store, now }) => {
-    if (minute === 25) store.predictions.push({ batteryId, soh: 1, outOfTrainingRange: [], predictionTime: new Date(now - 1000) });
+    if (minute === 31) store.predictions.push({ batteryId, soh: 0.8, outOfTrainingRange: [], predictionTime: new Date(now - 1000) });
   } });
-  near((await at(24)).batteryState.estimatedSoc, 50);
-  const next = await at(25); // one more minute = 33.3 mAh of 2000 mAh
-  near(next.batteryState.estimatedSoc, 50 - 100 / 60);
+  near((await at(30)).batteryState.estimatedSoc, 50);
+  const next = await at(31); // one more minute = 33.3 mAh, now of 1600 mAh
+  near(next.batteryState.estimatedSoc, 50 - 100 / 48);
   assert.equal(next.socCalculation.capacityBasis, "rated-x-soh");
 });
 

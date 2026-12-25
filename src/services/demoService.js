@@ -143,7 +143,7 @@ export async function simulateCycles(user, cycles = 1) {
       }
       completed.push(result.aiCycle.completedCycle);
       // Like a real battery, a new demo battery uses its own SoH once session 1 is complete.
-      // If the SoH service does not answer, the assumed SoH stays in use.
+      // If the SoH service does not answer, SoC stays relative to the rated capacity.
       if (cycle === 0 && cycles > 1 && completed[0] && !isValidPrediction(latestPrediction) && await sohReady) {
         firstOutcome = await requestPrediction(completed[0], SOH_PREDICT_TIMEOUT_MS);
         if (firstOutcome.value) batch.usePrediction(firstOutcome.value.data);

@@ -1,7 +1,6 @@
 import { ApiError } from "../utils/validation.js";
 import { prisma } from "../lib/prisma.js";
 import { isValidPrediction } from "./sohPredictionService.js";
-import { DEFAULT_SOH } from "./routeOptimizationService.js";
 // ======================================================
 // CONSTANTS
 // ======================================================
@@ -48,16 +47,16 @@ const getChargingStatus = (current) => {
 };
 
 // A worn battery holds less than its rated charge, so SoC is counted against rated
-// capacity x latest valid SoH. Until a valid SoH exists, the same SoH as in routing
-// (ROUTE_DEFAULT_SOH) is assumed, and capacityBasis says so.
+// capacity x latest valid SoH. Until a valid SoH exists, SoC is relative to the rated
+// capacity, and capacityBasis says so.
 const getUsableCapacity = (capacity, prediction) => {
   const hasValidSoh =
     isValidPrediction(prediction) && Number.isFinite(Number(prediction.soh));
 
   return {
     usableCapacityMah:
-      capacity * (hasValidSoh ? clamp(Number(prediction.soh), 0.1, 1) : DEFAULT_SOH),
-    capacityBasis: hasValidSoh ? "rated-x-soh" : "rated-x-assumed-soh",
+      hasValidSoh ? capacity * clamp(Number(prediction.soh), 0.1, 1) : capacity,
+    capacityBasis: hasValidSoh ? "rated-x-soh" : "rated",
   };
 };
 

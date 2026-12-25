@@ -42,17 +42,22 @@ const ROUTE_WEIGHTS = {
 //
 // Must match routeRoutes.js
 //
-// 40% depletion
+// 30% depletion
+// 15% health-adjusted load
+// 15% average current of the route
 // 25% reserve penalty
-// 20% health-adjusted load
 // 15% traffic stress
+//
+// The first three are multiplied by the battery-heat factor of
+// the first API response.
 //
 // ======================================================
 
 const STRESS_WEIGHTS = {
-  depletion: 0.4,
+  depletion: 0.3,
+  health: 0.15,
+  current: 0.15,
   reserve: 0.25,
-  health: 0.2,
   traffic: 0.15,
 };
 
@@ -346,6 +351,7 @@ const recalculateRouteForBattery = ({
   batteryScenario,
   nominalBatteryWh,
   minimumReserveSoc,
+  temperatureFactor,
 }) => {
   const soc = batteryScenario.soc;
 
@@ -448,13 +454,25 @@ const recalculateRouteForBattery = ({
   const trafficStressScore = Number(route.trafficStressScore || 0);
 
   // ====================================================
+  // AVERAGE CURRENT OF THE ROUTE (C-RATE)
+  // ====================================================
+
+  const durationHours = Number(route.durationSeconds) / 3600;
+
+  const averageCRate = durationHours > 0 ? depletionRatio / durationHours : 0;
+
+  const currentStress = clamp(averageCRate, 0, 1);
+
+  // ====================================================
   // BATTERY STRESS PROXY
   // ====================================================
 
   const batteryStressScore = clamp(
-    STRESS_WEIGHTS.depletion * clamp(depletionRatio, 0, 1) +
+    temperatureFactor *
+      (STRESS_WEIGHTS.depletion * clamp(depletionRatio, 0, 1) +
+        STRESS_WEIGHTS.health * healthAdjustedLoad +
+        STRESS_WEIGHTS.current * currentStress) +
       STRESS_WEIGHTS.reserve * reservePenalty +
-      STRESS_WEIGHTS.health * healthAdjustedLoad +
       STRESS_WEIGHTS.traffic * trafficStressScore,
 
     0,
@@ -523,6 +541,10 @@ const recalculateRouteForBattery = ({
     depletionRatio: Number(depletionRatio.toFixed(6)),
 
     healthAdjustedLoad: Number(healthAdjustedLoad.toFixed(6)),
+
+    averageCRate: Number(averageCRate.toFixed(4)),
+
+    currentStress: Number(currentStress.toFixed(4)),
 
     batteryStressScore: Number(batteryStressScore.toFixed(4)),
 
@@ -739,6 +761,8 @@ const runValidation = async () => {
             nominalBatteryWh,
 
             minimumReserveSoc,
+
+            temperatureFactor: Number(data.battery?.temperatureStressFactor) || 1,
           }),
         );
 

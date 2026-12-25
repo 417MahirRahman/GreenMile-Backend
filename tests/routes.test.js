@@ -3,9 +3,12 @@ import assert from "node:assert/strict";
 import { loadModule, dispatch } from "./helpers/runtime.js";
 import { googleRoutes, routeBody } from "./helpers/scenarios.js";
 
-async function route({ soc, prediction, env = {}, role = "USER", body = {} }) {
-  const prisma = { user: { findUnique: async () => ({ id: "owner", role }) }, vehicle: { findUnique: async () => ({ userId: "owner", batteryId: routeBody.batteryId, batteryCapacityKWh: 15 }) }, batteryState: { findUnique: async () => ({ estimatedSoc: soc }) }, aIPrediction: { findFirst: async () => prediction } };
-  const { default: router } = await loadModule("src/routes/routeRoutes.js", { prisma, firebaseAuth: { verifyIdToken: async () => ({ uid: "firebase-owner" }) }, env: { GOOGLE_ROUTES_API_KEY: "fixture-key", ...env }, fetch: async () => ({ ok: true, status: 200, json: async () => ({ routes: googleRoutes }) }) });
+const NOW = Date.parse("2026-01-01T00:00:00Z"); // the fixed clock of loadModule
+const reading = (temperature, minutesAgo = 0) => ({ temperature, timestamp: new Date(NOW - minutesAgo * 60000) });
+
+async function route({ soc, prediction, latest = reading(25), env = {}, role = "USER", body = {}, routes = googleRoutes }) {
+  const prisma = { user: { findUnique: async () => ({ id: "owner", role }) }, vehicle: { findUnique: async () => ({ userId: "owner", batteryId: routeBody.batteryId, batteryCapacityKWh: 15 }) }, batteryState: { findUnique: async () => ({ estimatedSoc: soc }) }, aIPrediction: { findFirst: async () => prediction }, batteryReading: { findFirst: async () => latest } };
+  const { default: router } = await loadModule("src/routes/routeRoutes.js", { prisma, firebaseAuth: { verifyIdToken: async () => ({ uid: "firebase-owner" }) }, env: { GOOGLE_ROUTES_API_KEY: "fixture-key", ...env }, fetch: async () => ({ ok: true, status: 200, json: async () => ({ routes }) }) });
   const result = await dispatch(router, "post", "/", { headers: { authorization: "Bearer fixture-token" }, body: { ...routeBody, ...body } });
   assert.equal(result.statusCode, 200);
   return result.body.data;
@@ -72,4 +75,55 @@ test("when no route is feasible, the route needing the least energy is recommend
   const data = await route({ soc: 0.5, prediction: { soh: 0.5 } });
   assert.equal(data.recommendationLevel, "NO_FEASIBLE_ROUTE");
   assert.equal(data.routes[data.recommendedRouteIndex].estimatedEnergyWh, Math.min(...data.routes.map((item) => item.estimatedEnergyWh)));
+});
+
+// Eq. 3.28: B = clip(F_T x (0.30 D + 0.15 L + 0.15 I) + 0.25 P_R + 0.15 T_s)
+const healthy = { soh: 0.95, outOfTrainingRange: [] };
+
+test("average current of a route is its power over the usable battery energy, full stress at 1C", async () => {
+  const data = await route({ soc: 90, prediction: healthy });
+  // Route 2: 250 Wh in 0.1 h = 2,500 W; 2,500 / 14,250 Wh = 0.1754C
+  assert.equal(data.routes[1].averageCRate, 0.1754);
+  assert.equal(data.routes[1].currentStress, 0.1754);
+  // 16 km in 100 s would need far more than 1C, so the stress is capped.
+  const [fast] = (await route({ soc: 90, prediction: healthy, routes: [{ distanceMeters: 16000, duration: "100s", staticDuration: "100s" }] })).routes;
+  assert.ok(fast.averageCRate > 1);
+  assert.equal(fast.currentStress, 1);
+  const [still] = (await route({ soc: 90, prediction: healthy, routes: [{ distanceMeters: 0, duration: "0s" }] })).routes;
+  assert.equal(still.averageCRate, 0);
+});
+
+test("the stress score combines depletion, load, current, reserve and traffic, worked by hand", async () => {
+  const [, second] = (await route({ soc: 90, prediction: healthy })).routes;
+  const d = 250 / 14250, traffic = 60 / 300;
+  assert.equal(second.batteryStressScore, Number((0.3 * d + 0.15 * (d / 0.95) + 0.15 * (2500 / 14250) + 0.15 * traffic).toFixed(4)));
+});
+
+test("battery heat multiplies the battery-use terms: 1.0 up to 25 C, 1.5 at 35 C, 2.0 from 45 C", async () => {
+  const at = async (temperature) => (await route({ soc: 90, prediction: healthy, latest: reading(temperature) }));
+  const cool = await at(25);
+  for (const [temperature, factor] of [[10, 1], [25, 1], [35, 1.5], [45, 2], [60, 2]]) {
+    const data = await at(temperature);
+    assert.equal(data.battery.temperatureStressFactor, factor);
+    assert.equal(data.battery.temperatureC, temperature);
+    assert.equal(data.battery.temperatureSource, "sensor");
+    assert.equal(data.battery.temperatureWarning, null);
+    // Traffic is outside the multiplier, so only the rest scales.
+    data.routes.forEach((item, index) => {
+      const traffic = 0.15 * item.trafficStressScore;
+      assert.ok(Math.abs((item.batteryStressScore - traffic) - factor * (cool.routes[index].batteryStressScore - traffic)) < 0.0003);
+    });
+  }
+});
+
+test("a missing, old or impossible temperature is replaced by a warm 35 C with a warning", async () => {
+  // -127 C and 85 C are the DS18B20 disconnected and power-on values.
+  for (const latest of [null, reading(25, 61), reading(-127), reading(85), reading(NaN)]) {
+    const { battery } = await route({ soc: 90, prediction: healthy, latest });
+    assert.equal(battery.temperatureC, 35);
+    assert.equal(battery.temperatureSource, "assumed-default");
+    assert.equal(battery.temperatureStressFactor, 1.5);
+    assert.match(battery.temperatureWarning, /35 °C is assumed/);
+  }
+  assert.equal((await route({ soc: 90, prediction: healthy, latest: reading(25, 60) })).battery.temperatureSource, "sensor");
 });

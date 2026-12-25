@@ -22,11 +22,13 @@ The VM-based test harness requires `--experimental-vm-modules`, already included
 
 Frozen response fixtures were captured before production refactoring. They cover energy speed bands, traffic stress, relative normalization, battery stress, scoring, feasibility, recommendation tiers, ties and the missing-SoH default. Battery fixtures cover initialization, positive/negative/idle currents, integration, EFC, energy, long gaps and completed cycle features. Do not regenerate these expectations to conceal a regression.
 
-Route energy, scoring, rounding, clamps and penalties are unchanged. Three rules were corrected on purpose, and the fixtures were updated for them:
+Route energy, time and energy scores, rounding and penalties are unchanged. Four rules were changed on purpose, and the fixtures were updated for them:
 
 - **Low charge:** when no route keeps the reserve (`LOW_RESERVE`) or none is feasible (`NO_FEASIBLE_ROUTE`), the route that uses the least energy, and so keeps the most charge, is recommended. The lowest score decides only among battery-safe routes.
 - **Unknown SoH:** without a valid prediction, routing assumes `ROUTE_DEFAULT_SOH` (default 0.8) instead of 1.0. The response reports `battery.sohSource` (`prediction`, `assumed-default` or `validation-test`) and a `battery.sohWarning` for the driver. `realBatteryValues.soh` is then `null`.
 - **SoC:** charge is counted against rated capacity x latest valid SoH, so a worn cell reaches 0% when it is really empty. Until a valid SoH exists, the rated capacity is used; `socCalculation.capacityBasis` says which one applied. EFC still uses the rated capacity.
+
+- **Stress score:** `B = clip(F_T x (0.30 D + 0.15 L + 0.15 I) + 0.25 P_R + 0.15 T_s)`. `I` is the route's estimated average C-rate (energy / usable battery energy / hours; 1C or more counts as 1). `F_T` is battery heat: 1.0 up to 25 °C, rising to 2.0 at 45 °C. It uses the latest reading of the battery; if that is missing, older than 60 minutes or implausible, 35 °C is assumed and the response has `battery.temperatureSource: "assumed-default"` and a `battery.temperatureWarning`. The weights are design choices.
 
 Numeric route settings now honour an explicit 0 (previously `EV_AUXILIARY_POWER_W=0` silently became 200 W).
 

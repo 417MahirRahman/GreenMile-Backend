@@ -1,6 +1,6 @@
 import { isIdentifier, isFiniteValue, isPositiveValue, sendError } from "../utils/validation.js";
 import { prisma } from "../lib/prisma.js";
-import { optimizeRoutes, clamp, routingTemperature, DEFAULT_SOH, TIME_WEIGHT, ENERGY_WEIGHT, BATTERY_WEIGHT } from "../services/routeOptimizationService.js";
+import { optimizeRoutes, clamp, routingTemperature, TIME_WEIGHT, ENERGY_WEIGHT, BATTERY_WEIGHT } from "../services/routeOptimizationService.js";
 import { getGoogleRoutes } from "../services/googleRoutesService.js";
 import { isValidPrediction } from "../services/sohPredictionService.js";
 
@@ -126,7 +126,8 @@ export const calculateRoutes = async (req, res) => {
 
     // Report Section 3.13: use the latest valid SoH, clamped to 0.1-1.0.
     // With no prediction, or one flagged out of training range, the health is unknown.
-    // Routing then assumes a worn battery instead of a perfect one, and warns the driver.
+    // No value is invented: the routes are returned without battery-based values or a
+    // recommendation, and the driver is told that one complete discharge cycle is needed.
     const realSoh = isValidPrediction(latestPrediction)
       ? clamp(Number(latestPrediction.soh), 0.1, 1)
       : null;
@@ -137,9 +138,9 @@ export const calculateRoutes = async (req, res) => {
 
     let soc = realSoc;
 
-    let soh = realSoh ?? DEFAULT_SOH;
+    let soh = realSoh;
 
-    let sohSource = realSoh === null ? "assumed-default" : "prediction";
+    let sohSource = realSoh === null ? "unavailable" : "prediction";
 
     let batteryDataSource = "database";
 

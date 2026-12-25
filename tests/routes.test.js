@@ -27,20 +27,35 @@ test("low SoC, worn battery (22% SoC, SoH 0.80) recommends Route 1 and stays BAT
   assert.equal(worn.routes[1].reserveSafe, false);
 });
 
-test("without a valid SoH, routing assumes a worn battery (0.80) and says so", async () => {
+const batteryFields = ["projectedSocDrop", "projectedArrivalSoc", "reservePenalty", "depletionRatio", "healthAdjustedLoad", "averageCRate", "currentStress", "batteryStressScore", "finalScore", "feasible", "reserveSafe", "safeForBattery"];
+
+test("without a valid SoH, no battery value is invented and no route is recommended", async () => {
   for (const prediction of [null, { soh: 0.5, outOfTrainingRange: ["voltage_mean_v"] }]) {
     const data = await route({ soc: 22, prediction });
-    assert.equal(data.battery.soh, 0.8);
-    assert.equal(data.battery.sohSource, "assumed-default");
-    assert.match(data.battery.sohWarning, /80%/);
+    assert.equal(data.recommendationLevel, "HEALTH_UNKNOWN");
+    assert.equal(data.recommendedRouteIndex, null);
+    assert.match(data.recommendationMessage, /complete one discharge cycle/i);
+    for (const key of ["soh", "sohPercent", "effectiveBatteryWh", "availableBatteryWh"]) assert.equal(data.battery[key], null, key);
+    assert.equal(data.battery.sohSource, "unavailable");
+    assert.match(data.battery.sohWarning, /one complete discharge cycle/);
     assert.equal(data.realBatteryValues.soh, null);
-    assert.equal(data.realBatteryValues.sohPercent, null);
-    // Same choice as a measured SoH of 0.80, not the healthy-battery choice (Route 2).
-    assert.equal(data.recommendedRouteIndex, 0);
+    for (const item of data.routes) {
+      assert.equal(item.recommended, false);
+      for (const key of batteryFields) assert.equal(item[key], null, key);
+    }
   }
 });
 
-test("a valid SoH is used as measured, without a warning", async () => {
+test("without a valid SoH, the routes still show time, energy and traffic", async () => {
+  const known = await route({ soc: 90, prediction: { soh: 0.9 } });
+  const unknown = await route({ soc: 90, prediction: null });
+  assert.equal(unknown.routes.length, known.routes.length);
+  for (const key of ["durationSeconds", "distanceKm", "estimatedEnergyWh", "trafficStressScore", "timeScore", "energyScore"]) {
+    assert.deepEqual(unknown.routes.map((item) => item[key]), known.routes.map((item) => item[key]), key);
+  }
+});
+
+test("a valid SoH estimate is used, without a warning", async () => {
   for (const prediction of [{ soh: 0.5, outOfTrainingRange: [] }, { soh: 0.5 }]) {
     const data = await route({ soc: 22, prediction });
     assert.equal(data.battery.soh, 0.5);
@@ -50,17 +65,13 @@ test("a valid SoH is used as measured, without a warning", async () => {
   }
 });
 
-test("the assumed SoH is configurable and an invalid setting keeps 0.80", async () => {
-  assert.equal((await route({ soc: 90, prediction: null, env: { ROUTE_DEFAULT_SOH: "0.7" } })).battery.soh, 0.7);
-  for (const bad of ["0", "1.5", "abc", ""]) assert.equal((await route({ soc: 90, prediction: null, env: { ROUTE_DEFAULT_SOH: bad } })).battery.soh, 0.8);
-});
-
-test("a test SoH replaces the assumed one, so no warning is shown", async () => {
+test("a validation SoH makes the recommendation available, so no warning is shown", async () => {
   const env = { GREENMILE_VALIDATION_ENABLED: "true" };
   const data = await route({ soc: 90, prediction: null, env, role: "ADMIN", body: { testBattery: { soh: 0.9 } } });
   assert.equal(data.battery.soh, 0.9);
   assert.equal(data.battery.sohSource, "validation-test");
   assert.equal(data.battery.sohWarning, null);
+  assert.equal(data.recommendationLevel, "BATTERY_SAFE");
 });
 
 test("below the reserve, the route that keeps the most charge is recommended", async () => {
@@ -116,14 +127,18 @@ test("battery heat multiplies the battery-use terms: 1.0 up to 25 C, 1.5 at 35 C
   }
 });
 
-test("a missing, old or impossible temperature is replaced by a warm 35 C with a warning", async () => {
+test("with a missing, old or impossible temperature, battery heat is left out of the score", async () => {
+  const cool = await route({ soc: 90, prediction: healthy, latest: reading(25) });
   // -127 C and 85 C are the DS18B20 disconnected and power-on values.
   for (const latest of [null, reading(25, 61), reading(-127), reading(85), reading(NaN)]) {
-    const { battery } = await route({ soc: 90, prediction: healthy, latest });
-    assert.equal(battery.temperatureC, 35);
-    assert.equal(battery.temperatureSource, "assumed-default");
-    assert.equal(battery.temperatureStressFactor, 1.5);
-    assert.match(battery.temperatureWarning, /35 °C is assumed/);
+    const data = await route({ soc: 90, prediction: healthy, latest });
+    assert.equal(data.battery.temperatureC, null);
+    assert.equal(data.battery.temperatureSource, "unavailable");
+    assert.equal(data.battery.temperatureStressFactor, null);
+    assert.match(data.battery.temperatureWarning, /heat is not included/);
+    // Without the heat multiplier, the rest of the score is unchanged.
+    assert.deepEqual(data.routes.map((item) => item.batteryStressScore), cool.routes.map((item) => item.batteryStressScore));
+    assert.equal(data.recommendationLevel, "BATTERY_SAFE");
   }
   assert.equal((await route({ soc: 90, prediction: healthy, latest: reading(25, 60) })).battery.temperatureSource, "sensor");
 });

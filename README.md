@@ -38,7 +38,7 @@ SoH comes from the GreenMile-SoH-API FastAPI service (`AI_SERVICE_URL`), which s
 
 The service returns `outOfTrainingRange`. Predictions are stored with that list (`AIPrediction.outOfTrainingRange`, migration `20261217220000_add_soh_range_flag`). `GET /api/ai/soh/latest` adds `valid` and `displaySoHPercent` (null when flagged). Routing uses the latest prediction only if it is valid; otherwise it assumes `ROUTE_DEFAULT_SOH` and returns a warning. `POST /api/ai/soh` (research only) now takes `{ batteryId, features }`.
 
-`scripts/routeSensitivity.js` recomputes report Tables 5.7 to 5.10 with the real `optimizeRoutes()` on the fixture routes. Normal route capacity comes from the authenticated user's resolved vehicle. The global capacity remains a default for direct service/research calls, never a fallback for invalid normal vehicle capacity.
+`scripts/routeSensitivity.js` recomputes report Tables 5.7 to 5.10 with the real `optimizeRoutes()` on the fixture routes. `scripts/routeChoiceTest.js` is the 10,000-trip simulation in report Section 5.6: it gives computer-made trips (fixed seed, not real journeys) to the same function, with and without the stress term and at lower SoH. Neither script needs a network or a database. Normal route capacity comes from the authenticated user's resolved vehicle. The global capacity remains a default for direct service/research calls, never a fallback for invalid normal vehicle capacity.
 
 ## User-facing authorization
 

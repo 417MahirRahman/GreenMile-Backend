@@ -11,11 +11,12 @@ const load = async (env = {}) => {
   return mod.optimizeRoutes;
 };
 const optimize = await load();
-const run = (soc, soh, weights = [0.3, 0.3, 0.4], fn = optimize) => fn({ googleData: { routes: googleRoutes }, batteryId: "fixture", soc, soh, realSoc: soc, realSoh: soh, activeTimeWeight: weights[0], activeEnergyWeight: weights[1], activeBatteryWeight: weights[2], batteryCapacityKWh: 15 }).data;
+// 25 C is the reference battery temperature (heat multiplier 1.0) unless a table varies it.
+const run = (soc, soh, weights = [0.3, 0.3, 0.4], fn = optimize, temperatureC = 25) => fn({ googleData: { routes: googleRoutes }, batteryId: "fixture", soc, soh, realSoc: soc, realSoh: soh, temperatureC, temperatureSource: "sensor", activeTimeWeight: weights[0], activeEnergyWeight: weights[1], activeBatteryWeight: weights[2], batteryCapacityKWh: 15 }).data;
 const pick = (d) => `Route ${d.recommendedRouteIndex + 1}`;
 
 console.log("Table 5.7  Route scores at 90% SoC, SoH 0.95");
-for (const r of run(90, 0.95).routes) console.log(`  Route ${r.routeIndex + 1}: ${r.distanceKm} km, ${r.durationSeconds} s, ${r.estimatedEnergyWh} Wh, arrival ${r.projectedArrivalSoc}%, stress ${r.batteryStressScore}, score ${r.finalScore}${r.recommended ? "  <- recommended" : ""}`);
+for (const r of run(90, 0.95).routes) console.log(`  Route ${r.routeIndex + 1}: ${r.distanceKm} km, ${r.durationSeconds} s, ${r.estimatedEnergyWh} Wh, arrival ${r.projectedArrivalSoc}%, ${r.averageCRate}C, stress ${r.batteryStressScore}, score ${r.finalScore}${r.recommended ? "  <- recommended" : ""}`);
 
 console.log("\nTable 5.8  Battery-condition scenarios");
 for (const [soc, soh] of [[90, 0.95], [21, 0.95], [0.5, 0.5]]) {
@@ -40,3 +41,17 @@ for (const [name, w] of sets) console.log(`  ${name.padEnd(14)} (${w.map((x) => 
 console.log("\nParameter sensitivity (auxiliary power, reserve)");
 for (const aux of ["0", "100", "400"]) { const fn = await load({ EV_AUXILIARY_POWER_W: aux }); console.log(`  Aux ${aux} W: 90% -> ${pick(run(90, 0.95, base, fn))}, 21% -> ${pick(run(21, 0.95, base, fn))}`); }
 { const fn = await load({ EV_MIN_RESERVE_SOC: "25" }); const d = run(22, 0.6, base, fn); console.log(`  Reserve 25%: 22% SoC, SoH 0.60 -> ${pick(d)}, ${d.recommendationLevel}`); }
+
+console.log("\nBattery temperature (90% SoC, SoH 0.95)");
+for (const t of [25, 35, 45]) { const d = run(90, 0.95, base, optimize, t); console.log(`  ${t} C: factor ${d.battery.temperatureStressFactor}, stress ${d.routes.map((r) => r.batteryStressScore).join(" / ")}, score ${d.routes.map((r) => r.finalScore).join(" / ")}, ${pick(d)}`); }
+
+console.log("\nWith and without the stress score (time and energy at 0.50 each)");
+for (const t of [25, 35, 45]) {
+  let total = 0; const changed = [];
+  for (let i = 1; i <= 200; i++) for (let j = 0; j <= 50; j++) {
+    const soc = i * 0.5, soh = 0.5 + j * 0.01; total++;
+    const a = pick(run(soc, soh, base, optimize, t)), b = pick(run(soc, soh, [0.5, 0.5, 0], optimize, t));
+    if (a !== b) changed.push(`${soc}%/${soh.toFixed(2)}: ${b} -> ${a}`);
+  }
+  console.log(`  ${t} C: recommendation changed in ${changed.length} of ${total} SoC and SoH combinations ${changed.slice(0, 3).join("; ")}`);
+}

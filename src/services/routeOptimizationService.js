@@ -40,18 +40,37 @@ const BATTERY_WEIGHT = envNumber("ROUTE_BATTERY_WEIGHT", 0.4);
 //
 // Prototype GreenMile design values:
 //
-// 40% depletion
+// 30% depletion
+// 15% SoH-adjusted load
+// 15% average current of the route
 // 25% reserve risk
-// 20% SoH-adjusted load
 // 15% traffic stress
+//
+// The first three describe how hard the battery is used, so
+// battery heat multiplies them. The temperature is the same for
+// every route: as an added term it could never change the choice.
 //
 // These are NOT universal battery degradation constants.
 // ======================================================
 
-const STRESS_DEPLETION_WEIGHT = 0.4;
+const STRESS_DEPLETION_WEIGHT = 0.3;
+const STRESS_HEALTH_WEIGHT = 0.15;
+const STRESS_CURRENT_WEIGHT = 0.15;
 const STRESS_RESERVE_WEIGHT = 0.25;
-const STRESS_HEALTH_WEIGHT = 0.2;
 const STRESS_TRAFFIC_WEIGHT = 0.15;
+
+// Average C-rate that counts as full current stress. The cells behind the
+// SoH model were discharged at about this rate (2 A on 2 Ah cells).
+const FULL_STRESS_C_RATE = 1;
+
+// Heat multiplier: 1.0 up to 25 C, rising linearly to 2.0 at 45 C.
+const REFERENCE_TEMPERATURE_C = 25;
+const MAX_STRESS_TEMPERATURE_C = 45;
+
+// Used when the battery has no recent, plausible temperature reading: a warm battery,
+// the middle of the heat range, so unknown heat is not treated as no heat.
+const DEFAULT_TEMPERATURE_C = 35;
+const MAX_TEMPERATURE_AGE_MS = 60 * 60 * 1000;
 
 // ======================================================
 // SPEED-DEPENDENT ENERGY MODEL
@@ -111,6 +130,7 @@ const totalStressWeight =
   STRESS_DEPLETION_WEIGHT +
   STRESS_RESERVE_WEIGHT +
   STRESS_HEALTH_WEIGHT +
+  STRESS_CURRENT_WEIGHT +
   STRESS_TRAFFIC_WEIGHT;
 
 if (Math.abs(totalStressWeight - 1) > 0.001) {
@@ -125,6 +145,23 @@ if (Math.abs(totalStressWeight - 1) > 0.001) {
 
 const clamp = (value, min, max) => {
   return Math.min(Math.max(value, min), max);
+};
+
+const temperatureStressFactor = (temperatureC) =>
+  1 + clamp((temperatureC - REFERENCE_TEMPERATURE_C) / (MAX_STRESS_TEMPERATURE_C - REFERENCE_TEMPERATURE_C), 0, 1);
+
+// The latest reading counts only if it is at most an hour old and physically plausible.
+// A DS18B20 reports -127 C when disconnected and 85 C after a power-on reset.
+const routingTemperature = (reading, now = Date.now()) => {
+  const temperatureC = Number(reading?.temperature);
+  const usable =
+    reading?.temperature != null &&
+    temperatureC > -40 && temperatureC < 85 &&
+    now - new Date(reading.timestamp).getTime() <= MAX_TEMPERATURE_AGE_MS;
+
+  return usable
+    ? { temperatureC, temperatureSource: "sensor" }
+    : { temperatureC: DEFAULT_TEMPERATURE_C, temperatureSource: "assumed-default" };
 };
 
 const parseDurationSeconds = (duration) => {
@@ -242,11 +279,12 @@ const calculateTrafficIntervalStats = (intervals) => {
 };
 
 
-export function optimizeRoutes({ googleData, batteryId, soc, soh, sohSource = "prediction", realSoc, realSoh, batteryDataSource = "database", weightSource = "environment", activeTimeWeight = TIME_WEIGHT, activeEnergyWeight = ENERGY_WEIGHT, activeBatteryWeight = BATTERY_WEIGHT, batteryCapacityKWh = EV_BATTERY_CAPACITY_KWH }) {
+export function optimizeRoutes({ googleData, batteryId, soc, soh, sohSource = "prediction", temperatureC = DEFAULT_TEMPERATURE_C, temperatureSource = "assumed-default", realSoc, realSoh, batteryDataSource = "database", weightSource = "environment", activeTimeWeight = TIME_WEIGHT, activeEnergyWeight = ENERGY_WEIGHT, activeBatteryWeight = BATTERY_WEIGHT, batteryCapacityKWh = EV_BATTERY_CAPACITY_KWH }) {
   const sohPercent = soh * 100;
   const nominalBatteryWh = batteryCapacityKWh * 1000;
   const effectiveBatteryWh = nominalBatteryWh * soh;
   const availableBatteryWh = effectiveBatteryWh * (soc / 100);
+  const temperatureFactor = temperatureStressFactor(temperatureC);
     const routeCalculations = googleData.routes.map((route, index) => {
       // ==========================================
       // DISTANCE
@@ -404,13 +442,27 @@ export function optimizeRoutes({ googleData, batteryId, soc, soh, sohSource = "p
       );
 
       // ==========================================
+      // AVERAGE CURRENT OF THE ROUTE (C-RATE)
+      // ==========================================
+      //
+      // Future current cannot be measured, so it is estimated:
+      // average power / usable battery energy.
+      // ==========================================
+
+      const averageCRate = durationHours > 0 ? depletionRatio / durationHours : 0;
+
+      const currentStress = clamp(averageCRate / FULL_STRESS_C_RATE, 0, 1);
+
+      // ==========================================
       // BATTERY STRESS
       // ==========================================
 
       const batteryStressScore = clamp(
-        STRESS_DEPLETION_WEIGHT * clamp(depletionRatio, 0, 1) +
+        temperatureFactor *
+          (STRESS_DEPLETION_WEIGHT * clamp(depletionRatio, 0, 1) +
+            STRESS_HEALTH_WEIGHT * healthAdjustedLoad +
+            STRESS_CURRENT_WEIGHT * currentStress) +
           STRESS_RESERVE_WEIGHT * reservePenalty +
-          STRESS_HEALTH_WEIGHT * healthAdjustedLoad +
           STRESS_TRAFFIC_WEIGHT * trafficStressScore,
 
         0,
@@ -463,6 +515,10 @@ export function optimizeRoutes({ googleData, batteryId, soc, soh, sohSource = "p
         depletionRatio,
 
         healthAdjustedLoad,
+
+        averageCRate,
+
+        currentStress,
 
         batteryStressScore,
 
@@ -548,6 +604,10 @@ export function optimizeRoutes({ googleData, batteryId, soc, soh, sohSource = "p
         depletionRatio: Number(route.depletionRatio.toFixed(6)),
 
         healthAdjustedLoad: Number(route.healthAdjustedLoad.toFixed(6)),
+
+        averageCRate: Number(route.averageCRate.toFixed(4)),
+
+        currentStress: Number(route.currentStress.toFixed(4)),
 
         batteryStressScore: Number(batteryStressScore.toFixed(4)),
 
@@ -668,6 +728,17 @@ export function optimizeRoutes({ googleData, batteryId, soc, soh, sohSource = "p
               ? `Battery health is not known yet. ${Number(sohPercent.toFixed(2))}% is assumed for this route, so the real range may differ.`
               : null,
 
+          temperatureC: Number(temperatureC.toFixed(2)),
+
+          temperatureSource,
+
+          temperatureWarning:
+            temperatureSource === "assumed-default"
+              ? `No recent battery temperature. ${temperatureC} °C is assumed for the battery-stress score.`
+              : null,
+
+          temperatureStressFactor: Number(temperatureFactor.toFixed(4)),
+
           routingBatteryCapacityKWh: batteryCapacityKWh,
 
           nominalBatteryWh: Number(nominalBatteryWh.toFixed(2)),
@@ -711,6 +782,8 @@ export function optimizeRoutes({ googleData, batteryId, soc, soh, sohSource = "p
 
             healthWeight: STRESS_HEALTH_WEIGHT,
 
+            currentWeight: STRESS_CURRENT_WEIGHT,
+
             trafficWeight: STRESS_TRAFFIC_WEIGHT,
           },
 
@@ -728,4 +801,4 @@ export function optimizeRoutes({ googleData, batteryId, soc, soh, sohSource = "p
     };
 }
 
-export { clamp, DEFAULT_SOH, TIME_WEIGHT, ENERGY_WEIGHT, BATTERY_WEIGHT };
+export { clamp, routingTemperature, DEFAULT_SOH, TIME_WEIGHT, ENERGY_WEIGHT, BATTERY_WEIGHT };

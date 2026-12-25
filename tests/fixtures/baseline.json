@@ -14,13 +14,17 @@
             "soc": 90,
             "soh": 0.95,
             "sohPercent": 95,
+            "sohSource": "prediction",
+            "sohWarning": null,
+            "temperatureC": 25,
+            "temperatureSource": "sensor",
+            "temperatureWarning": null,
+            "temperatureStressFactor": 1,
             "routingBatteryCapacityKWh": 15,
             "nominalBatteryWh": 15000,
             "effectiveBatteryWh": 14250,
             "availableBatteryWh": 12825,
-            "minimumReserveSoc": 20,
-            "sohSource": "prediction",
-            "sohWarning": null
+            "minimumReserveSoc": 20
           },
           "realBatteryValues": {
             "soc": 90,
@@ -36,9 +40,10 @@
             "auxiliaryPowerW": 200,
             "normalizationMethod": "relative-to-best",
             "batteryStressComponents": {
-              "depletionWeight": 0.4,
+              "depletionWeight": 0.3,
               "reserveWeight": 0.25,
-              "healthWeight": 0.2,
+              "healthWeight": 0.15,
+              "currentWeight": 0.15,
               "trafficWeight": 0.15
             },
             "note": "Energy-rate values and battery-stress component weights are GreenMile prototype calibration values. Battery stress is not directly measured degradation."
@@ -71,7 +76,9 @@
               "reservePenalty": 0,
               "depletionRatio": 0.012164,
               "healthAdjustedLoad": 0.012804,
-              "batteryStressScore": 0.0562,
+              "averageCRate": 0.073,
+              "currentStress": 0.073,
+              "batteryStressScore": 0.0653,
               "feasible": true,
               "reserveSafe": true,
               "safeForBattery": true,
@@ -81,7 +88,7 @@
               ],
               "timeScore": 0.6667,
               "energyScore": 0,
-              "finalScore": 0.2225,
+              "finalScore": 0.2261,
               "recommended": false
             },
             {
@@ -108,7 +115,9 @@
               "reservePenalty": 0,
               "depletionRatio": 0.017544,
               "healthAdjustedLoad": 0.018467,
-              "batteryStressScore": 0.0407,
+              "averageCRate": 0.1754,
+              "currentStress": 0.1754,
+              "batteryStressScore": 0.0643,
               "feasible": true,
               "reserveSafe": true,
               "safeForBattery": true,
@@ -116,7 +125,7 @@
               "routeLabels": [],
               "timeScore": 0,
               "energyScore": 0.4423,
-              "finalScore": 0.149,
+              "finalScore": 0.1584,
               "recommended": true
             },
             {
@@ -143,14 +152,16 @@
               "reservePenalty": 0,
               "depletionRatio": 0.058947,
               "healthAdjustedLoad": 0.06205,
-              "batteryStressScore": 0.036,
+              "averageCRate": 0.2947,
+              "currentStress": 0.2947,
+              "batteryStressScore": 0.0712,
               "feasible": true,
               "reserveSafe": true,
               "safeForBattery": true,
               "routeLabels": [],
               "timeScore": 1,
               "energyScore": 1,
-              "finalScore": 0.6144,
+              "finalScore": 0.6285,
               "recommended": false
             },
             {
@@ -177,14 +188,16 @@
               "reservePenalty": 0,
               "depletionRatio": 0.095439,
               "healthAdjustedLoad": 0.100462,
-              "batteryStressScore": 0.0883,
+              "averageCRate": 0.4772,
+              "currentStress": 0.4772,
+              "batteryStressScore": 0.1453,
               "feasible": true,
               "reserveSafe": true,
               "safeForBattery": true,
               "routeLabels": [],
               "timeScore": 1,
               "energyScore": 1,
-              "finalScore": 0.6353,
+              "finalScore": 0.6581,
               "recommended": false
             },
             {
@@ -211,14 +224,16 @@
               "reservePenalty": 0,
               "depletionRatio": 0.14269,
               "healthAdjustedLoad": 0.1502,
-              "batteryStressScore": 0.1171,
+              "averageCRate": 0.8561,
+              "currentStress": 0.8561,
+              "batteryStressScore": 0.2238,
               "feasible": true,
               "reserveSafe": true,
               "safeForBattery": true,
               "routeLabels": [],
               "timeScore": 0.6667,
               "energyScore": 1,
-              "finalScore": 0.5468,
+              "finalScore": 0.5895,
               "recommended": false
             }
           ]
@@ -239,13 +254,17 @@
             "soc": 21,
             "soh": 0.95,
             "sohPercent": 95,
+            "sohSource": "prediction",
+            "sohWarning": null,
+            "temperatureC": 25,
+            "temperatureSource": "sensor",
+            "temperatureWarning": null,
+            "temperatureStressFactor": 1,
             "routingBatteryCapacityKWh": 15,
             "nominalBatteryWh": 15000,
             "effectiveBatteryWh": 14250,
             "availableBatteryWh": 2992.5,
-            "minimumReserveSoc": 20,
-            "sohSource": "prediction",
-            "sohWarning": null
+            "minimumReserveSoc": 20
           },
           "realBatteryValues": {
             "soc": 21,
@@ -261,9 +280,10 @@
             "auxiliaryPowerW": 200,
             "normalizationMethod": "relative-to-best",
             "batteryStressComponents": {
-              "depletionWeight": 0.4,
+              "depletionWeight": 0.3,
               "reserveWeight": 0.25,
-              "healthWeight": 0.2,
+              "healthWeight": 0.15,
+              "currentWeight": 0.15,
               "trafficWeight": 0.15
             },
             "note": "Energy-rate values and battery-stress component weights are GreenMile prototype calibration values. Battery stress is not directly measured degradation."
@@ -296,7 +316,9 @@
               "reservePenalty": 0.0108,
               "depletionRatio": 0.012164,
               "healthAdjustedLoad": 0.012804,
-              "batteryStressScore": 0.0589,
+              "averageCRate": 0.073,
+              "currentStress": 0.073,
+              "batteryStressScore": 0.068,
               "feasible": true,
               "reserveSafe": false,
               "safeForBattery": false,
@@ -306,7 +328,7 @@
               ],
               "timeScore": 0.6667,
               "energyScore": 0,
-              "finalScore": 0.2236,
+              "finalScore": 0.2272,
               "recommended": true
             },
             {
@@ -333,7 +355,9 @@
               "reservePenalty": 0.0377,
               "depletionRatio": 0.017544,
               "healthAdjustedLoad": 0.018467,
-              "batteryStressScore": 0.0501,
+              "averageCRate": 0.1754,
+              "currentStress": 0.1754,
+              "batteryStressScore": 0.0738,
               "feasible": true,
               "reserveSafe": false,
               "safeForBattery": false,
@@ -341,7 +365,7 @@
               "routeLabels": [],
               "timeScore": 0,
               "energyScore": 0.4423,
-              "finalScore": 0.1527,
+              "finalScore": 0.1622,
               "recommended": false
             },
             {
@@ -368,14 +392,16 @@
               "reservePenalty": 0.2447,
               "depletionRatio": 0.058947,
               "healthAdjustedLoad": 0.06205,
-              "batteryStressScore": 0.0972,
+              "averageCRate": 0.2947,
+              "currentStress": 0.2947,
+              "batteryStressScore": 0.1324,
               "feasible": true,
               "reserveSafe": false,
               "safeForBattery": false,
               "routeLabels": [],
               "timeScore": 1,
               "energyScore": 1,
-              "finalScore": 0.6389,
+              "finalScore": 0.653,
               "recommended": false
             },
             {
@@ -402,14 +428,16 @@
               "reservePenalty": 0.4272,
               "depletionRatio": 0.095439,
               "healthAdjustedLoad": 0.100462,
-              "batteryStressScore": 0.1951,
+              "averageCRate": 0.4772,
+              "currentStress": 0.4772,
+              "batteryStressScore": 0.2521,
               "feasible": true,
               "reserveSafe": false,
               "safeForBattery": false,
               "routeLabels": [],
               "timeScore": 1,
               "energyScore": 1,
-              "finalScore": 0.678,
+              "finalScore": 0.7008,
               "recommended": false
             },
             {
@@ -436,14 +464,16 @@
               "reservePenalty": 0.6635,
               "depletionRatio": 0.14269,
               "healthAdjustedLoad": 0.1502,
-              "batteryStressScore": 0.283,
+              "averageCRate": 0.8561,
+              "currentStress": 0.8561,
+              "batteryStressScore": 0.3896,
               "feasible": true,
               "reserveSafe": false,
               "safeForBattery": false,
               "routeLabels": [],
               "timeScore": 0.6667,
               "energyScore": 1,
-              "finalScore": 0.6132,
+              "finalScore": 0.6558,
               "recommended": false
             }
           ]
@@ -464,13 +494,17 @@
             "soc": 0.5,
             "soh": 0.5,
             "sohPercent": 50,
+            "sohSource": "prediction",
+            "sohWarning": null,
+            "temperatureC": 25,
+            "temperatureSource": "sensor",
+            "temperatureWarning": null,
+            "temperatureStressFactor": 1,
             "routingBatteryCapacityKWh": 15,
             "nominalBatteryWh": 15000,
             "effectiveBatteryWh": 7500,
             "availableBatteryWh": 37.5,
-            "minimumReserveSoc": 20,
-            "sohSource": "prediction",
-            "sohWarning": null
+            "minimumReserveSoc": 20
           },
           "realBatteryValues": {
             "soc": 0.5,
@@ -486,9 +520,10 @@
             "auxiliaryPowerW": 200,
             "normalizationMethod": "relative-to-best",
             "batteryStressComponents": {
-              "depletionWeight": 0.4,
+              "depletionWeight": 0.3,
               "reserveWeight": 0.25,
-              "healthWeight": 0.2,
+              "healthWeight": 0.15,
+              "currentWeight": 0.15,
               "trafficWeight": 0.15
             },
             "note": "Energy-rate values and battery-stress component weights are GreenMile prototype calibration values. Battery stress is not directly measured degradation."
@@ -521,7 +556,9 @@
               "reservePenalty": 1,
               "depletionRatio": 0.023111,
               "healthAdjustedLoad": 0.046222,
-              "batteryStressScore": 0.3172,
+              "averageCRate": 0.1387,
+              "currentStress": 0.1387,
+              "batteryStressScore": 0.3334,
               "feasible": false,
               "reserveSafe": false,
               "safeForBattery": false,
@@ -531,7 +568,7 @@
               ],
               "timeScore": 0.6667,
               "energyScore": 0,
-              "finalScore": 1.3269,
+              "finalScore": 1.3334,
               "recommended": true
             },
             {
@@ -558,7 +595,9 @@
               "reservePenalty": 1,
               "depletionRatio": 0.033333,
               "healthAdjustedLoad": 0.066667,
-              "batteryStressScore": 0.3067,
+              "averageCRate": 0.3333,
+              "currentStress": 0.3333,
+              "batteryStressScore": 0.35,
               "feasible": false,
               "reserveSafe": false,
               "safeForBattery": false,
@@ -566,7 +605,7 @@
               "routeLabels": [],
               "timeScore": 0,
               "energyScore": 0.4423,
-              "finalScore": 1.2554,
+              "finalScore": 1.2727,
               "recommended": false
             },
             {
@@ -593,14 +632,16 @@
               "reservePenalty": 1,
               "depletionRatio": 0.112,
               "healthAdjustedLoad": 0.224,
-              "batteryStressScore": 0.3396,
+              "averageCRate": 0.56,
+              "currentStress": 0.56,
+              "batteryStressScore": 0.4012,
               "feasible": false,
               "reserveSafe": false,
               "safeForBattery": false,
               "routeLabels": [],
               "timeScore": 1,
               "energyScore": 1,
-              "finalScore": 1.7358,
+              "finalScore": 1.7605,
               "recommended": false
             },
             {
@@ -627,14 +668,16 @@
               "reservePenalty": 1,
               "depletionRatio": 0.181333,
               "healthAdjustedLoad": 0.362667,
-              "batteryStressScore": 0.4251,
+              "averageCRate": 0.9067,
+              "currentStress": 0.9067,
+              "batteryStressScore": 0.5248,
               "feasible": false,
               "reserveSafe": false,
               "safeForBattery": false,
               "routeLabels": [],
               "timeScore": 1,
               "energyScore": 1,
-              "finalScore": 1.77,
+              "finalScore": 1.8099,
               "recommended": false
             },
             {
@@ -661,14 +704,16 @@
               "reservePenalty": 1,
               "depletionRatio": 0.271111,
               "healthAdjustedLoad": 0.542222,
-              "batteryStressScore": 0.4969,
+              "averageCRate": 1.6267,
+              "currentStress": 1,
+              "batteryStressScore": 0.5927,
               "feasible": false,
               "reserveSafe": false,
               "safeForBattery": false,
               "routeLabels": [],
               "timeScore": 0.6667,
               "energyScore": 1,
-              "finalScore": 1.6988,
+              "finalScore": 1.7371,
               "recommended": false
             }
           ]
@@ -689,13 +734,17 @@
             "soc": 90,
             "soh": 1,
             "sohPercent": 100,
+            "sohSource": "prediction",
+            "sohWarning": null,
+            "temperatureC": 25,
+            "temperatureSource": "sensor",
+            "temperatureWarning": null,
+            "temperatureStressFactor": 1,
             "routingBatteryCapacityKWh": 15,
             "nominalBatteryWh": 15000,
             "effectiveBatteryWh": 15000,
             "availableBatteryWh": 13500,
-            "minimumReserveSoc": 20,
-            "sohSource": "prediction",
-            "sohWarning": null
+            "minimumReserveSoc": 20
           },
           "realBatteryValues": {
             "soc": 90,
@@ -711,9 +760,10 @@
             "auxiliaryPowerW": 200,
             "normalizationMethod": "relative-to-best",
             "batteryStressComponents": {
-              "depletionWeight": 0.4,
+              "depletionWeight": 0.3,
               "reserveWeight": 0.25,
-              "healthWeight": 0.2,
+              "healthWeight": 0.15,
+              "currentWeight": 0.15,
               "trafficWeight": 0.15
             },
             "note": "Energy-rate values and battery-stress component weights are GreenMile prototype calibration values. Battery stress is not directly measured degradation."
@@ -746,7 +796,9 @@
               "reservePenalty": 0,
               "depletionRatio": 0.011556,
               "healthAdjustedLoad": 0.011556,
-              "batteryStressScore": 0.0557,
+              "averageCRate": 0.0693,
+              "currentStress": 0.0693,
+              "batteryStressScore": 0.0644,
               "feasible": true,
               "reserveSafe": true,
               "safeForBattery": true,
@@ -756,7 +808,7 @@
               ],
               "timeScore": 0,
               "energyScore": 0,
-              "finalScore": 0.0223,
+              "finalScore": 0.0257,
               "recommended": true
             },
             {
@@ -783,7 +835,9 @@
               "reservePenalty": 0,
               "depletionRatio": 0.011556,
               "healthAdjustedLoad": 0.011556,
-              "batteryStressScore": 0.0557,
+              "averageCRate": 0.0693,
+              "currentStress": 0.0693,
+              "batteryStressScore": 0.0644,
               "feasible": true,
               "reserveSafe": true,
               "safeForBattery": true,
@@ -793,7 +847,7 @@
               ],
               "timeScore": 0,
               "energyScore": 0,
-              "finalScore": 0.0223,
+              "finalScore": 0.0257,
               "recommended": false
             }
           ]
@@ -814,13 +868,17 @@
             "soc": 90,
             "soh": 1,
             "sohPercent": 100,
+            "sohSource": "prediction",
+            "sohWarning": null,
+            "temperatureC": 25,
+            "temperatureSource": "sensor",
+            "temperatureWarning": null,
+            "temperatureStressFactor": 1,
             "routingBatteryCapacityKWh": 15,
             "nominalBatteryWh": 15000,
             "effectiveBatteryWh": 15000,
             "availableBatteryWh": 13500,
-            "minimumReserveSoc": 20,
-            "sohSource": "prediction",
-            "sohWarning": null
+            "minimumReserveSoc": 20
           },
           "realBatteryValues": {
             "soc": 90,
@@ -836,9 +894,10 @@
             "auxiliaryPowerW": 200,
             "normalizationMethod": "relative-to-best",
             "batteryStressComponents": {
-              "depletionWeight": 0.4,
+              "depletionWeight": 0.3,
               "reserveWeight": 0.25,
-              "healthWeight": 0.2,
+              "healthWeight": 0.15,
+              "currentWeight": 0.15,
               "trafficWeight": 0.15
             },
             "note": "Energy-rate values and battery-stress component weights are GreenMile prototype calibration values. Battery stress is not directly measured degradation."
@@ -870,6 +929,8 @@
               "reservePenalty": 0,
               "depletionRatio": 0,
               "healthAdjustedLoad": 0,
+              "averageCRate": 0,
+              "currentStress": 0,
               "batteryStressScore": 0,
               "feasible": true,
               "reserveSafe": true,
@@ -904,7 +965,9 @@
               "reservePenalty": 0,
               "depletionRatio": 0.016667,
               "healthAdjustedLoad": 0.016667,
-              "batteryStressScore": 0.04,
+              "averageCRate": 0.1667,
+              "currentStress": 0.1667,
+              "batteryStressScore": 0.0625,
               "feasible": true,
               "reserveSafe": true,
               "safeForBattery": true,
@@ -912,7 +975,7 @@
               "routeLabels": [],
               "timeScore": 0,
               "energyScore": 0,
-              "finalScore": 0.016,
+              "finalScore": 0.025,
               "recommended": false
             }
           ]
@@ -933,13 +996,17 @@
             "soc": 90,
             "soh": 0.8,
             "sohPercent": 80,
+            "sohSource": "assumed-default",
+            "sohWarning": "Battery health is not known yet. 80% is assumed for this route, so the real range may differ.",
+            "temperatureC": 25,
+            "temperatureSource": "sensor",
+            "temperatureWarning": null,
+            "temperatureStressFactor": 1,
             "routingBatteryCapacityKWh": 15,
             "nominalBatteryWh": 15000,
             "effectiveBatteryWh": 12000,
             "availableBatteryWh": 10800,
-            "minimumReserveSoc": 20,
-            "sohSource": "assumed-default",
-            "sohWarning": "Battery health is not known yet. 80% is assumed for this route, so the real range may differ."
+            "minimumReserveSoc": 20
           },
           "realBatteryValues": {
             "soc": 90,
@@ -955,9 +1022,10 @@
             "auxiliaryPowerW": 200,
             "normalizationMethod": "relative-to-best",
             "batteryStressComponents": {
-              "depletionWeight": 0.4,
+              "depletionWeight": 0.3,
               "reserveWeight": 0.25,
-              "healthWeight": 0.2,
+              "healthWeight": 0.15,
+              "currentWeight": 0.15,
               "trafficWeight": 0.15
             },
             "note": "Energy-rate values and battery-stress component weights are GreenMile prototype calibration values. Battery stress is not directly measured degradation."
@@ -990,7 +1058,9 @@
               "reservePenalty": 0,
               "depletionRatio": 0.020833,
               "healthAdjustedLoad": 0.026042,
-              "batteryStressScore": 0.0435,
+              "averageCRate": 0.2083,
+              "currentStress": 0.2083,
+              "batteryStressScore": 0.0714,
               "feasible": true,
               "reserveSafe": true,
               "safeForBattery": true,
@@ -998,7 +1068,7 @@
               "routeLabels": [],
               "timeScore": 0,
               "energyScore": 0,
-              "finalScore": 0.0174,
+              "finalScore": 0.0286,
               "recommended": true
             }
           ]

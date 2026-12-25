@@ -1,6 +1,6 @@
 import { isIdentifier, isFiniteValue, isPositiveValue, sendError } from "../utils/validation.js";
 import { prisma } from "../lib/prisma.js";
-import { optimizeRoutes, clamp, DEFAULT_SOH, TIME_WEIGHT, ENERGY_WEIGHT, BATTERY_WEIGHT } from "../services/routeOptimizationService.js";
+import { optimizeRoutes, clamp, routingTemperature, DEFAULT_SOH, TIME_WEIGHT, ENERGY_WEIGHT, BATTERY_WEIGHT } from "../services/routeOptimizationService.js";
 import { getGoogleRoutes } from "../services/googleRoutesService.js";
 import { isValidPrediction } from "../services/sohPredictionService.js";
 
@@ -96,6 +96,22 @@ export const calculateRoutes = async (req, res) => {
       orderBy: {
         predictionTime: "desc",
       },
+    });
+
+    // ==================================================
+    // GET LATEST BATTERY TEMPERATURE
+    // ==================================================
+
+    const latestReading = await prisma.batteryReading.findFirst({
+      where: {
+        batteryId,
+      },
+
+      orderBy: {
+        timestamp: "desc",
+      },
+
+      select: { temperature: true, timestamp: true },
     });
 
     // ==================================================
@@ -243,7 +259,7 @@ export const calculateRoutes = async (req, res) => {
     }
 
 
-    return res.json(optimizeRoutes({ googleData, batteryId, soc, soh, sohSource, realSoc, realSoh, batteryDataSource, weightSource, activeTimeWeight, activeEnergyWeight, activeBatteryWeight, batteryCapacityKWh }));
+    return res.json(optimizeRoutes({ googleData, batteryId, soc, soh, sohSource, ...routingTemperature(latestReading), realSoc, realSoh, batteryDataSource, weightSource, activeTimeWeight, activeEnergyWeight, activeBatteryWeight, batteryCapacityKWh }));
   } catch (error) {
     console.error("Route calculation error:", error.code || error.name || "Error");
 

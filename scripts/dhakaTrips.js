@@ -1,4 +1,4 @@
-// Test on 50 real Dhaka trips (report Section 5.6): GreenMile, the fastest route, the
+// Test on 30 real Dhaka trips (report Section 5.6): GreenMile, the fastest route, the
 // lowest-energy route and GreenMile without the stress score, on the same Google routes.
 // The trips, battery cases, options and measures below were committed before the first run.
 //
@@ -6,7 +6,7 @@
 //        node scripts/dhakaTrips.js night               (live traffic at night)
 //        node scripts/dhakaTrips.js summary             (prints the totals of the saved runs)
 // It asks for the Google Routes key, or reads GOOGLE_ROUTES_API_KEY. The key is never saved.
-// One run is 50 requests, plus at most 50 retries. A stopped run continues where it ended.
+// One run is 30 requests; a request that fails on the network is tried once more. A stopped run continues where it ended.
 //
 // Google does not allow its route data to be stored. Routes are compared in memory and only our own
 // results are saved: chosen options, percentage differences and scores. No distance, duration,
@@ -41,6 +41,9 @@ Gabtoli > Sayedabad|Gabtoli > Airport Station|Shyamoli > Malibagh|Shyamoli > Bad
 Mohammadpur Bus Stand > Gulshan 2|Mohammadpur Bus Stand > Motijheel Shapla Chattar|Mohammadpur Bus Stand > Rampura Bridge|Dhanmondi 27 > Banani Kakoli|Dhanmondi 27 > Khilgaon
 Science Lab > Gulshan 1|Azimpur > Mohakhali Bus Terminal|Lalbagh Fort > Farmgate|Sadarghat > Dhanmondi 27|Sadarghat > Gulshan 1
 Jatrabari > Farmgate|Jatrabari > Gulshan 2|Jatrabari > Mirpur 10|Basabo > Dhanmondi 27|Gulistan > Mohakhali Bus Terminal`.split(/[|\n]/).map((t) => t.split(" > "));
+// Changed on 25 December 2026 before any run: 30 of the 50 trips are used, because the quota left on
+// the Google key is not known. Rule: the 1st, 3rd and 5th trip of every line above. Numbers stay the same.
+const SELECTED = TRIPS.map((trip, i) => [i + 1, ...trip]).filter(([number]) => number % 5 !== 2 && number % 5 !== 4);
 
 // Battery cases: 15 kWh, as in the other tables.
 const CASES = {
@@ -96,22 +99,22 @@ const dhakaTime = () => new Date().toLocaleString("en-GB", { timeZone: "Asia/Dha
 async function runTrips(run, key) {
   fs.mkdirSync(DIR, { recursive: true });
   let saved = read(run);
-  if (saved && RUNS[run] === null && Object.keys(saved.trips).length < TRIPS.length && Date.now() - Date.parse(saved.started) > 2 * 3600e3) { fs.renameSync(fileOf(run), fileOf(`${run}-old-${Date.now()}`)); saved = null; }
+  if (saved && RUNS[run] === null && Object.keys(saved.trips).length < SELECTED.length && Date.now() - Date.parse(saved.started) > 2 * 3600e3) { fs.renameSync(fileOf(run), fileOf(`${run}-old-${Date.now()}`)); saved = null; }
   saved ??= { run, traffic: RUNS[run] ? "predicted by Google for Sunday 27 December 2026, 09:00" : "live", started: new Date().toISOString(), startedInDhaka: dhakaTime(), trips: {} };
   // The backend's own request is used. Only the predicted run adds a departure time to it.
   const realFetch = globalThis.fetch;
   if (RUNS[run]) globalThis.fetch = (url, o) => realFetch(url, { ...o, body: JSON.stringify({ ...JSON.parse(o.body), departureTime: RUNS[run] }) });
   let failures = 0;
-  console.log(`\nRun "${run}" (${saved.traffic} traffic): ${TRIPS.length - Object.keys(saved.trips).length} trips to do`);
+  console.log(`\nRun "${run}" (${saved.traffic} traffic): ${SELECTED.length - Object.keys(saved.trips).length} requests to Google`);
   try {
-    for (const [i, [from, to]] of TRIPS.entries()) {
-      if (saved.trips[i + 1]) continue;
+    for (const [i, [number, from, to]] of SELECTED.entries()) {
+      if (saved.trips[number]) continue;
       const [a, b] = [P[from], P[to]]; let answer, problem;
       for (let attempt = 0; attempt < 2 && !answer; attempt++) {
         if (attempt) await wait(3000);
         try {
           const { googleResponse, googleData } = await getGoogleRoutes({ apiKeys: [key], originLatitude: a[0], originLongitude: a[1], destinationLatitude: b[0], destinationLongitude: b[1] });
-          if (googleResponse.ok) answer = googleData; else { problem = `${googleResponse.status} ${googleData?.error?.message ?? ""}`; if (googleResponse.status < 500) { console.log(`\nGoogle refused the request: ${problem}\nThe run has stopped, so no more quota is used. Send this message to Claude, but never the key.`); return false; } }
+          if (googleResponse.ok) answer = googleData; else { problem = `${googleResponse.status} ${googleData?.error?.message ?? ""}`; if (googleResponse.status < 500) { console.log(`\nGoogle refused the request: ${problem}\nThe run has stopped, so no more quota is used. Finished trips are kept. Send this message to Claude, but never the key.`); return false; } }
         } catch (error) { problem = error.message; }
       }
       if (!answer) {
@@ -119,16 +122,16 @@ async function runTrips(run, key) {
         if (++failures >= 3) { console.log("\nThree trips failed, so the run has stopped. Check the internet connection and start it again: finished trips are kept."); return false; }
         continue;
       }
-      saved.trips[i + 1] = { from, to, straightKm: round(straightKm(a, b)), at: dhakaTime(), ...compareTrip(answer.routes ?? []) };
+      saved.trips[number] = { from, to, straightKm: round(straightKm(a, b)), at: dhakaTime(), ...compareTrip(answer.routes ?? []) };
       saved.finishedInDhaka = dhakaTime();
       fs.writeFileSync(fileOf(run), JSON.stringify(saved, null, 1));
-      console.log(`  ${i + 1}/${TRIPS.length} ${from} to ${to}: ${saved.trips[i + 1].routes} route(s)`);
+      console.log(`  ${i + 1}/${SELECTED.length} ${from} to ${to}: ${saved.trips[number].routes} route(s)`);
       await wait(300);
     }
   } finally { globalThis.fetch = realFetch; }
   const done = Object.keys(saved.trips).length;
-  console.log(done === TRIPS.length ? `Finished. Saved: ${fileOf(run)}` : `${TRIPS.length - done} trip(s) failed. Start the same file again to repeat only those.`);
-  return done === TRIPS.length;
+  console.log(done === SELECTED.length ? `Finished. Saved: ${fileOf(run)}` : `${SELECTED.length - done} trip(s) failed. Start the same file again to repeat only those.`);
+  return done === SELECTED.length;
 }
 
 const mean = (list) => (list.length ? round(list.reduce((s, x) => s + x, 0) / list.length, 2) : null);
@@ -156,6 +159,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   else {
     const key = await askKey();
     if (key.length < 20) console.log("No key was given, so nothing was sent.");
-    else for (const run of runs) if (!(await runTrips(run, key))) break;
+    else {
+      const left = runs.reduce((n, run) => n + SELECTED.length - Object.keys(read(run)?.trips ?? {}).length, 0);
+      console.log(`This will send ${left} requests to Google. To cancel, close this window within 5 seconds.`);
+      await wait(5000);
+      for (const run of runs) if (!(await runTrips(run, key))) break;
+    }
   }
 }

@@ -3,3 +3,6 @@ node_modules
 /generated/prisma
 
 .vercel
+
+# Local output of scripts/dhakaTrips.js
+/results/

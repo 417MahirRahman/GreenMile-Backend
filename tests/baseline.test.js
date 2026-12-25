@@ -9,8 +9,8 @@ import { routeScenarios, routeBody, batteryTimeline } from "./helpers/scenarios.
 // Captured from the original implementation before refactoring, then updated for four
 // intended changes: (1) below the reserve the route keeping the most charge is recommended,
 // (2) an unknown SoH is assumed to be 0.80 with a warning instead of 1.0, (3) SoC and used
-// capacity are counted against rated capacity x SoH, with the basis reported, (4) the stress
-// score includes the route's average current and the battery temperature (25 C here).
+// capacity are counted against rated capacity x SoH (0.80 assumed until a valid SoH exists),
+// with the basis reported, (4) the stress score includes the route's average current and the battery temperature (25 C here).
 const file = new URL("./fixtures/baseline.json", import.meta.url);
 const expected = JSON.parse(await readFile(file, "utf8"));
 const actual = { routes: [], battery: null };

@@ -1,6 +1,7 @@
 import { ApiError } from "../utils/validation.js";
 import { prisma } from "../lib/prisma.js";
 import { isValidPrediction } from "./sohPredictionService.js";
+import { DEFAULT_SOH } from "./routeOptimizationService.js";
 // ======================================================
 // CONSTANTS
 // ======================================================
@@ -46,6 +47,19 @@ const getChargingStatus = (current) => {
   return "Idle";
 };
 
+// A worn battery holds less than its rated charge, so SoC is counted against rated
+// capacity x latest valid SoH. Until a valid SoH exists, the same SoH as in routing
+// (ROUTE_DEFAULT_SOH) is assumed, and capacityBasis says so.
+const getUsableCapacity = (capacity, prediction) => {
+  const hasValidSoh =
+    isValidPrediction(prediction) && Number.isFinite(Number(prediction.soh));
+
+  return {
+    usableCapacityMah:
+      capacity * (hasValidSoh ? clamp(Number(prediction.soh), 0.1, 1) : DEFAULT_SOH),
+    capacityBasis: hasValidSoh ? "rated-x-soh" : "rated-x-assumed-soh",
+  };
+};
 
 // Only trusted internal simulation may supply a clock. Raw device requests use server time.
 // `db` lets the demo simulator run this same pipeline against an in-memory batch
@@ -61,6 +75,11 @@ export async function processBatteryReading({ batteryId, voltageValue, currentVa
         where: {
           batteryId,
         },
+      });
+
+      const latestPrediction = await tx.aIPrediction.findFirst({
+        where: { batteryId },
+        orderBy: { predictionTime: "desc" },
       });
 
       // ============================================
@@ -81,7 +100,13 @@ export async function processBatteryReading({ batteryId, voltageValue, currentVa
             ? clamp(Number(initialSoc), 0, 100)
             : DEFAULT_INITIAL_SOC;
 
-        const initialUsedCapacityMah = capacity * (1 - startingSoc / 100);
+        const { usableCapacityMah, capacityBasis } = getUsableCapacity(
+          capacity,
+          latestPrediction,
+        );
+
+        const initialUsedCapacityMah =
+          usableCapacityMah * (1 - startingSoc / 100);
 
         const isDischarging = currentValue < DISCHARGE_THRESHOLD;
 
@@ -144,6 +169,10 @@ export async function processBatteryReading({ batteryId, voltageValue, currentVa
 
             ratedCapacityMah: capacity,
 
+            usableCapacityMah,
+
+            capacityBasis,
+
             coulombicEfficiency: COULOMBIC_EFFICIENCY,
 
             averageCurrentA: null,
@@ -193,21 +222,10 @@ export async function processBatteryReading({ batteryId, voltageValue, currentVa
 
       const capacity = Number(batteryState.ratedCapacityMah);
 
-      // A worn battery holds less than its rated charge, so SoC is counted against
-      // rated capacity x latest valid SoH. Until a valid SoH exists, the rated
-      // capacity is used and reported in capacityBasis.
-      const latestPrediction = await tx.aIPrediction.findFirst({
-        where: { batteryId },
-        orderBy: { predictionTime: "desc" },
-      });
-
-      const hasValidSoh =
-        isValidPrediction(latestPrediction) &&
-        Number.isFinite(Number(latestPrediction.soh));
-
-      const usableCapacityMah = hasValidSoh
-        ? capacity * clamp(Number(latestPrediction.soh), 0.1, 1)
-        : capacity;
+      const { usableCapacityMah, capacityBasis } = getUsableCapacity(
+        capacity,
+        latestPrediction,
+      );
 
       const previousCurrent =
         batteryState.lastCurrent !== null
@@ -574,7 +592,7 @@ export async function processBatteryReading({ batteryId, voltageValue, currentVa
 
           usableCapacityMah,
 
-          capacityBasis: hasValidSoh ? "rated-x-soh" : "rated",
+          capacityBasis,
 
           coulombicEfficiency: COULOMBIC_EFFICIENCY,
 

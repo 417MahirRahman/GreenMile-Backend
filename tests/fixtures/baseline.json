@@ -1102,8 +1102,10 @@
             "averageCurrentA": null,
             "transferredCapacityMah": 0,
             "socChangePercent": 0,
-            "usedCapacityMah": 199.99999999999994,
-            "elapsedSeconds": 0
+            "usedCapacityMah": 159.99999999999997,
+            "elapsedSeconds": 0,
+            "usableCapacityMah": 1600.0,
+            "capacityBasis": "rated-x-assumed-soh"
           },
           "cycleInformation": {
             "equivalentFullCycles": 0,
@@ -1133,7 +1135,7 @@
           "voltage": 3.98,
           "current": -2,
           "temperature": 31,
-          "soc": 88.33333333333333,
+          "soc": 87.91666666666667,
           "socSource": "published_coulomb_counting",
           "cycleCount": 0.016666666666666666,
           "energyWh": 0.13266666666666665,
@@ -1146,11 +1148,11 @@
             "coulombicEfficiency": 1,
             "averageCurrentA": -2,
             "transferredCapacityMah": -33.333333333333336,
-            "socChangePercent": -1.6666666666666667,
-            "usedCapacityMah": 233.3333333333334,
+            "socChangePercent": -2.0833333333333335,
+            "usedCapacityMah": 193.33333333333317,
             "elapsedSeconds": 60,
-            "usableCapacityMah": 2000,
-            "capacityBasis": "rated"
+            "usableCapacityMah": 1600.0,
+            "capacityBasis": "rated-x-assumed-soh"
           },
           "cycleInformation": {
             "equivalentFullCycles": 0.016666666666666666,
@@ -1180,7 +1182,7 @@
           "voltage": 3.97,
           "current": 0,
           "temperature": 30.5,
-          "soc": 87.5,
+          "soc": 86.875,
           "socSource": "published_coulomb_counting",
           "cycleCount": 0.025,
           "energyWh": 0.06616666666666667,
@@ -1193,11 +1195,11 @@
             "coulombicEfficiency": 1,
             "averageCurrentA": -1,
             "transferredCapacityMah": -16.666666666666668,
-            "socChangePercent": -0.8333333333333334,
-            "usedCapacityMah": 250,
+            "socChangePercent": -1.0416666666666667,
+            "usedCapacityMah": 209.99999999999997,
             "elapsedSeconds": 60,
-            "usableCapacityMah": 2000,
-            "capacityBasis": "rated"
+            "usableCapacityMah": 1600.0,
+            "capacityBasis": "rated-x-assumed-soh"
           },
           "cycleInformation": {
             "equivalentFullCycles": 0.025,
@@ -1244,7 +1246,7 @@
           "voltage": 4.01,
           "current": 2,
           "temperature": 30,
-          "soc": 88.33333333333333,
+          "soc": 87.91666666666667,
           "socSource": "published_coulomb_counting",
           "cycleCount": 0.025,
           "energyWh": 0,
@@ -1257,11 +1259,11 @@
             "coulombicEfficiency": 1,
             "averageCurrentA": 1,
             "transferredCapacityMah": 16.666666666666668,
-            "socChangePercent": 0.8333333333333334,
-            "usedCapacityMah": 233.3333333333334,
+            "socChangePercent": 1.0416666666666667,
+            "usedCapacityMah": 193.33333333333317,
             "elapsedSeconds": 60,
-            "usableCapacityMah": 2000,
-            "capacityBasis": "rated"
+            "usableCapacityMah": 1600.0,
+            "capacityBasis": "rated-x-assumed-soh"
           },
           "cycleInformation": {
             "equivalentFullCycles": 0.025,
@@ -1291,7 +1293,7 @@
           "voltage": 4.02,
           "current": 0,
           "temperature": 30,
-          "soc": 89.16666666666666,
+          "soc": 88.95833333333334,
           "socSource": "published_coulomb_counting",
           "cycleCount": 0.025,
           "energyWh": 0,
@@ -1304,11 +1306,11 @@
             "coulombicEfficiency": 1,
             "averageCurrentA": 1,
             "transferredCapacityMah": 16.666666666666668,
-            "socChangePercent": 0.8333333333333334,
-            "usedCapacityMah": 216.6666666666668,
+            "socChangePercent": 1.0416666666666667,
+            "usedCapacityMah": 176.66666666666657,
             "elapsedSeconds": 60,
-            "usableCapacityMah": 2000,
-            "capacityBasis": "rated"
+            "usableCapacityMah": 1600.0,
+            "capacityBasis": "rated-x-assumed-soh"
           },
           "cycleInformation": {
             "equivalentFullCycles": 0.025,
@@ -1338,7 +1340,7 @@
           "voltage": 4.02,
           "current": 0,
           "temperature": 30,
-          "soc": 89.16666666666666,
+          "soc": 88.95833333333334,
           "socSource": "published_coulomb_counting",
           "cycleCount": 0.025,
           "energyWh": 0,
@@ -1351,11 +1353,11 @@
             "coulombicEfficiency": 1,
             "averageCurrentA": 0,
             "transferredCapacityMah": 0,
-            "socChangePercent": 0,
-            "usedCapacityMah": 216.6666666666668,
+            "socChangePercent": 0.0,
+            "usedCapacityMah": 176.66666666666657,
             "elapsedSeconds": 60,
-            "usableCapacityMah": 2000,
-            "capacityBasis": "rated"
+            "usableCapacityMah": 1600.0,
+            "capacityBasis": "rated-x-assumed-soh"
           },
           "cycleInformation": {
             "equivalentFullCycles": 0.025,
@@ -1385,7 +1387,7 @@
           "voltage": 4,
           "current": -2,
           "temperature": 30,
-          "soc": 89.16666666666666,
+          "soc": 88.95833333333334,
           "socSource": "published_coulomb_counting",
           "cycleCount": 0.025,
           "energyWh": 0,
@@ -1398,11 +1400,11 @@
             "coulombicEfficiency": 1,
             "averageCurrentA": -2,
             "transferredCapacityMah": 0,
-            "socChangePercent": 0,
-            "usedCapacityMah": 216.6666666666668,
+            "socChangePercent": 0.0,
+            "usedCapacityMah": 176.66666666666657,
             "elapsedSeconds": 301,
-            "usableCapacityMah": 2000,
-            "capacityBasis": "rated"
+            "usableCapacityMah": 1600.0,
+            "capacityBasis": "rated-x-assumed-soh"
           },
           "cycleInformation": {
             "equivalentFullCycles": 0.025,
@@ -1432,7 +1434,7 @@
           "voltage": 3.98,
           "current": -2,
           "temperature": 31,
-          "soc": 87.49999999999999,
+          "soc": 86.87500000000001,
           "socSource": "published_coulomb_counting",
           "cycleCount": 0.04166666666666667,
           "energyWh": 0.13266666666666665,
@@ -1445,11 +1447,11 @@
             "coulombicEfficiency": 1,
             "averageCurrentA": -2,
             "transferredCapacityMah": -33.333333333333336,
-            "socChangePercent": -1.6666666666666667,
-            "usedCapacityMah": 250.00000000000023,
+            "socChangePercent": -2.0833333333333335,
+            "usedCapacityMah": 209.99999999999977,
             "elapsedSeconds": 60,
-            "usableCapacityMah": 2000,
-            "capacityBasis": "rated"
+            "usableCapacityMah": 1600.0,
+            "capacityBasis": "rated-x-assumed-soh"
           },
           "cycleInformation": {
             "equivalentFullCycles": 0.04166666666666667,
@@ -1479,7 +1481,7 @@
           "voltage": 3.97,
           "current": 0,
           "temperature": 30.5,
-          "soc": 86.66666666666666,
+          "soc": 85.83333333333334,
           "socSource": "published_coulomb_counting",
           "cycleCount": 0.05000000000000001,
           "energyWh": 0.06616666666666667,
@@ -1492,11 +1494,11 @@
             "coulombicEfficiency": 1,
             "averageCurrentA": -1,
             "transferredCapacityMah": -16.666666666666668,
-            "socChangePercent": -0.8333333333333334,
-            "usedCapacityMah": 266.66666666666686,
+            "socChangePercent": -1.0416666666666667,
+            "usedCapacityMah": 226.66666666666657,
             "elapsedSeconds": 60,
-            "usableCapacityMah": 2000,
-            "capacityBasis": "rated"
+            "usableCapacityMah": 1600.0,
+            "capacityBasis": "rated-x-assumed-soh"
           },
           "cycleInformation": {
             "equivalentFullCycles": 0.05000000000000001,
@@ -1539,8 +1541,8 @@
         "id": "row-1",
         "timestamp": "2026-01-01T00:00:00.000Z",
         "batteryId": "fixture-battery",
-        "estimatedSoc": 86.66666666666666,
-        "usedCapacityMah": 266.66666666666686,
+        "estimatedSoc": 85.83333333333334,
+        "usedCapacityMah": 226.66666666666657,
         "totalDischargedCapacityMah": 100.00000000000001,
         "ratedCapacityMah": 2000,
         "lastCurrent": 0,

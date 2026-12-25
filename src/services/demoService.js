@@ -1,6 +1,6 @@
 import { prisma } from "../lib/prisma.js";
 import { processBatteryReading } from "./batteryProcessingService.js";
-import { requestCyclePrediction } from "./sohPredictionService.js";
+import { isValidPrediction, requestCyclePrediction } from "./sohPredictionService.js";
 import { checkAIHealth } from "./aiService.js";
 import { ApiError } from "../utils/validation.js";
 
@@ -57,6 +57,7 @@ const STATE_FIELDS = ["estimatedSoc", "usedCapacityMah", "totalDischargedCapacit
 // Everything it records is written afterwards in a single transaction.
 function demoBatch({ state, latestCycleNumber, latestPrediction, sessionReadings }) {
   let current = copy(state);
+  let prediction = latestPrediction;
   const readings = [];
   const cycles = [];
   const known = [...sessionReadings];
@@ -77,8 +78,8 @@ function demoBatch({ state, latestCycleNumber, latestPrediction, sessionReadings
       create: async ({ data }) => { const row = { id: newId(), ...copy(data) }; readings.push(row); known.push(row); return copy(row); },
       findMany: async ({ where }) => known.filter((row) => inRange(row, where)).sort((a, b) => a.timestamp - b.timestamp).map(copy),
     },
-    // The latest saved SoH; this batch's own predictions are requested only after its readings.
-    aIPrediction: { findFirst: async () => latestPrediction },
+    // The latest saved SoH, or this batch's first one when nothing valid was saved before.
+    aIPrediction: { findFirst: async () => prediction },
     batteryCycleFeature: {
       findFirst: async () => {
         const last = cycles.at(-1)?.cycleNumber ?? latestCycleNumber;
@@ -87,7 +88,7 @@ function demoBatch({ state, latestCycleNumber, latestPrediction, sessionReadings
       create: async ({ data }) => { const row = { id: newId(), ...copy(data) }; cycles.push(row); return copy(row); },
     },
   };
-  return { db, readings, cycles, state: () => copy(current) };
+  return { db, readings, cycles, state: () => copy(current), usePrediction: (value) => { prediction = value; } };
 }
 
 async function saveBatch(batteryId, previous, batch) {
@@ -130,7 +131,9 @@ export async function simulateCycles(user, cycles = 1) {
       ? await prisma.batteryReading.findMany({ where: { batteryId, timestamp: { gte: state.activeDischargeStartedAt } }, orderBy: { timestamp: "asc" } })
       : [];
     const batch = demoBatch({ state, latestCycleNumber: latestCycle?.cycleNumber ?? null, latestPrediction, sessionReadings });
+    const requestPrediction = (cycle, timeoutMs) => requestCyclePrediction(batteryId, cycle, timeoutMs).then((value) => ({ value }), () => ({ error: true }));
     const completed = [];
+    let firstOutcome = null;
     const priorCycles = Number(state?.completedDischargeCycles) || 0;
     for (let cycle = 0; cycle < cycles; cycle++) {
       let result;
@@ -139,14 +142,22 @@ export async function simulateCycles(user, cycles = 1) {
         result = await processBatteryReading({ batteryId, ...demoSample(sample, priorCycles + cycle), ratedCapacityMah: 2000, initialSoc: 90 }, { now, simulated: true, db: batch.db });
       }
       completed.push(result.aiCycle.completedCycle);
+      // Like a real battery, a new demo battery uses its own SoH once session 1 is complete.
+      // If the SoH service does not answer, the assumed SoH stays in use.
+      if (cycle === 0 && cycles > 1 && completed[0] && !isValidPrediction(latestPrediction) && await sohReady) {
+        firstOutcome = await requestPrediction(completed[0], SOH_PREDICT_TIMEOUT_MS);
+        if (firstOutcome.value) batch.usePrediction(firstOutcome.value.data);
+      }
     }
     await saveBatch(batteryId, state, batch);
 
-    // Readings are committed. One Ridge prediction per completed cycle, requested in parallel.
+    // Readings are committed. One Ridge prediction per completed cycle; the remaining ones run in parallel.
     const awake = await sohReady;
-    const outcomes = await Promise.all(completed.map((cycle) => cycle
-      ? requestCyclePrediction(batteryId, cycle, awake ? SOH_PREDICT_TIMEOUT_MS : SOH_WAKE_TIMEOUT_MS).then((value) => ({ value }), () => ({ error: true }))
-      : null));
+    const outcomes = await Promise.all(completed.map((cycle, index) => {
+      if (!cycle) return null;
+      if (index === 0 && firstOutcome?.value) return firstOutcome;
+      return requestPrediction(cycle, awake ? SOH_PREDICT_TIMEOUT_MS : SOH_WAKE_TIMEOUT_MS);
+    }));
     // Increasing timestamps keep "latest SoH" equal to the newest cycle's prediction.
     const base = Date.now() - outcomes.length;
     const rows = outcomes.map((outcome, index) => outcome?.value ? { id: newId(), ...outcome.value.data, predictionTime: new Date(base + index) } : null);

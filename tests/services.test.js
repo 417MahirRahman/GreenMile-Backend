@@ -132,14 +132,18 @@ test("batched demo writes exactly what per-reading ingestion would, continues ac
   const { prisma, store } = memoryDatabase(clock);
   const { simulateCycles } = await loadModule("src/services/demoService.js", { prisma, clock, ai: slowAI });
   const guest = { id: "guest", role: "GUEST" };
-  await simulateCycles(guest, 3); await run(clock.now - 3 * 270000, 3, 0);
-  // The first batch saved SoH predictions, which now set the usable capacity for SoC.
-  assert.ok(store.predictions.length === 3);
-  reference.store.predictions.push(...store.predictions);
-  clock.now += 3 * 270000 + 1000;
-  const second = await simulateCycles(guest, 2); await run(clock.now - 2 * 270000, 2, 3);
+  await simulateCycles(guest, 4);
+  assert.equal(store.predictions.length, 4);
+  // Session 1 has no SoH yet; its prediction sets the usable capacity for the rest of the batch.
+  await run(clock.now - 4 * 270000, 1, 0);
+  reference.store.predictions.push(store.predictions[0]);
+  await run(clock.now - 3 * 270000, 3, 1);
+  // The next batch starts from the newest saved prediction.
+  reference.store.predictions.push(...store.predictions.slice(1));
+  clock.now += 4 * 270000 + 1000;
+  const second = await simulateCycles(guest, 2); await run(clock.now - 2 * 270000, 2, 4);
   assert.equal(peak, 3);
-  assert.deepEqual(plain(second.results.map((result) => result.cycleFeature.cycleNumber)), [3, 4]);
+  assert.deepEqual(plain(second.results.map((result) => result.cycleFeature.cycleNumber)), [4, 5]);
   assert.deepEqual(strip(store.readings).map(({ timestamp, ...row }) => row), strip(reference.store.readings).map(({ timestamp, ...row }) => row));
   assert.deepEqual(store.readings.map((row) => +row.timestamp), reference.store.readings.map((row) => +row.timestamp));
   assert.deepEqual(strip(store.features), strip(reference.store.features));
@@ -150,6 +154,23 @@ test("batched demo writes exactly what per-reading ingestion would, continues ac
   const latest = [...store.predictions].sort((a, b) => b.predictionTime - a.predictionTime)[0];
   const { toModelFeatures } = await loadModule("src/services/sohPredictionService.js", { prisma: {} });
   assert.equal(latest.soh, (await ridgeAI.predictSoH({ batteryId, features: toModelFeatures(store.features.at(-1)) })).predictedSoH);
+});
+test("a new demo battery uses its own SoH after session 1 and ends above the 20% reserve", async () => {
+  const clock = { now: Date.parse("2026-01-01") };
+  const { prisma, store } = memoryDatabase(clock);
+  let calls = 0;
+  const countingAI = { ...ridgeAI, predictSoH: async (input) => { calls++; return ridgeAI.predictSoH(input); } };
+  const { simulateCycles } = await loadModule("src/services/demoService.js", { prisma, clock, ai: countingAI });
+  await simulateCycles({ id: "guest", role: "GUEST" }, 10);
+  assert.equal(calls, 10); // the first prediction is reused, not requested twice
+  assert.equal(store.predictions.length, 10);
+  const soc = store.readings.map((row) => row.soc);
+  assert.ok(soc.every((value, index) => !index || value <= soc[index - 1]));
+  const session1 = store.readings[8].cycleCount * 2000; // mAh given in session 1
+  const later = store.states[0].totalDischargedCapacityMah - session1;
+  const expected = 90 - (session1 / (2000 * 0.8)) * 100 - (later / (2000 * store.predictions[0].soh)) * 100;
+  assert.ok(Math.abs(soc.at(-1) - expected) < 1e-6, `${soc.at(-1)} should be ${expected}`);
+  assert.ok(soc.at(-1) > 20);
 });
 test("demo keeps readings when the SoH service is down and reports the failure", async () => {
   const clock = { now: Date.parse("2026-01-01") };

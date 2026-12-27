@@ -44,7 +44,7 @@ The service returns `outOfTrainingRange`. Predictions are stored with that list 
 
 Send `Authorization: Bearer <Firebase ID token>` to auth, vehicle, battery reads, cycle-feature reads, AI latest/auto and route endpoints. Call `GET /api/auth/me` to create/load the Prisma profile first. Battery operations resolve the vehicle and require its `userId` to match the authenticated profile. Missing and foreign batteries both return 404.
 
-`POST /api/battery/readings` is the ESP32 device path. When `DEVICE_API_KEY` is set on the server, the device must send it in the `X-Device-Key` header (401 otherwise); when unset the endpoint stays open as before. `GET /api/battery/device-ping` lets the device check Wi-Fi, HTTPS and its key. A working ESP32 sketch is in `firmware/greenmile_esp32_uploader/` (HTTPS via WiFiClientSecure, JSON content type, 30 s interval). The batteryId must belong to an existing vehicle. A caller-supplied timestamp is ignored; normal ingestion uses server time. A shared key is still not per-device provisioning.
+`POST /api/battery/readings` is the ESP32 device path. When `DEVICE_API_KEY` is set on the server, the device must send it in the `X-Device-Key` header (401 otherwise); when unset the endpoint stays open as before. `GET /api/battery/device-ping` lets the device check Wi-Fi, HTTPS and its key. A working ESP32 sketch is in `firmware/greenmile_esp32_uploader/` (HTTPS via WiFiClientSecure, JSON content type, 30 s interval). The sketch encrypts the connection but does not verify the server certificate (`setInsecure()`); use `setCACert()` in production. The batteryId must belong to an existing vehicle. A caller-supplied timestamp is ignored; normal ingestion uses server time. A shared key is still not per-device provisioning.
 
 Public `/` and `/api/ai/health` remain available. `POST /api/users` now returns 410 directing callers to Firebase; database password registration is not restored. The legacy route file was retained.
 
@@ -89,7 +89,7 @@ Speed: the old loop made roughly 600 sequential database round trips and 10 sequ
 
 Simulation dates are historical, strictly chronological and never in the future. An existing recent state returns 409 until enough wall time has elapsed for the next batch (approximately four minutes for another single session). Requests cannot move battery time backwards. A process-local guard prevents overlapping simulations for one demo battery. It is not a distributed lock.
 
-No demo vehicle/data was created in the actual configured database. The new endpoints write demo data only when explicitly invoked in a running backend. Frontend demo onboarding/refresh/selection remains future work.
+The demo endpoints write data only when they are called. The website calls them from its demo controls, so demo vehicles and readings are stored in the live database under the reserved prefix.
 
 ## Validation and upstream safety
 
@@ -101,4 +101,4 @@ Google and FastAPI requests have a 15-second per-request timeout covering header
 
 Existing `DATABASE_URL`, Firebase Admin fields, Google Routes keys, `AI_SERVICE_URL`, `PORT` and research model settings remain in use. No `.env`, credential, Firebase project, Google key, Prisma connection or model configuration was edited. Never print or commit their values.
 
-Before production deployment, review raw-device authentication, proof of battery possession, per-battery concurrent ingestion/locking, distributed simulation exclusion, request rate limits, CORS origins, readiness/graceful shutdown, telemetry/prediction freshness, guest cleanup, and cross-service integration. The real Supabase/PostgreSQL and FastAPI/model deployment were not exercised. CORS remains permissive to preserve current configuration.
+Before production deployment, review raw-device authentication, proof of battery possession, per-battery concurrent ingestion/locking, distributed simulation exclusion, request rate limits, CORS origins, readiness/graceful shutdown, telemetry/prediction freshness, guest cleanup, and cross-service integration. The deployed system has been used with its real services: the backend on Vercel stores data in Supabase PostgreSQL, gets SoH from the FastAPI service on Render, and has received live readings from the ESP32. The automated tests still mock these services. No load test has been done. CORS remains permissive to preserve current configuration.

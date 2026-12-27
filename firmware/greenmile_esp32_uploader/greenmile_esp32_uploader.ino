@@ -9,8 +9,9 @@
 //   2. The backend needs Content-Type: application/json, or req.body is empty (400).
 //   3. batteryId must belong to a vehicle already created in the app (404 otherwise).
 //   4. Sign convention: positive current = charging, negative = discharging.
-//      INA219 reports positive current from VIN+ to VIN-; if your wiring makes a
-//      discharge read positive, set CURRENT_SIGN to -1.
+//      INA219 reports positive current from VIN+ to VIN-. With the wiring of this project
+//      (Battery+ -> VIN+ -> VIN- -> load) a discharge reads positive, so CURRENT_SIGN is -1.
+//      Set it to 1 only if VIN+ and VIN- are swapped.
 //   5. Readings more than 300 s apart start a new session, so keep the interval short.
 //
 // Libraries: Adafruit INA219, OneWire, DallasTemperature (all in the Arduino Library Manager).
@@ -31,7 +32,7 @@ const char* BATTERY_ID    = "YOUR_BATTERY_ID";                   // same as the 
 const char* DEVICE_KEY    = "";                                  // value of DEVICE_API_KEY on the server, or "" if unset
 const float RATED_CAPACITY_MAH = 1000.0;                         // cautious value until the cell is measured; used only on the first reading
 const float INITIAL_SOC        = 100.0;                          // used only on the first reading
-const int   CURRENT_SIGN       = 1;                              // set to -1 if discharge reads positive
+const int   CURRENT_SIGN       = -1;                             // -1 for Battery+ -> VIN+ -> VIN- -> load
 const unsigned long SEND_INTERVAL_MS = 30000;                    // must stay well under 300 s
 // ---------------------------------
 

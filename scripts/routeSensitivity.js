@@ -1,6 +1,7 @@
 // Re-computes report Tables 5.7 to 5.10 by running the real optimizeRoutes()
 // on the five fixture routes (tests/helpers/scenarios.js). No network, no database.
 // Usage: node scripts/routeSensitivity.js
+import fs from "node:fs";
 import { googleRoutes } from "../tests/helpers/scenarios.js";
 
 const load = async (env = {}) => {
@@ -54,4 +55,30 @@ for (const t of [25, 35, 45]) {
     if (a !== b) changed.push(`${soc}%/${soh.toFixed(2)}: ${b} -> ${a}`);
   }
   console.log(`  ${t} C: recommendation changed in ${changed.length} of ${total} SoC and SoH combinations ${changed.slice(0, 3).join("; ")}`);
+}
+
+// The five battery-stress weights in steps of 0.1 (1,001 sets that add up to 1), on every SoC and SoH
+// case of Tables 5.8 and 5.9. Only the weight constants change, in a temporary in-memory copy.
+console.log("\nBattery-stress weights on the five fixture routes (cases of Tables 5.8 and 5.9)");
+const STRESS_NAMES = ["DEPLETION", "HEALTH", "CURRENT", "RESERVE", "TRAFFIC"];
+const source = fs.readFileSync(new URL("../src/services/routeOptimizationService.js", import.meta.url), "utf8");
+const loadStressWeights = async (weights) => {
+  const code = STRESS_NAMES.reduce((text, name, i) => {
+    const pattern = new RegExp(`const STRESS_${name}_WEIGHT = [\\d.]+;`);
+    if (!pattern.test(text)) throw new Error(`STRESS_${name}_WEIGHT was not found in the live code`);
+    return text.replace(pattern, `const STRESS_${name}_WEIGHT = ${weights[i]};`);
+  }, source);
+  return (await import(`data:text/javascript,${encodeURIComponent(code)}`)).optimizeRoutes;
+};
+const cases = [[90, 0.95], [21, 0.95], [0.5, 0.5], ...[1, 0.9, 0.8, 0.7, 0.6, 0.5].map((soh) => [22, soh])];
+const changedSets = { 25: [], 45: [] };
+let weightSets = 0;
+for (let a = 0; a <= 10; a++) for (let b = 0; a + b <= 10; b++) for (let c = 0; a + b + c <= 10; c++) for (let d = 0; a + b + c + d <= 10; d++) {
+  const weights = [a, b, c, d, 10 - a - b - c - d].map((x) => x / 10);
+  const fn = await loadStressWeights(weights); weightSets++;
+  for (const t of [25, 45]) if (cases.some(([soc, soh]) => pick(run(soc, soh, base, fn, t)) !== pick(run(soc, soh, base, optimize, t)))) changedSets[t].push(weights);
+}
+for (const t of [25, 45]) {
+  const sets = changedSets[t];
+  console.log(`  ${t} C: ${sets.length} of ${weightSets} weight sets change a selected route${sets.length ? `, all with a current weight of at least ${Math.min(...sets.map((w) => w[2])).toFixed(2)}` : ""}`);
 }

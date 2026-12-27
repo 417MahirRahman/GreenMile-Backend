@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { ridgeAI, outOfTrainingRange as referenceRange } from "./helpers/ridgeReference.js";
-import { loadModule, memoryDatabase, plain } from "./helpers/runtime.js";
+import { loadModule, memoryDatabase, plain, response } from "./helpers/runtime.js";
 
 test("SoH uses the newest single cycle and exact five-feature contract, then saves real result with range flag", async () => {
   const clock = { now: Date.parse("2026-01-01") };
@@ -182,4 +182,22 @@ test("demo keeps readings when the SoH service is down and reports the failure",
   assert.equal(store.features.length, 2);
   assert.equal(store.predictions.length, 0);
   assert.ok(result.results.every((entry) => entry.automaticSoH.error));
+});
+
+test("the dashboard SoH stays at the last valid estimate after a flagged one, and is empty only without any valid one", async () => {
+  const clock = { now: Date.parse("2026-01-01") };
+  const { prisma, store } = memoryDatabase(clock);
+  const { getLatestSoHPrediction } = await loadModule("src/controllers/aiController.js", { prisma, clock });
+  const latest = async () => { const res = response(); await getLatestSoHPrediction({ query: { batteryId: "A" } }, res); return res; };
+  assert.equal((await latest()).statusCode, 404);
+  const save = (soh, outOfTrainingRange, minute) => store.predictions.push({ batteryId: "A", soh, outOfTrainingRange, predictionTime: new Date(clock.now + minute * 60000) });
+  save(0.3, ["voltage_min_v"], 0);
+  const flagged = (await latest()).body.data;
+  assert.equal(flagged.valid, false);
+  assert.equal(flagged.displaySoHPercent, null);
+  save(0.9, [], 1);
+  save(0.4, ["voltage_min_v"], 2);
+  const kept = (await latest()).body.data;
+  assert.equal(kept.valid, true);
+  assert.equal(kept.displaySoHPercent, 90);
 });

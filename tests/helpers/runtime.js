@@ -42,6 +42,7 @@ export function memoryDatabase(clock) {
   const matches = (row, where = {}) => Object.entries(where).every(([key, value]) => {
     if (key === "batteryId_cycleNumber") return matches(row, value);
     if (value && typeof value === "object") {
+      if ("isEmpty" in value && ((row[key] ?? []).length === 0) !== value.isEmpty) return false;
       if ("gte" in value && !(row[key] >= value.gte)) return false;
       if ("lt" in value && !(row[key] < value.lt)) return false;
       return true;

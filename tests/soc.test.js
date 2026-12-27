@@ -63,3 +63,11 @@ test("the first valid SoH changes the rate of discharge but SoC does not jump", 
 test("equivalent full cycles still use the rated capacity", async () => {
   near((await discharge({ prediction: { soh: 0.7 }, minutes: 30 })).cycleInformation.equivalentFullCycles, 0.5);
 });
+
+test("a flagged SoH after a valid one keeps SoC counted against the last valid SoH", async () => {
+  const result = await discharge({ prediction: { soh: 0.8 }, minutes: 24, onMinute: ({ minute, store, now }) => {
+    if (minute === 1) store.predictions.push({ batteryId, soh: 0.3, outOfTrainingRange: ["voltage_min_v"], predictionTime: new Date(now - 1000) });
+  } });
+  near(result.batteryState.estimatedSoc, 50); // 800 of 1600 mAh
+  assert.equal(result.socCalculation.capacityBasis, "rated-x-soh");
+});

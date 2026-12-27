@@ -1,13 +1,20 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { loadModule, dispatch } from "./helpers/runtime.js";
+import { loadModule, dispatch, memoryDatabase } from "./helpers/runtime.js";
 import { googleRoutes, routeBody } from "./helpers/scenarios.js";
 
 const NOW = Date.parse("2026-01-01T00:00:00Z"); // the fixed clock of loadModule
 const reading = (temperature, minutesAgo = 0) => ({ temperature, timestamp: new Date(NOW - minutesAgo * 60000) });
 
-async function route({ soc, prediction, latest = reading(25), env = {}, role = "USER", body = {}, routes = googleRoutes }) {
-  const prisma = { user: { findUnique: async () => ({ id: "owner", role }) }, vehicle: { findUnique: async () => ({ userId: "owner", batteryId: routeBody.batteryId, batteryCapacityKWh: 15 }) }, batteryState: { findUnique: async () => ({ estimatedSoc: soc }) }, aIPrediction: { findFirst: async () => prediction }, batteryReading: { findFirst: async () => latest } };
+// Oldest first, as the service saves them.
+function storedPredictions(rows) {
+  const { prisma, store } = memoryDatabase({ now: NOW });
+  rows.forEach((row, index) => store.predictions.push({ batteryId: routeBody.batteryId, predictionTime: new Date(NOW - (rows.length - index) * 60000), ...row }));
+  return prisma.aIPrediction;
+}
+
+async function route({ soc, prediction, predictions, latest = reading(25), env = {}, role = "USER", body = {}, routes = googleRoutes }) {
+  const prisma = { user: { findUnique: async () => ({ id: "owner", role }) }, vehicle: { findUnique: async () => ({ userId: "owner", batteryId: routeBody.batteryId, batteryCapacityKWh: 15 }) }, batteryState: { findUnique: async () => ({ estimatedSoc: soc }) }, aIPrediction: predictions ? storedPredictions(predictions) : { findFirst: async () => prediction }, batteryReading: { findFirst: async () => latest } };
   const { default: router } = await loadModule("src/routes/routeRoutes.js", { prisma, firebaseAuth: { verifyIdToken: async () => ({ uid: "firebase-owner" }) }, env: { GOOGLE_ROUTES_API_KEY: "fixture-key", ...env }, fetch: async () => ({ ok: true, status: 200, json: async () => ({ routes }) }) });
   const result = await dispatch(router, "post", "/", { headers: { authorization: "Bearer fixture-token" }, body: { ...routeBody, ...body } });
   assert.equal(result.statusCode, 200);
@@ -141,4 +148,15 @@ test("with a missing, old or impossible temperature, battery heat is left out of
     assert.equal(data.recommendationLevel, "BATTERY_SAFE");
   }
   assert.equal((await route({ soc: 90, prediction: healthy, latest: reading(25, 60) })).battery.temperatureSource, "sensor");
+});
+
+test("a short discharge that gives a flagged SoH does not remove the recommendation", async () => {
+  const flagged = { soh: 0.3, outOfTrainingRange: ["voltage_min_v"] };
+  const data = await route({ soc: 22, predictions: [{ soh: 1, outOfTrainingRange: [] }, { soh: 0.8, outOfTrainingRange: [] }, flagged, flagged] });
+  assert.equal(data.battery.soh, 0.8); // the newest valid one, not the first
+  assert.equal(data.battery.sohSource, "prediction");
+  assert.equal(data.recommendationLevel, "BATTERY_SAFE");
+  assert.equal(data.recommendedRouteIndex, 0);
+  const none = await route({ soc: 22, predictions: [flagged] });
+  assert.equal(none.recommendationLevel, "HEALTH_UNKNOWN");
 });

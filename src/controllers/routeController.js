@@ -2,7 +2,7 @@ import { isIdentifier, isFiniteValue, isPositiveValue, sendError } from "../util
 import { prisma } from "../lib/prisma.js";
 import { optimizeRoutes, clamp, routingTemperature, TIME_WEIGHT, ENERGY_WEIGHT, BATTERY_WEIGHT } from "../services/routeOptimizationService.js";
 import { getGoogleRoutes } from "../services/googleRoutesService.js";
-import { isValidPrediction } from "../services/sohPredictionService.js";
+import { findLatestValidPrediction, isValidPrediction } from "../services/sohPredictionService.js";
 
 export const calculateRoutes = async (req, res) => {
   try {
@@ -85,18 +85,10 @@ export const calculateRoutes = async (req, res) => {
     }
 
     // ==================================================
-    // GET LATEST AI SOH
+    // GET LATEST VALID AI SOH
     // ==================================================
 
-    const latestPrediction = await prisma.aIPrediction.findFirst({
-      where: {
-        batteryId,
-      },
-
-      orderBy: {
-        predictionTime: "desc",
-      },
-    });
+    const latestPrediction = await findLatestValidPrediction(batteryId);
 
     // ==================================================
     // GET LATEST BATTERY TEMPERATURE
@@ -125,7 +117,7 @@ export const calculateRoutes = async (req, res) => {
     const realSoc = clamp(Number(batteryState.estimatedSoc), 0, 100);
 
     // Report Section 3.13: use the latest valid SoH, clamped to 0.1-1.0.
-    // With no prediction, or one flagged out of training range, the health is unknown.
+    // Estimates flagged out of training range are skipped. With no valid one, the health is unknown.
     // No value is invented: the routes are returned without battery-based values or a
     // recommendation, and the driver is told that one complete discharge cycle is needed.
     const realSoh = isValidPrediction(latestPrediction)

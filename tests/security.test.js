@@ -131,15 +131,16 @@ test("authorized auto and manual AI endpoints preserve their different storage c
 });
 test("latest SoH marks out-of-range predictions as not valid for display", async () => {
   const f = fixture();
+  f.store.predictions.length = 0; // no valid estimate yet
   const { default: router } = await loadModule("src/routes/aiRoutes.js", f.options);
-  f.store.predictions.push({ batteryId: "battery-A", soh: 0.9, outOfTrainingRange: [], predictionTime: new Date(f.options.clock.now + 1000) });
+  f.store.predictions.push({ batteryId: "battery-A", soh: 1, outOfTrainingRange: ["voltage_mean_v"], predictionTime: new Date(f.options.clock.now + 1000) });
   let latest = await dispatch(router, "get", "/soh/latest", f.request("query"));
-  assert.equal(latest.body.data.valid, true);
-  assert.equal(latest.body.data.displaySoHPercent, 90);
-  f.store.predictions.push({ batteryId: "battery-A", soh: 1, outOfTrainingRange: ["voltage_mean_v"], predictionTime: new Date(f.options.clock.now + 2000) });
-  latest = await dispatch(router, "get", "/soh/latest", f.request("query"));
   assert.equal(latest.body.data.valid, false);
   assert.equal(latest.body.data.displaySoHPercent, null);
+  f.store.predictions.push({ batteryId: "battery-A", soh: 0.9, outOfTrainingRange: [], predictionTime: new Date(f.options.clock.now + 2000) });
+  latest = await dispatch(router, "get", "/soh/latest", f.request("query"));
+  assert.equal(latest.body.data.valid, true);
+  assert.equal(latest.body.data.displaySoHPercent, 90);
 });
 test("ESP32 device key is enforced only when DEVICE_API_KEY is configured", async () => {
   for (const [env, headers, status] of [[{}, {}, 404], [{ DEVICE_API_KEY: "k1" }, {}, 401], [{ DEVICE_API_KEY: "k1" }, { "x-device-key": "k2" }, 401], [{ DEVICE_API_KEY: "k1" }, { "x-device-key": "k1" }, 404]]) {

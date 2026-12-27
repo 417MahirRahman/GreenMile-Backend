@@ -1,6 +1,6 @@
 import { ApiError } from "../utils/validation.js";
 import { prisma } from "../lib/prisma.js";
-import { isValidPrediction } from "./sohPredictionService.js";
+import { findLatestValidPrediction, isValidPrediction } from "./sohPredictionService.js";
 // ======================================================
 // CONSTANTS
 // ======================================================
@@ -76,10 +76,7 @@ export async function processBatteryReading({ batteryId, voltageValue, currentVa
         },
       });
 
-      const latestPrediction = await tx.aIPrediction.findFirst({
-        where: { batteryId },
-        orderBy: { predictionTime: "desc" },
-      });
+      const latestPrediction = await findLatestValidPrediction(batteryId, tx);
 
       // ============================================
       // INITIALIZE BATTERY

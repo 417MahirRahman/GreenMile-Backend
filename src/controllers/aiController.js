@@ -1,6 +1,6 @@
 import { prisma } from "../lib/prisma.js";
 
-import { predictFromCycleFeatures, isValidPrediction, REQUIRED_CYCLES } from "../services/sohPredictionService.js";
+import { predictFromCycleFeatures, findLatestValidPrediction, isValidPrediction, REQUIRED_CYCLES } from "../services/sohPredictionService.js";
 import { validateAIFeatures, validateSoH, sendError } from "../utils/validation.js";
 import { checkAIHealth, predictSoH } from "../services/aiService.js";
 
@@ -123,7 +123,9 @@ const getLatestSoHPrediction = async (req, res) => {
       });
     }
 
-    const prediction = await prisma.aIPrediction.findFirst({
+    // The last valid estimate stays on the dashboard. A flagged one is returned only when
+    // the battery has no valid estimate yet, and then without a display value.
+    const prediction = await findLatestValidPrediction(batteryId) ?? await prisma.aIPrediction.findFirst({
       where: {
         batteryId,
       },

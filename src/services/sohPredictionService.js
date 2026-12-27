@@ -43,3 +43,10 @@ export async function runAutomaticSoHPrediction(batteryId) {
 
 // A prediction is a valid SoH only if no input was outside the training range.
 export const isValidPrediction = (prediction) => Boolean(prediction) && (!Array.isArray(prediction.outOfTrainingRange) || prediction.outOfTrainingRange.length === 0);
+
+// The newest valid SoH of a battery. A short discharge can add a flagged estimate, which must
+// not hide the last valid one. Null when the battery has no valid estimate yet.
+export const findLatestValidPrediction = (batteryId, db = prisma) => db.aIPrediction.findFirst({
+  where: { batteryId, outOfTrainingRange: { isEmpty: true } },
+  orderBy: { predictionTime: "desc" },
+});

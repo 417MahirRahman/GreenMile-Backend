@@ -1,6 +1,6 @@
 import { prisma } from "../lib/prisma.js";
 import { processBatteryReading } from "./batteryProcessingService.js";
-import { isValidPrediction, requestCyclePrediction } from "./sohPredictionService.js";
+import { findLatestValidPrediction, isValidPrediction, requestCyclePrediction } from "./sohPredictionService.js";
 import { checkAIHealth } from "./aiService.js";
 import { ApiError } from "../utils/validation.js";
 
@@ -78,7 +78,7 @@ function demoBatch({ state, latestCycleNumber, latestPrediction, sessionReadings
       create: async ({ data }) => { const row = { id: newId(), ...copy(data) }; readings.push(row); known.push(row); return copy(row); },
       findMany: async ({ where }) => known.filter((row) => inRange(row, where)).sort((a, b) => a.timestamp - b.timestamp).map(copy),
     },
-    // The latest saved SoH, or this batch's first one when nothing valid was saved before.
+    // The latest valid saved SoH, or this batch's first one when nothing valid was saved before.
     aIPrediction: { findFirst: async () => prediction },
     batteryCycleFeature: {
       findFirst: async () => {
@@ -120,7 +120,7 @@ export async function simulateCycles(user, cycles = 1) {
       ensureDemoVehicle(user),
       prisma.batteryState.findUnique({ where: { batteryId } }),
       prisma.batteryCycleFeature.findFirst({ where: { batteryId }, orderBy: { cycleNumber: "desc" }, select: { cycleNumber: true } }),
-      prisma.aIPrediction.findFirst({ where: { batteryId }, orderBy: { predictionTime: "desc" } }),
+      findLatestValidPrediction(batteryId),
     ]);
     const end = Date.now();
     const start = end - cycles * CYCLE_SECONDS * 1000;

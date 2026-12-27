@@ -1,0 +1,8019 @@
+{
+ "run": "night",
+ "traffic": "live",
+ "started": "2026-12-25T16:27:49.140Z",
+ "startedInDhaka": "25/12/2026, 22:27:49",
+ "trips": {
+  "1": {
+   "from": "Mirpur 10",
+   "to": "Motijheel Shapla Chattar",
+   "straightKm": 10.5,
+   "at": "25/12/2026, 22:27:49",
+   "routes": 2,
+   "trafficOnRoad": true,
+   "cases": {
+    "healthy": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.2,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 79,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0887,
+       "trafficStress": 0.095
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.2,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 79,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0887,
+       "trafficStress": 0.095
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.2,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 79,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0887,
+       "trafficStress": 0.095
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.2,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 79,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0887,
+       "trafficStress": 0.095
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "worn": {
+     "level": "LOW_RESERVE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.3,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 16,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1789,
+       "trafficStress": 0.095
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.3,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 16,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1789,
+       "trafficStress": 0.095
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.3,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 16,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1789,
+       "trafficStress": 0.095
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.3,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 16,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1789,
+       "trafficStress": 0.095
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "healthyAt30": {
+     "level": "LOW_RESERVE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.2,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 19,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.0967,
+       "trafficStress": 0.095
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.2,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 19,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.0967,
+       "trafficStress": 0.095
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.2,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 19,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.0967,
+       "trafficStress": 0.095
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.2,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 19,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.0967,
+       "trafficStress": 0.095
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "hot": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.2,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 79,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.163,
+       "trafficStress": 0.095
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.2,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 79,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.163,
+       "trafficStress": 0.095
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.2,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 79,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.163,
+       "trafficStress": 0.095
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.2,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 79,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.163,
+       "trafficStress": 0.095
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    }
+   },
+   "spreadPct": {
+    "length": 0.6,
+    "time": 0.9,
+    "energy": 0.6
+   }
+  },
+  "3": {
+   "from": "Mirpur 10",
+   "to": "Farmgate",
+   "straightKm": 5.9,
+   "at": "25/12/2026, 22:27:50",
+   "routes": 3,
+   "trafficOnRoad": true,
+   "cases": {
+    "healthy": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 83,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0619,
+       "trafficStress": 0.029
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 83,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0619,
+       "trafficStress": 0.029
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 83,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0619,
+       "trafficStress": 0.029
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 83,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0619,
+       "trafficStress": 0.029
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "worn": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 21,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0878,
+       "trafficStress": 0.029
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 21,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0878,
+       "trafficStress": 0.029
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 21,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0878,
+       "trafficStress": 0.029
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 21,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0878,
+       "trafficStress": 0.029
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "healthyAt30": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 23,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0619,
+       "trafficStress": 0.029
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 23,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0619,
+       "trafficStress": 0.029
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 23,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0619,
+       "trafficStress": 0.029
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 23,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0619,
+       "trafficStress": 0.029
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "hot": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 83,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1194,
+       "trafficStress": 0.029
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 83,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1194,
+       "trafficStress": 0.029
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 83,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1194,
+       "trafficStress": 0.029
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 83,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1194,
+       "trafficStress": 0.029
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    }
+   },
+   "spreadPct": {
+    "length": 32.6,
+    "time": 21.8,
+    "energy": 31.7
+   }
+  },
+  "5": {
+   "from": "Mirpur 10",
+   "to": "Dhanmondi 27",
+   "straightKm": 5.7,
+   "at": "25/12/2026, 22:27:50",
+   "routes": 2,
+   "trafficOnRoad": true,
+   "cases": {
+    "healthy": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 1.2,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 84,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0641,
+       "trafficStress": 0.046
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 1.2,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 84,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0641,
+       "trafficStress": 0.046
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 1.2,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 84,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0641,
+       "trafficStress": 0.046
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 1.2,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 84,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0641,
+       "trafficStress": 0.046
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "worn": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 1.2,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 21,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0894,
+       "trafficStress": 0.046
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 1.2,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 21,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0894,
+       "trafficStress": 0.046
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 1.2,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 21,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0894,
+       "trafficStress": 0.046
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 1.2,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 21,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0894,
+       "trafficStress": 0.046
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "healthyAt30": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 1.2,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 24,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0641,
+       "trafficStress": 0.046
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 1.2,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 24,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0641,
+       "trafficStress": 0.046
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 1.2,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 24,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0641,
+       "trafficStress": 0.046
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 1.2,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 24,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0641,
+       "trafficStress": 0.046
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "hot": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 1.2,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 84,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1212,
+       "trafficStress": 0.046
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 1.2,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 84,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1212,
+       "trafficStress": 0.046
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 1.2,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 84,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1212,
+       "trafficStress": 0.046
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 1.2,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 84,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1212,
+       "trafficStress": 0.046
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    }
+   },
+   "spreadPct": {
+    "length": 11.5,
+    "time": 13,
+    "energy": 11.6
+   }
+  },
+  "6": {
+   "from": "Mirpur 1",
+   "to": "Shahbag",
+   "straightKm": 7.7,
+   "at": "25/12/2026, 22:27:51",
+   "routes": 3,
+   "trafficOnRoad": true,
+   "cases": {
+    "healthy": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 4.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0771,
+       "trafficStress": 0.105
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 4.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0771,
+       "trafficStress": 0.105
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 4.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0771,
+       "trafficStress": 0.105
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 4.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0771,
+       "trafficStress": 0.105
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "worn": {
+     "level": "LOW_RESERVE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 4.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 19,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1212,
+       "trafficStress": 0.105
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 4.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 19,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1212,
+       "trafficStress": 0.105
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 4.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 19,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1212,
+       "trafficStress": 0.105
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 4.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 19,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1212,
+       "trafficStress": 0.105
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "healthyAt30": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 4.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 22,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0771,
+       "trafficStress": 0.105
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 4.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 22,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0771,
+       "trafficStress": 0.105
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 4.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 22,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0771,
+       "trafficStress": 0.105
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 4.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 22,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0771,
+       "trafficStress": 0.105
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "hot": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 4.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1386,
+       "trafficStress": 0.105
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 4.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1386,
+       "trafficStress": 0.105
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 4.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1386,
+       "trafficStress": 0.105
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 4.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1386,
+       "trafficStress": 0.105
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    }
+   },
+   "spreadPct": {
+    "length": 15.9,
+    "time": 21.9,
+    "energy": 16.4
+   }
+  },
+  "8": {
+   "from": "Mirpur 1",
+   "to": "Science Lab",
+   "straightKm": 7,
+   "at": "25/12/2026, 22:27:51",
+   "routes": 3,
+   "trafficOnRoad": true,
+   "cases": {
+    "healthy": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0767,
+       "trafficStress": 0.115
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0767,
+       "trafficStress": 0.115
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0767,
+       "trafficStress": 0.115
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0767,
+       "trafficStress": 0.115
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "worn": {
+     "level": "LOW_RESERVE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 19,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1144,
+       "trafficStress": 0.115
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 19,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1144,
+       "trafficStress": 0.115
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 19,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1144,
+       "trafficStress": 0.115
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 19,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1144,
+       "trafficStress": 0.115
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "healthyAt30": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 22,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0767,
+       "trafficStress": 0.115
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 22,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0767,
+       "trafficStress": 0.115
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 22,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0767,
+       "trafficStress": 0.115
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 22,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0767,
+       "trafficStress": 0.115
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "hot": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1362,
+       "trafficStress": 0.115
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1362,
+       "trafficStress": 0.115
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1362,
+       "trafficStress": 0.115
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1362,
+       "trafficStress": 0.115
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    }
+   },
+   "spreadPct": {
+    "length": 32.8,
+    "time": 27.1,
+    "energy": 32.2
+   }
+  },
+  "10": {
+   "from": "Pallabi",
+   "to": "Karwan Bazar",
+   "straightKm": 8.8,
+   "at": "25/12/2026, 22:27:51",
+   "routes": 3,
+   "trafficOnRoad": true,
+   "cases": {
+    "healthy": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 1,
+      "fastest": 0,
+      "lowestEnergy": 1,
+      "withoutStress": 1
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 8.3,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 80,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0946,
+       "trafficStress": 0.177
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 60.6,
+       "extraCurrentPct": 74,
+       "arrivalSocBelowBest": 6.28,
+       "arrivalSoc": 73,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.124,
+       "trafficStress": 0.08
+      },
+      "lowestEnergy": {
+       "extraTimePct": 8.3,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 80,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0946,
+       "trafficStress": 0.177
+      },
+      "withoutStress": {
+       "extraTimePct": 8.3,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 80,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0946,
+       "trafficStress": 0.177
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 1,
+      "Battery x 1.5": 1,
+      "Time x 0.5": 1,
+      "Time x 1.5": 1,
+      "Energy x 0.5": 1,
+      "Energy x 1.5": 1
+     }
+    },
+    "worn": {
+     "level": "LOW_RESERVE",
+     "picks": {
+      "greenmile": 1,
+      "fastest": 0,
+      "lowestEnergy": 1,
+      "withoutStress": 1
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 8.3,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 16,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1774,
+       "trafficStress": 0.177
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 60.6,
+       "extraCurrentPct": 74,
+       "arrivalSocBelowBest": 8.51,
+       "arrivalSoc": 7,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.3338,
+       "trafficStress": 0.08
+      },
+      "lowestEnergy": {
+       "extraTimePct": 8.3,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 16,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1774,
+       "trafficStress": 0.177
+      },
+      "withoutStress": {
+       "extraTimePct": 8.3,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 16,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1774,
+       "trafficStress": 0.177
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 1,
+      "Battery x 1.5": 1,
+      "Time x 0.5": 1,
+      "Time x 1.5": 1,
+      "Energy x 0.5": 1,
+      "Energy x 1.5": 1
+     }
+    },
+    "healthyAt30": {
+     "level": "LOW_RESERVE",
+     "picks": {
+      "greenmile": 1,
+      "fastest": 0,
+      "lowestEnergy": 1,
+      "withoutStress": 1
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 8.3,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 20,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.099,
+       "trafficStress": 0.177
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 60.6,
+       "extraCurrentPct": 74,
+       "arrivalSocBelowBest": 6.28,
+       "arrivalSoc": 13,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.2069,
+       "trafficStress": 0.08
+      },
+      "lowestEnergy": {
+       "extraTimePct": 8.3,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 20,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.099,
+       "trafficStress": 0.177
+      },
+      "withoutStress": {
+       "extraTimePct": 8.3,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 20,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.099,
+       "trafficStress": 0.177
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 1,
+      "Battery x 1.5": 1,
+      "Time x 0.5": 1,
+      "Time x 1.5": 1,
+      "Energy x 0.5": 1,
+      "Energy x 1.5": 1
+     }
+    },
+    "hot": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 1,
+      "fastest": 0,
+      "lowestEnergy": 1,
+      "withoutStress": 1
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 8.3,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 80,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1626,
+       "trafficStress": 0.177
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 60.6,
+       "extraCurrentPct": 74,
+       "arrivalSocBelowBest": 6.28,
+       "arrivalSoc": 73,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.236,
+       "trafficStress": 0.08
+      },
+      "lowestEnergy": {
+       "extraTimePct": 8.3,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 80,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1626,
+       "trafficStress": 0.177
+      },
+      "withoutStress": {
+       "extraTimePct": 8.3,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 80,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1626,
+       "trafficStress": 0.177
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 1,
+      "Battery x 1.5": 1,
+      "Time x 0.5": 1,
+      "Time x 1.5": 1,
+      "Energy x 0.5": 1,
+      "Energy x 1.5": 1
+     }
+    }
+   },
+   "spreadPct": {
+    "length": 68.3,
+    "time": 14.6,
+    "energy": 60.6
+   }
+  },
+  "11": {
+   "from": "Pallabi",
+   "to": "Mohakhali Bus Terminal",
+   "straightKm": 7,
+   "at": "25/12/2026, 22:27:52",
+   "routes": 3,
+   "trafficOnRoad": true,
+   "cases": {
+    "healthy": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 1,
+      "fastest": 0,
+      "lowestEnergy": 1,
+      "withoutStress": 1
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 7.1,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 13.3,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 79,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1203,
+       "trafficStress": 0.292
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 18.5,
+       "extraCurrentPct": 43.7,
+       "arrivalSocBelowBest": 2.08,
+       "arrivalSoc": 77,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1137,
+       "trafficStress": 0.14
+      },
+      "lowestEnergy": {
+       "extraTimePct": 7.1,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 13.3,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 79,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1203,
+       "trafficStress": 0.292
+      },
+      "withoutStress": {
+       "extraTimePct": 7.1,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 13.3,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 79,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1203,
+       "trafficStress": 0.292
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 1,
+      "Battery x 1.5": 1,
+      "Time x 0.5": 1,
+      "Time x 1.5": 1,
+      "Energy x 0.5": 1,
+      "Energy x 1.5": 1
+     }
+    },
+    "worn": {
+     "level": "LOW_RESERVE",
+     "picks": {
+      "greenmile": 1,
+      "fastest": 0,
+      "lowestEnergy": 1,
+      "withoutStress": 1
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 7.1,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 13.2,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 15,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.2219,
+       "trafficStress": 0.292
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 18.5,
+       "extraCurrentPct": 43.7,
+       "arrivalSocBelowBest": 2.82,
+       "arrivalSoc": 12,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.2579,
+       "trafficStress": 0.14
+      },
+      "lowestEnergy": {
+       "extraTimePct": 7.1,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 13.2,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 15,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.2219,
+       "trafficStress": 0.292
+      },
+      "withoutStress": {
+       "extraTimePct": 7.1,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 13.2,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 15,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.2219,
+       "trafficStress": 0.292
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 1,
+      "Battery x 1.5": 1,
+      "Time x 0.5": 1,
+      "Time x 1.5": 1,
+      "Energy x 0.5": 1,
+      "Energy x 1.5": 1
+     }
+    },
+    "healthyAt30": {
+     "level": "LOW_RESERVE",
+     "picks": {
+      "greenmile": 1,
+      "fastest": 0,
+      "lowestEnergy": 1,
+      "withoutStress": 1
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 7.1,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 13.3,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 19,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1359,
+       "trafficStress": 0.292
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 18.5,
+       "extraCurrentPct": 43.7,
+       "arrivalSocBelowBest": 2.08,
+       "arrivalSoc": 17,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1552,
+       "trafficStress": 0.14
+      },
+      "lowestEnergy": {
+       "extraTimePct": 7.1,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 13.3,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 19,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1359,
+       "trafficStress": 0.292
+      },
+      "withoutStress": {
+       "extraTimePct": 7.1,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 13.3,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 19,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1359,
+       "trafficStress": 0.292
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 1,
+      "Battery x 1.5": 1,
+      "Time x 0.5": 1,
+      "Time x 1.5": 1,
+      "Energy x 0.5": 1,
+      "Energy x 1.5": 1
+     }
+    },
+    "hot": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 1,
+      "fastest": 0,
+      "lowestEnergy": 1,
+      "withoutStress": 1
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 7.1,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 13.3,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 79,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1967,
+       "trafficStress": 0.292
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 18.5,
+       "extraCurrentPct": 43.7,
+       "arrivalSocBelowBest": 2.08,
+       "arrivalSoc": 77,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.2063,
+       "trafficStress": 0.14
+      },
+      "lowestEnergy": {
+       "extraTimePct": 7.1,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 13.3,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 79,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1967,
+       "trafficStress": 0.292
+      },
+      "withoutStress": {
+       "extraTimePct": 7.1,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 13.3,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 79,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1967,
+       "trafficStress": 0.292
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 1,
+      "Battery x 1.5": 1,
+      "Time x 0.5": 1,
+      "Time x 1.5": 1,
+      "Energy x 0.5": 1,
+      "Energy x 1.5": 1
+     }
+    }
+   },
+   "spreadPct": {
+    "length": 20.8,
+    "time": 28,
+    "energy": 18.5
+   }
+  },
+  "13": {
+   "from": "Uttara House Building",
+   "to": "Motijheel Shapla Chattar",
+   "straightKm": 16.5,
+   "at": "25/12/2026, 22:27:52",
+   "routes": 3,
+   "trafficOnRoad": true,
+   "cases": {
+    "healthy": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 2.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 72,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1457,
+       "trafficStress": 0.182
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 2.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 72,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1457,
+       "trafficStress": 0.182
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 2.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 72,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1457,
+       "trafficStress": 0.182
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 2.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 72,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1457,
+       "trafficStress": 0.182
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "worn": {
+     "level": "LOW_RESERVE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 2.7,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 5,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.3868,
+       "trafficStress": 0.182
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 2.7,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 5,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.3868,
+       "trafficStress": 0.182
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 2.7,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 5,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.3868,
+       "trafficStress": 0.182
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 2.7,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 5,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.3868,
+       "trafficStress": 0.182
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "healthyAt30": {
+     "level": "LOW_RESERVE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 2.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 12,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.249,
+       "trafficStress": 0.182
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 2.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 12,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.249,
+       "trafficStress": 0.182
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 2.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 12,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.249,
+       "trafficStress": 0.182
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 2.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 12,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.249,
+       "trafficStress": 0.182
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "hot": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 2.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 72,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.2641,
+       "trafficStress": 0.182
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 2.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 72,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.2641,
+       "trafficStress": 0.182
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 2.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 72,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.2641,
+       "trafficStress": 0.182
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 2.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 72,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.2641,
+       "trafficStress": 0.182
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    }
+   },
+   "spreadPct": {
+    "length": 3.2,
+    "time": 6.2,
+    "energy": 3.4
+   }
+  },
+  "15": {
+   "from": "Uttara House Building",
+   "to": "Gulshan 2",
+   "straightKm": 8.9,
+   "at": "25/12/2026, 22:27:53",
+   "routes": 2,
+   "trafficOnRoad": true,
+   "cases": {
+    "healthy": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 2.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 78,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1162,
+       "trafficStress": 0.22
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 2.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 78,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1162,
+       "trafficStress": 0.22
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 2.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 78,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1162,
+       "trafficStress": 0.22
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 2.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 78,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1162,
+       "trafficStress": 0.22
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "worn": {
+     "level": "LOW_RESERVE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 2.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 14,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.2256,
+       "trafficStress": 0.22
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 2.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 14,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.2256,
+       "trafficStress": 0.22
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 2.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 14,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.2256,
+       "trafficStress": 0.22
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 2.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 14,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.2256,
+       "trafficStress": 0.22
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "healthyAt30": {
+     "level": "LOW_RESERVE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 2.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 18,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1355,
+       "trafficStress": 0.22
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 2.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 18,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1355,
+       "trafficStress": 0.22
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 2.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 18,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1355,
+       "trafficStress": 0.22
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 2.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 18,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1355,
+       "trafficStress": 0.22
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "hot": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 2.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 78,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1995,
+       "trafficStress": 0.22
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 2.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 78,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1995,
+       "trafficStress": 0.22
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 2.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 78,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1995,
+       "trafficStress": 0.22
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 2.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 78,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1995,
+       "trafficStress": 0.22
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    }
+   },
+   "spreadPct": {
+    "length": 5.1,
+    "time": 8.2,
+    "energy": 5.3
+   }
+  },
+  "16": {
+   "from": "Uttara House Building",
+   "to": "Dhanmondi 27",
+   "straightKm": 13.4,
+   "at": "25/12/2026, 22:27:53",
+   "routes": 3,
+   "trafficOnRoad": true,
+   "cases": {
+    "healthy": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.4,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 76,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1269,
+       "trafficStress": 0.197
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.4,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 76,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1269,
+       "trafficStress": 0.197
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.4,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 76,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1269,
+       "trafficStress": 0.197
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.4,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 76,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1269,
+       "trafficStress": 0.197
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "worn": {
+     "level": "LOW_RESERVE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.5,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 11,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.2824,
+       "trafficStress": 0.197
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.5,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 11,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.2824,
+       "trafficStress": 0.197
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.5,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 11,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.2824,
+       "trafficStress": 0.197
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.5,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 11,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.2824,
+       "trafficStress": 0.197
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "healthyAt30": {
+     "level": "LOW_RESERVE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.4,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 16,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1752,
+       "trafficStress": 0.197
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.4,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 16,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1752,
+       "trafficStress": 0.197
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.4,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 16,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1752,
+       "trafficStress": 0.197
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.4,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 16,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1752,
+       "trafficStress": 0.197
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "hot": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.4,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 76,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.2243,
+       "trafficStress": 0.197
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.4,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 76,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.2243,
+       "trafficStress": 0.197
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.4,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 76,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.2243,
+       "trafficStress": 0.197
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.4,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 76,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.2243,
+       "trafficStress": 0.197
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 1,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    }
+   },
+   "spreadPct": {
+    "length": 3.7,
+    "time": 7.5,
+    "energy": 18.5
+   }
+  },
+  "18": {
+   "from": "Abdullahpur",
+   "to": "Banani Kakoli",
+   "straightKm": 9.5,
+   "at": "25/12/2026, 22:27:54",
+   "routes": 3,
+   "trafficOnRoad": true,
+   "cases": {
+    "healthy": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 31,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 74,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.134,
+       "trafficStress": 0.166
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 31,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 74,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.134,
+       "trafficStress": 0.166
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 31,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 74,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.134,
+       "trafficStress": 0.166
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 31,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 74,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.134,
+       "trafficStress": 0.166
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "worn": {
+     "level": "LOW_RESERVE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 31.1,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 9,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.3255,
+       "trafficStress": 0.166
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 31.1,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 9,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.3255,
+       "trafficStress": 0.166
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 31.1,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 9,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.3255,
+       "trafficStress": 0.166
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 31.1,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 9,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.3255,
+       "trafficStress": 0.166
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "healthyAt30": {
+     "level": "LOW_RESERVE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 31,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 14,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.2046,
+       "trafficStress": 0.166
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 31,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 14,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.2046,
+       "trafficStress": 0.166
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 31,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 14,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.2046,
+       "trafficStress": 0.166
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 31,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 14,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.2046,
+       "trafficStress": 0.166
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "hot": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 31,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 74,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.2432,
+       "trafficStress": 0.166
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 31,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 74,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.2432,
+       "trafficStress": 0.166
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 31,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 74,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.2432,
+       "trafficStress": 0.166
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 31,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 74,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.2432,
+       "trafficStress": 0.166
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    }
+   },
+   "spreadPct": {
+    "length": 0.5,
+    "time": 32.9,
+    "energy": 1.4
+   }
+  },
+  "20": {
+   "from": "Airport Station",
+   "to": "Karwan Bazar",
+   "straightKm": 11.3,
+   "at": "25/12/2026, 22:27:54",
+   "routes": 3,
+   "trafficOnRoad": true,
+   "cases": {
+    "healthy": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 1,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 4.4,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 3.2,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 79,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0993,
+       "trafficStress": 0.093
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 7.7,
+       "extraCurrentPct": 16,
+       "arrivalSocBelowBest": 0.83,
+       "arrivalSoc": 78,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1022,
+       "trafficStress": 0.057
+      },
+      "lowestEnergy": {
+       "extraTimePct": 4.4,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 3.2,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 79,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0993,
+       "trafficStress": 0.093
+      },
+      "withoutStress": {
+       "extraTimePct": 4.4,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 3.2,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 79,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0993,
+       "trafficStress": 0.093
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 1,
+      "Energy x 1.5": 0
+     }
+    },
+    "worn": {
+     "level": "LOW_RESERVE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 1,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 4.4,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 3.2,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 15,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.195,
+       "trafficStress": 0.093
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 7.7,
+       "extraCurrentPct": 16,
+       "arrivalSocBelowBest": 1.13,
+       "arrivalSoc": 14,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.2156,
+       "trafficStress": 0.057
+      },
+      "lowestEnergy": {
+       "extraTimePct": 4.4,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 3.2,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 15,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.195,
+       "trafficStress": 0.093
+      },
+      "withoutStress": {
+       "extraTimePct": 4.4,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 3.2,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 15,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.195,
+       "trafficStress": 0.093
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "healthyAt30": {
+     "level": "LOW_RESERVE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 1,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 4.4,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 3.2,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 19,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1084,
+       "trafficStress": 0.093
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 7.7,
+       "extraCurrentPct": 16,
+       "arrivalSocBelowBest": 0.83,
+       "arrivalSoc": 18,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1217,
+       "trafficStress": 0.057
+      },
+      "lowestEnergy": {
+       "extraTimePct": 4.4,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 3.2,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 19,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1084,
+       "trafficStress": 0.093
+      },
+      "withoutStress": {
+       "extraTimePct": 4.4,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 3.2,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 19,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1084,
+       "trafficStress": 0.093
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "hot": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 1,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 4.4,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 3.2,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 79,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1846,
+       "trafficStress": 0.093
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 7.7,
+       "extraCurrentPct": 16,
+       "arrivalSocBelowBest": 0.83,
+       "arrivalSoc": 78,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1958,
+       "trafficStress": 0.057
+      },
+      "lowestEnergy": {
+       "extraTimePct": 4.4,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 3.2,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 79,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1846,
+       "trafficStress": 0.093
+      },
+      "withoutStress": {
+       "extraTimePct": 4.4,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 3.2,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 79,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1846,
+       "trafficStress": 0.093
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    }
+   },
+   "spreadPct": {
+    "length": 16.1,
+    "time": 16,
+    "energy": 7.7
+   }
+  },
+  "21": {
+   "from": "Airport Station",
+   "to": "Gulshan 1",
+   "straightKm": 8,
+   "at": "25/12/2026, 22:27:55",
+   "routes": 2,
+   "trafficOnRoad": true,
+   "cases": {
+    "healthy": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 81,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0857,
+       "trafficStress": 0.041
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 81,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0857,
+       "trafficStress": 0.041
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 81,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0857,
+       "trafficStress": 0.041
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 81,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0857,
+       "trafficStress": 0.041
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "worn": {
+     "level": "LOW_RESERVE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 17,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1546,
+       "trafficStress": 0.041
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 17,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1546,
+       "trafficStress": 0.041
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 17,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1546,
+       "trafficStress": 0.041
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 17,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1546,
+       "trafficStress": 0.041
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "healthyAt30": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 21,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0857,
+       "trafficStress": 0.041
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 21,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0857,
+       "trafficStress": 0.041
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 21,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0857,
+       "trafficStress": 0.041
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 21,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0857,
+       "trafficStress": 0.041
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "hot": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 81,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1651,
+       "trafficStress": 0.041
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 81,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1651,
+       "trafficStress": 0.041
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 81,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1651,
+       "trafficStress": 0.041
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 81,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1651,
+       "trafficStress": 0.041
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    }
+   },
+   "spreadPct": {
+    "length": 7.8,
+    "time": 4.8,
+    "energy": 7.6
+   }
+  },
+  "23": {
+   "from": "Khilkhet",
+   "to": "Malibagh",
+   "straightKm": 9.1,
+   "at": "25/12/2026, 22:27:55",
+   "routes": 3,
+   "trafficOnRoad": true,
+   "cases": {
+    "healthy": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 1,
+      "fastest": 1,
+      "lowestEnergy": 1,
+      "withoutStress": 1
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 11.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 78,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1281,
+       "trafficStress": 0.319
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 11.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 78,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1281,
+       "trafficStress": 0.319
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 11.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 78,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1281,
+       "trafficStress": 0.319
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 11.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 78,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1281,
+       "trafficStress": 0.319
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 1,
+      "Battery x 1.5": 1,
+      "Time x 0.5": 1,
+      "Time x 1.5": 1,
+      "Energy x 0.5": 1,
+      "Energy x 1.5": 1
+     }
+    },
+    "worn": {
+     "level": "LOW_RESERVE",
+     "picks": {
+      "greenmile": 1,
+      "fastest": 1,
+      "lowestEnergy": 1,
+      "withoutStress": 1
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 11.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 14,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.2428,
+       "trafficStress": 0.319
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 11.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 14,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.2428,
+       "trafficStress": 0.319
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 11.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 14,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.2428,
+       "trafficStress": 0.319
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 11.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 14,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.2428,
+       "trafficStress": 0.319
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 1,
+      "Battery x 1.5": 1,
+      "Time x 0.5": 1,
+      "Time x 1.5": 1,
+      "Energy x 0.5": 1,
+      "Energy x 1.5": 1
+     }
+    },
+    "healthyAt30": {
+     "level": "LOW_RESERVE",
+     "picks": {
+      "greenmile": 1,
+      "fastest": 1,
+      "lowestEnergy": 1,
+      "withoutStress": 1
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 11.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 18,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1519,
+       "trafficStress": 0.319
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 11.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 18,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1519,
+       "trafficStress": 0.319
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 11.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 18,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1519,
+       "trafficStress": 0.319
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 11.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 18,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1519,
+       "trafficStress": 0.319
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 1,
+      "Battery x 1.5": 1,
+      "Time x 0.5": 1,
+      "Time x 1.5": 1,
+      "Energy x 0.5": 1,
+      "Energy x 1.5": 1
+     }
+    },
+    "hot": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 1,
+      "fastest": 1,
+      "lowestEnergy": 1,
+      "withoutStress": 1
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 11.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 78,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.2083,
+       "trafficStress": 0.319
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 11.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 78,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.2083,
+       "trafficStress": 0.319
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 11.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 78,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.2083,
+       "trafficStress": 0.319
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 11.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 78,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.2083,
+       "trafficStress": 0.319
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 1,
+      "Battery x 1.5": 1,
+      "Time x 0.5": 1,
+      "Time x 1.5": 1,
+      "Energy x 0.5": 1,
+      "Energy x 1.5": 1
+     }
+    }
+   },
+   "spreadPct": {
+    "length": 12.5,
+    "time": 30.8,
+    "energy": 17
+   }
+  },
+  "25": {
+   "from": "Kuril Bishwa Road",
+   "to": "Motijheel Shapla Chattar",
+   "straightKm": 10.5,
+   "at": "25/12/2026, 22:27:56",
+   "routes": 2,
+   "trafficOnRoad": true,
+   "cases": {
+    "healthy": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 1,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 80,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0946,
+       "trafficStress": 0.082
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 1,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 80,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0946,
+       "trafficStress": 0.082
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 1,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 80,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0946,
+       "trafficStress": 0.082
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 1,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 80,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0946,
+       "trafficStress": 0.082
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "worn": {
+     "level": "LOW_RESERVE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 1,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 16,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1791,
+       "trafficStress": 0.082
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 1,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 16,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1791,
+       "trafficStress": 0.082
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 1,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 16,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1791,
+       "trafficStress": 0.082
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 1,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 16,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1791,
+       "trafficStress": 0.082
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "healthyAt30": {
+     "level": "LOW_RESERVE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 1,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 20,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.0966,
+       "trafficStress": 0.082
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 1,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 20,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.0966,
+       "trafficStress": 0.082
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 1,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 20,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.0966,
+       "trafficStress": 0.082
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 1,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 20,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.0966,
+       "trafficStress": 0.082
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "hot": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 1,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 80,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.177,
+       "trafficStress": 0.082
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 1,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 80,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.177,
+       "trafficStress": 0.082
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 1,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 80,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.177,
+       "trafficStress": 0.082
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 1,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 80,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.177,
+       "trafficStress": 0.082
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    }
+   },
+   "spreadPct": {
+    "length": 0.6,
+    "time": 1.7,
+    "energy": 0.7
+   }
+  },
+  "26": {
+   "from": "Kuril Bishwa Road",
+   "to": "Mohammadpur Bus Stand",
+   "straightKm": 9.2,
+   "at": "25/12/2026, 22:27:56",
+   "routes": 2,
+   "trafficOnRoad": true,
+   "cases": {
+    "healthy": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 4.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 81,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0872,
+       "trafficStress": 0.053
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 4.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 81,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0872,
+       "trafficStress": 0.053
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 4.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 81,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0872,
+       "trafficStress": 0.053
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 4.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 81,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0872,
+       "trafficStress": 0.053
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "worn": {
+     "level": "LOW_RESERVE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 4.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 18,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1449,
+       "trafficStress": 0.053
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 4.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 18,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1449,
+       "trafficStress": 0.053
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 4.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 18,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1449,
+       "trafficStress": 0.053
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 4.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 18,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1449,
+       "trafficStress": 0.053
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "healthyAt30": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 4.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 21,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0872,
+       "trafficStress": 0.053
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 4.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 21,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0872,
+       "trafficStress": 0.053
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 4.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 21,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0872,
+       "trafficStress": 0.053
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 4.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 21,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0872,
+       "trafficStress": 0.053
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "hot": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 4.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 81,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1664,
+       "trafficStress": 0.053
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 4.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 81,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1664,
+       "trafficStress": 0.053
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 4.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 81,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1664,
+       "trafficStress": 0.053
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 4.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 81,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1664,
+       "trafficStress": 0.053
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    }
+   },
+   "spreadPct": {
+    "length": 7.6,
+    "time": 13,
+    "energy": 7.9
+   }
+  },
+  "28": {
+   "from": "Jamuna Future Park",
+   "to": "Farmgate",
+   "straightKm": 6.9,
+   "at": "25/12/2026, 22:27:56",
+   "routes": 3,
+   "trafficOnRoad": true,
+   "cases": {
+    "healthy": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 1,
+      "fastest": 0,
+      "lowestEnergy": 1,
+      "withoutStress": 1
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 4.7,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 80,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.073,
+       "trafficStress": 0.028
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 30.8,
+       "extraCurrentPct": 36.9,
+       "arrivalSocBelowBest": 3.05,
+       "arrivalSoc": 77,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1012,
+       "trafficStress": 0.066
+      },
+      "lowestEnergy": {
+       "extraTimePct": 4.7,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 80,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.073,
+       "trafficStress": 0.028
+      },
+      "withoutStress": {
+       "extraTimePct": 4.7,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 80,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.073,
+       "trafficStress": 0.028
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 1,
+      "Battery x 1.5": 1,
+      "Time x 0.5": 1,
+      "Time x 1.5": 1,
+      "Energy x 0.5": 1,
+      "Energy x 1.5": 1
+     }
+    },
+    "worn": {
+     "level": "LOW_RESERVE",
+     "picks": {
+      "greenmile": 1,
+      "fastest": 0,
+      "lowestEnergy": 1,
+      "withoutStress": 1
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 4.7,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 17,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1482,
+       "trafficStress": 0.028
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 30.8,
+       "extraCurrentPct": 36.9,
+       "arrivalSocBelowBest": 4.14,
+       "arrivalSoc": 12,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.2387,
+       "trafficStress": 0.066
+      },
+      "lowestEnergy": {
+       "extraTimePct": 4.7,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 17,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1482,
+       "trafficStress": 0.028
+      },
+      "withoutStress": {
+       "extraTimePct": 4.7,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 17,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1482,
+       "trafficStress": 0.028
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 1,
+      "Battery x 1.5": 1,
+      "Time x 0.5": 1,
+      "Time x 1.5": 1,
+      "Energy x 0.5": 1,
+      "Energy x 1.5": 1
+     }
+    },
+    "healthyAt30": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 1,
+      "fastest": 0,
+      "lowestEnergy": 1,
+      "withoutStress": 1
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 4.7,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 20,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.073,
+       "trafficStress": 0.028
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 30.8,
+       "extraCurrentPct": 36.9,
+       "arrivalSocBelowBest": 3.05,
+       "arrivalSoc": 17,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1383,
+       "trafficStress": 0.066
+      },
+      "lowestEnergy": {
+       "extraTimePct": 4.7,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 20,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.073,
+       "trafficStress": 0.028
+      },
+      "withoutStress": {
+       "extraTimePct": 4.7,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 20,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.073,
+       "trafficStress": 0.028
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 1,
+      "Battery x 1.5": 1,
+      "Time x 0.5": 1,
+      "Time x 1.5": 1,
+      "Energy x 0.5": 1,
+      "Energy x 1.5": 1
+     }
+    },
+    "hot": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 1,
+      "fastest": 0,
+      "lowestEnergy": 1,
+      "withoutStress": 1
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 4.7,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 80,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1417,
+       "trafficStress": 0.028
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 30.8,
+       "extraCurrentPct": 36.9,
+       "arrivalSocBelowBest": 3.05,
+       "arrivalSoc": 77,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1926,
+       "trafficStress": 0.066
+      },
+      "lowestEnergy": {
+       "extraTimePct": 4.7,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 80,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1417,
+       "trafficStress": 0.028
+      },
+      "withoutStress": {
+       "extraTimePct": 4.7,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 80,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1417,
+       "trafficStress": 0.028
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 1,
+      "Battery x 1.5": 1,
+      "Time x 0.5": 1,
+      "Time x 1.5": 1,
+      "Energy x 0.5": 1,
+      "Energy x 1.5": 1
+     }
+    }
+   },
+   "spreadPct": {
+    "length": 34.3,
+    "time": 7.6,
+    "energy": 30.8
+   }
+  },
+  "30": {
+   "from": "Gabtoli",
+   "to": "Gulshan 1",
+   "straightKm": 7.4,
+   "at": "25/12/2026, 22:27:57",
+   "routes": 1,
+   "trafficOnRoad": true,
+   "cases": {
+    "healthy": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 81,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0811,
+       "trafficStress": 0.089
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 81,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0811,
+       "trafficStress": 0.089
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 81,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0811,
+       "trafficStress": 0.089
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 81,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0811,
+       "trafficStress": 0.089
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "worn": {
+     "level": "LOW_RESERVE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 17,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1487,
+       "trafficStress": 0.089
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 17,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1487,
+       "trafficStress": 0.089
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 17,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1487,
+       "trafficStress": 0.089
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 17,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1487,
+       "trafficStress": 0.089
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "healthyAt30": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 21,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0811,
+       "trafficStress": 0.089
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 21,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0811,
+       "trafficStress": 0.089
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 21,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0811,
+       "trafficStress": 0.089
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 21,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0811,
+       "trafficStress": 0.089
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "hot": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 81,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1488,
+       "trafficStress": 0.089
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 81,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1488,
+       "trafficStress": 0.089
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 81,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1488,
+       "trafficStress": 0.089
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 81,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1488,
+       "trafficStress": 0.089
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    }
+   },
+   "spreadPct": {
+    "length": 0,
+    "time": 0,
+    "energy": 0
+   }
+  },
+  "31": {
+   "from": "Gabtoli",
+   "to": "Sayedabad",
+   "straightKm": 11.3,
+   "at": "25/12/2026, 22:27:57",
+   "routes": 2,
+   "trafficOnRoad": true,
+   "cases": {
+    "healthy": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 5.1,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 78,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0952,
+       "trafficStress": 0.113
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 5.1,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 78,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0952,
+       "trafficStress": 0.113
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 5.1,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 78,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0952,
+       "trafficStress": 0.113
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 5.1,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 78,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0952,
+       "trafficStress": 0.113
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "worn": {
+     "level": "LOW_RESERVE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 5.1,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 14,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.21,
+       "trafficStress": 0.113
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 5.1,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 14,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.21,
+       "trafficStress": 0.113
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 5.1,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 14,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.21,
+       "trafficStress": 0.113
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 5.1,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 14,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.21,
+       "trafficStress": 0.113
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "healthyAt30": {
+     "level": "LOW_RESERVE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 5.1,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 18,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1196,
+       "trafficStress": 0.113
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 5.1,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 18,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1196,
+       "trafficStress": 0.113
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 5.1,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 18,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1196,
+       "trafficStress": 0.113
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 5.1,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 18,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1196,
+       "trafficStress": 0.113
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "hot": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 5.1,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 78,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1736,
+       "trafficStress": 0.113
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 5.1,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 78,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1736,
+       "trafficStress": 0.113
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 5.1,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 78,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1736,
+       "trafficStress": 0.113
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 5.1,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 78,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1736,
+       "trafficStress": 0.113
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    }
+   },
+   "spreadPct": {
+    "length": 0.1,
+    "time": 5.5,
+    "energy": 0.4
+   }
+  },
+  "33": {
+   "from": "Shyamoli",
+   "to": "Malibagh",
+   "straightKm": 5.6,
+   "at": "25/12/2026, 22:27:58",
+   "routes": 3,
+   "trafficOnRoad": true,
+   "cases": {
+    "healthy": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 2,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 2.2,
+       "extraCurrentPct": 9.7,
+       "arrivalSocBelowBest": 0.17,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0754,
+       "trafficStress": 0.098
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 2.2,
+       "extraCurrentPct": 9.7,
+       "arrivalSocBelowBest": 0.17,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0754,
+       "trafficStress": 0.098
+      },
+      "lowestEnergy": {
+       "extraTimePct": 7.4,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0814,
+       "trafficStress": 0.158
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 2.2,
+       "extraCurrentPct": 9.7,
+       "arrivalSocBelowBest": 0.17,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0754,
+       "trafficStress": 0.098
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 1,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 1
+     }
+    },
+    "worn": {
+     "level": "LOW_RESERVE",
+     "picks": {
+      "greenmile": 2,
+      "fastest": 0,
+      "lowestEnergy": 2,
+      "withoutStress": 2
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 7.4,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 19,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1154,
+       "trafficStress": 0.158
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 2.2,
+       "extraCurrentPct": 9.8,
+       "arrivalSocBelowBest": 0.23,
+       "arrivalSoc": 19,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1134,
+       "trafficStress": 0.098
+      },
+      "lowestEnergy": {
+       "extraTimePct": 7.4,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 19,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1154,
+       "trafficStress": 0.158
+      },
+      "withoutStress": {
+       "extraTimePct": 7.4,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 19,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1154,
+       "trafficStress": 0.158
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 2,
+      "Battery x 1.5": 2,
+      "Time x 0.5": 2,
+      "Time x 1.5": 2,
+      "Energy x 0.5": 2,
+      "Energy x 1.5": 2
+     }
+    },
+    "healthyAt30": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 2,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 2.2,
+       "extraCurrentPct": 9.7,
+       "arrivalSocBelowBest": 0.17,
+       "arrivalSoc": 22,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0754,
+       "trafficStress": 0.098
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 2.2,
+       "extraCurrentPct": 9.7,
+       "arrivalSocBelowBest": 0.17,
+       "arrivalSoc": 22,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0754,
+       "trafficStress": 0.098
+      },
+      "lowestEnergy": {
+       "extraTimePct": 7.4,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 22,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0814,
+       "trafficStress": 0.158
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 2.2,
+       "extraCurrentPct": 9.7,
+       "arrivalSocBelowBest": 0.17,
+       "arrivalSoc": 22,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0754,
+       "trafficStress": 0.098
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 1,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 1
+     }
+    },
+    "hot": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 2,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 2.2,
+       "extraCurrentPct": 9.7,
+       "arrivalSocBelowBest": 0.17,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1361,
+       "trafficStress": 0.098
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 2.2,
+       "extraCurrentPct": 9.7,
+       "arrivalSocBelowBest": 0.17,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1361,
+       "trafficStress": 0.098
+      },
+      "lowestEnergy": {
+       "extraTimePct": 7.4,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1392,
+       "trafficStress": 0.158
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 2.2,
+       "extraCurrentPct": 9.7,
+       "arrivalSocBelowBest": 0.17,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1361,
+       "trafficStress": 0.098
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 1,
+      "Time x 0.5": 1,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 1
+     }
+    }
+   },
+   "spreadPct": {
+    "length": 3.2,
+    "time": 7.4,
+    "energy": 2.2
+   }
+  },
+  "35": {
+   "from": "Agargaon",
+   "to": "Kamalapur Station",
+   "straightKm": 6.9,
+   "at": "25/12/2026, 22:27:58",
+   "routes": 3,
+   "trafficOnRoad": true,
+   "cases": {
+    "healthy": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 1,
+      "lowestEnergy": 1,
+      "withoutStress": 1
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0.1,
+       "extraCurrentPct": 3.1,
+       "arrivalSocBelowBest": 0.01,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0726,
+       "trafficStress": 0.071
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 3,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0742,
+       "trafficStress": 0.082
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 3,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0742,
+       "trafficStress": 0.082
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 3,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0742,
+       "trafficStress": 0.082
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "worn": {
+     "level": "LOW_RESERVE",
+     "picks": {
+      "greenmile": 1,
+      "fastest": 1,
+      "lowestEnergy": 1,
+      "withoutStress": 1
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 3,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 19,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.114,
+       "trafficStress": 0.082
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 3,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 19,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.114,
+       "trafficStress": 0.082
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 3,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 19,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.114,
+       "trafficStress": 0.082
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 3,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 19,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.114,
+       "trafficStress": 0.082
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 1,
+      "Battery x 1.5": 1,
+      "Time x 0.5": 1,
+      "Time x 1.5": 1,
+      "Energy x 0.5": 1,
+      "Energy x 1.5": 1
+     }
+    },
+    "healthyAt30": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 1,
+      "lowestEnergy": 1,
+      "withoutStress": 1
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0.1,
+       "extraCurrentPct": 3.1,
+       "arrivalSocBelowBest": 0.01,
+       "arrivalSoc": 22,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0726,
+       "trafficStress": 0.071
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 3,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 22,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0742,
+       "trafficStress": 0.082
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 3,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 22,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0742,
+       "trafficStress": 0.082
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 3,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 22,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0742,
+       "trafficStress": 0.082
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "hot": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 1,
+      "lowestEnergy": 1,
+      "withoutStress": 1
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0.1,
+       "extraCurrentPct": 3.1,
+       "arrivalSocBelowBest": 0.01,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1346,
+       "trafficStress": 0.071
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 3,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1361,
+       "trafficStress": 0.082
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 3,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1361,
+       "trafficStress": 0.082
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 3,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1361,
+       "trafficStress": 0.082
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    }
+   },
+   "spreadPct": {
+    "length": 5.7,
+    "time": 9.2,
+    "energy": 6
+   }
+  },
+  "36": {
+   "from": "Mohammadpur Bus Stand",
+   "to": "Gulshan 2",
+   "straightKm": 6.8,
+   "at": "25/12/2026, 22:27:58",
+   "routes": 2,
+   "trafficOnRoad": true,
+   "cases": {
+    "healthy": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.9,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0664,
+       "trafficStress": 0.005
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.9,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0664,
+       "trafficStress": 0.005
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.9,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0664,
+       "trafficStress": 0.005
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.9,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0664,
+       "trafficStress": 0.005
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "worn": {
+     "level": "LOW_RESERVE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.9,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 19,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1135,
+       "trafficStress": 0.005
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.9,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 19,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1135,
+       "trafficStress": 0.005
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.9,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 19,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1135,
+       "trafficStress": 0.005
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.9,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 19,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1135,
+       "trafficStress": 0.005
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "healthyAt30": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.9,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 22,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0664,
+       "trafficStress": 0.005
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.9,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 22,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0664,
+       "trafficStress": 0.005
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.9,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 22,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0664,
+       "trafficStress": 0.005
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.9,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 22,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0664,
+       "trafficStress": 0.005
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "hot": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.9,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.132,
+       "trafficStress": 0.005
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.9,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.132,
+       "trafficStress": 0.005
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.9,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.132,
+       "trafficStress": 0.005
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.9,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.132,
+       "trafficStress": 0.005
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    }
+   },
+   "spreadPct": {
+    "length": 2.6,
+    "time": 3.6,
+    "energy": 2.7
+   }
+  },
+  "38": {
+   "from": "Mohammadpur Bus Stand",
+   "to": "Rampura Bridge",
+   "straightKm": 6.4,
+   "at": "25/12/2026, 22:27:59",
+   "routes": 3,
+   "trafficOnRoad": true,
+   "cases": {
+    "healthy": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0673,
+       "trafficStress": 0.029
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0673,
+       "trafficStress": 0.029
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0673,
+       "trafficStress": 0.029
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0673,
+       "trafficStress": 0.029
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "worn": {
+     "level": "LOW_RESERVE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.7,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 19,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1108,
+       "trafficStress": 0.029
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.7,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 19,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1108,
+       "trafficStress": 0.029
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.7,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 19,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1108,
+       "trafficStress": 0.029
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.7,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 19,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1108,
+       "trafficStress": 0.029
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "healthyAt30": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 22,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0673,
+       "trafficStress": 0.029
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 22,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0673,
+       "trafficStress": 0.029
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 22,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0673,
+       "trafficStress": 0.029
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 22,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0673,
+       "trafficStress": 0.029
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "hot": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1304,
+       "trafficStress": 0.029
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1304,
+       "trafficStress": 0.029
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1304,
+       "trafficStress": 0.029
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0.8,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1304,
+       "trafficStress": 0.029
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    }
+   },
+   "spreadPct": {
+    "length": 23.2,
+    "time": 24.3,
+    "energy": 23.3
+   }
+  },
+  "40": {
+   "from": "Dhanmondi 27",
+   "to": "Khilgaon",
+   "straightKm": 5.2,
+   "at": "25/12/2026, 22:27:59",
+   "routes": 3,
+   "trafficOnRoad": true,
+   "cases": {
+    "healthy": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 1,
+      "fastest": 0,
+      "lowestEnergy": 1,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 7.6,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 83,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0608,
+       "trafficStress": 0.052
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 7.1,
+       "extraCurrentPct": 15.2,
+       "arrivalSocBelowBest": 0.51,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0669,
+       "trafficStress": 0.057
+      },
+      "lowestEnergy": {
+       "extraTimePct": 7.6,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 83,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0608,
+       "trafficStress": 0.052
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 7.1,
+       "extraCurrentPct": 15.2,
+       "arrivalSocBelowBest": 0.51,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0669,
+       "trafficStress": 0.057
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 1,
+      "Time x 0.5": 1,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 1
+     }
+    },
+    "worn": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 1,
+      "fastest": 0,
+      "lowestEnergy": 1,
+      "withoutStress": 1
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 7.6,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 20,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0852,
+       "trafficStress": 0.052
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 7.1,
+       "extraCurrentPct": 15.2,
+       "arrivalSocBelowBest": 0.69,
+       "arrivalSoc": 20,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.0973,
+       "trafficStress": 0.057
+      },
+      "lowestEnergy": {
+       "extraTimePct": 7.6,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 20,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0852,
+       "trafficStress": 0.052
+      },
+      "withoutStress": {
+       "extraTimePct": 7.6,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 20,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0852,
+       "trafficStress": 0.052
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 1,
+      "Battery x 1.5": 1,
+      "Time x 0.5": 1,
+      "Time x 1.5": 1,
+      "Energy x 0.5": 1,
+      "Energy x 1.5": 1
+     }
+    },
+    "healthyAt30": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 1,
+      "fastest": 0,
+      "lowestEnergy": 1,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 7.6,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 23,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0608,
+       "trafficStress": 0.052
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 7.1,
+       "extraCurrentPct": 15.2,
+       "arrivalSocBelowBest": 0.51,
+       "arrivalSoc": 22,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0669,
+       "trafficStress": 0.057
+      },
+      "lowestEnergy": {
+       "extraTimePct": 7.6,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 23,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0608,
+       "trafficStress": 0.052
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 7.1,
+       "extraCurrentPct": 15.2,
+       "arrivalSocBelowBest": 0.51,
+       "arrivalSoc": 22,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0669,
+       "trafficStress": 0.057
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 1,
+      "Time x 0.5": 1,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 1
+     }
+    },
+    "hot": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 1,
+      "fastest": 0,
+      "lowestEnergy": 1,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 7.6,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 83,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1138,
+       "trafficStress": 0.052
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 7.1,
+       "extraCurrentPct": 15.2,
+       "arrivalSocBelowBest": 0.51,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1253,
+       "trafficStress": 0.057
+      },
+      "lowestEnergy": {
+       "extraTimePct": 7.6,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 83,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1138,
+       "trafficStress": 0.052
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 7.1,
+       "extraCurrentPct": 15.2,
+       "arrivalSocBelowBest": 0.51,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1253,
+       "trafficStress": 0.057
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 1,
+      "Battery x 1.5": 1,
+      "Time x 0.5": 1,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 1
+     }
+    }
+   },
+   "spreadPct": {
+    "length": 15.1,
+    "time": 13,
+    "energy": 14.1
+   }
+  },
+  "41": {
+   "from": "Science Lab",
+   "to": "Gulshan 1",
+   "straightKm": 5.8,
+   "at": "25/12/2026, 22:28:00",
+   "routes": 3,
+   "trafficOnRoad": true,
+   "cases": {
+    "healthy": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 83,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0563,
+       "trafficStress": 0.009
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 83,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0563,
+       "trafficStress": 0.009
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 83,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0563,
+       "trafficStress": 0.009
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 83,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0563,
+       "trafficStress": 0.009
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "worn": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 21,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0811,
+       "trafficStress": 0.009
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 21,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0811,
+       "trafficStress": 0.009
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 21,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0811,
+       "trafficStress": 0.009
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 21,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0811,
+       "trafficStress": 0.009
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "healthyAt30": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 23,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0563,
+       "trafficStress": 0.009
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 23,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0563,
+       "trafficStress": 0.009
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 23,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0563,
+       "trafficStress": 0.009
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 23,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0563,
+       "trafficStress": 0.009
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "hot": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 83,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1114,
+       "trafficStress": 0.009
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 83,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1114,
+       "trafficStress": 0.009
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 83,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1114,
+       "trafficStress": 0.009
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 83,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1114,
+       "trafficStress": 0.009
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    }
+   },
+   "spreadPct": {
+    "length": 25.8,
+    "time": 14,
+    "energy": 24.7
+   }
+  },
+  "43": {
+   "from": "Lalbagh Fort",
+   "to": "Farmgate",
+   "straightKm": 4.3,
+   "at": "25/12/2026, 22:28:00",
+   "routes": 3,
+   "trafficOnRoad": true,
+   "cases": {
+    "healthy": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 85,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.047,
+       "trafficStress": 0.036
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 85,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.047,
+       "trafficStress": 0.036
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 85,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.047,
+       "trafficStress": 0.036
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 85,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.047,
+       "trafficStress": 0.036
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "worn": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 24,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0654,
+       "trafficStress": 0.036
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 24,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0654,
+       "trafficStress": 0.036
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 24,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0654,
+       "trafficStress": 0.036
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 24,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0654,
+       "trafficStress": 0.036
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "healthyAt30": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 25,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.047,
+       "trafficStress": 0.036
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 25,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.047,
+       "trafficStress": 0.036
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 25,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.047,
+       "trafficStress": 0.036
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 25,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.047,
+       "trafficStress": 0.036
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "hot": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 85,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0886,
+       "trafficStress": 0.036
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 85,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0886,
+       "trafficStress": 0.036
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 85,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0886,
+       "trafficStress": 0.036
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 85,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0886,
+       "trafficStress": 0.036
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    }
+   },
+   "spreadPct": {
+    "length": 2.3,
+    "time": 11.9,
+    "energy": 21.2
+   }
+  },
+  "45": {
+   "from": "Sadarghat",
+   "to": "Gulshan 1",
+   "straightKm": 8,
+   "at": "25/12/2026, 22:28:01",
+   "routes": 3,
+   "trafficOnRoad": true,
+   "cases": {
+    "healthy": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 2,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 7.1,
+       "extraCurrentPct": 21.8,
+       "arrivalSocBelowBest": 0.66,
+       "arrivalSoc": 80,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0735,
+       "trafficStress": 0.021
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 7.1,
+       "extraCurrentPct": 21.8,
+       "arrivalSocBelowBest": 0.66,
+       "arrivalSoc": 80,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0735,
+       "trafficStress": 0.021
+      },
+      "lowestEnergy": {
+       "extraTimePct": 13.6,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 81,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.074,
+       "trafficStress": 0.075
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 7.1,
+       "extraCurrentPct": 21.8,
+       "arrivalSocBelowBest": 0.66,
+       "arrivalSoc": 80,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0735,
+       "trafficStress": 0.021
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 2,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "worn": {
+     "level": "LOW_RESERVE",
+     "picks": {
+      "greenmile": 2,
+      "fastest": 0,
+      "lowestEnergy": 2,
+      "withoutStress": 2
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 13.6,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 18,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1345,
+       "trafficStress": 0.075
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 7.1,
+       "extraCurrentPct": 21.7,
+       "arrivalSocBelowBest": 0.9,
+       "arrivalSoc": 17,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1483,
+       "trafficStress": 0.021
+      },
+      "lowestEnergy": {
+       "extraTimePct": 13.6,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 18,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1345,
+       "trafficStress": 0.075
+      },
+      "withoutStress": {
+       "extraTimePct": 13.6,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 18,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1345,
+       "trafficStress": 0.075
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 2,
+      "Battery x 1.5": 2,
+      "Time x 0.5": 2,
+      "Time x 1.5": 2,
+      "Energy x 0.5": 2,
+      "Energy x 1.5": 2
+     }
+    },
+    "healthyAt30": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 2,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 7.1,
+       "extraCurrentPct": 21.8,
+       "arrivalSocBelowBest": 0.66,
+       "arrivalSoc": 20,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0735,
+       "trafficStress": 0.021
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 7.1,
+       "extraCurrentPct": 21.8,
+       "arrivalSocBelowBest": 0.66,
+       "arrivalSoc": 20,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0735,
+       "trafficStress": 0.021
+      },
+      "lowestEnergy": {
+       "extraTimePct": 13.6,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 21,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.074,
+       "trafficStress": 0.075
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 7.1,
+       "extraCurrentPct": 21.8,
+       "arrivalSocBelowBest": 0.66,
+       "arrivalSoc": 20,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0735,
+       "trafficStress": 0.021
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 2,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "hot": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 2,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 7.1,
+       "extraCurrentPct": 21.8,
+       "arrivalSocBelowBest": 0.66,
+       "arrivalSoc": 80,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1437,
+       "trafficStress": 0.021
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 7.1,
+       "extraCurrentPct": 21.8,
+       "arrivalSocBelowBest": 0.66,
+       "arrivalSoc": 80,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1437,
+       "trafficStress": 0.021
+      },
+      "lowestEnergy": {
+       "extraTimePct": 13.6,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 81,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1367,
+       "trafficStress": 0.075
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 7.1,
+       "extraCurrentPct": 21.8,
+       "arrivalSocBelowBest": 0.66,
+       "arrivalSoc": 80,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1437,
+       "trafficStress": 0.021
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 2,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    }
+   },
+   "spreadPct": {
+    "length": 11.2,
+    "time": 13.6,
+    "energy": 9.2
+   }
+  },
+  "46": {
+   "from": "Jatrabari",
+   "to": "Farmgate",
+   "straightKm": 7,
+   "at": "25/12/2026, 22:28:01",
+   "routes": 3,
+   "trafficOnRoad": true,
+   "cases": {
+    "healthy": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 1,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 5,
+       "extraCurrentPct": 13.9,
+       "arrivalSocBelowBest": 0.55,
+       "arrivalSoc": 79,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0908,
+       "trafficStress": 0.103
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 5,
+       "extraCurrentPct": 13.9,
+       "arrivalSocBelowBest": 0.55,
+       "arrivalSoc": 79,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0908,
+       "trafficStress": 0.103
+      },
+      "lowestEnergy": {
+       "extraTimePct": 8.3,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 79,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1207,
+       "trafficStress": 0.337
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 5,
+       "extraCurrentPct": 13.9,
+       "arrivalSocBelowBest": 0.55,
+       "arrivalSoc": 79,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0908,
+       "trafficStress": 0.103
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "worn": {
+     "level": "LOW_RESERVE",
+     "picks": {
+      "greenmile": 1,
+      "fastest": 0,
+      "lowestEnergy": 1,
+      "withoutStress": 1
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 8.3,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 15,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.2138,
+       "trafficStress": 0.337
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 5,
+       "extraCurrentPct": 13.8,
+       "arrivalSocBelowBest": 0.74,
+       "arrivalSoc": 14,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1955,
+       "trafficStress": 0.103
+      },
+      "lowestEnergy": {
+       "extraTimePct": 8.3,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 15,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.2138,
+       "trafficStress": 0.337
+      },
+      "withoutStress": {
+       "extraTimePct": 8.3,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 15,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.2138,
+       "trafficStress": 0.337
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 1,
+      "Battery x 1.5": 1,
+      "Time x 0.5": 1,
+      "Time x 1.5": 1,
+      "Energy x 0.5": 1,
+      "Energy x 1.5": 1
+     }
+    },
+    "healthyAt30": {
+     "level": "LOW_RESERVE",
+     "picks": {
+      "greenmile": 1,
+      "fastest": 0,
+      "lowestEnergy": 1,
+      "withoutStress": 1
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 8.3,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 19,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1318,
+       "trafficStress": 0.337
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 5,
+       "extraCurrentPct": 13.9,
+       "arrivalSocBelowBest": 0.55,
+       "arrivalSoc": 19,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1087,
+       "trafficStress": 0.103
+      },
+      "lowestEnergy": {
+       "extraTimePct": 8.3,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 19,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1318,
+       "trafficStress": 0.337
+      },
+      "withoutStress": {
+       "extraTimePct": 8.3,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 19,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1318,
+       "trafficStress": 0.337
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 1,
+      "Battery x 1.5": 1,
+      "Time x 0.5": 1,
+      "Time x 1.5": 1,
+      "Energy x 0.5": 1,
+      "Energy x 1.5": 1
+     }
+    },
+    "hot": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 1,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 5,
+       "extraCurrentPct": 13.9,
+       "arrivalSocBelowBest": 0.55,
+       "arrivalSoc": 79,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1662,
+       "trafficStress": 0.103
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 5,
+       "extraCurrentPct": 13.9,
+       "arrivalSocBelowBest": 0.55,
+       "arrivalSoc": 79,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1662,
+       "trafficStress": 0.103
+      },
+      "lowestEnergy": {
+       "extraTimePct": 8.3,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 79,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1908,
+       "trafficStress": 0.337
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 5,
+       "extraCurrentPct": 13.9,
+       "arrivalSocBelowBest": 0.55,
+       "arrivalSoc": 79,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1662,
+       "trafficStress": 0.103
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    }
+   },
+   "spreadPct": {
+    "length": 7,
+    "time": 12.7,
+    "energy": 6.7
+   }
+  },
+  "48": {
+   "from": "Jatrabari",
+   "to": "Mirpur 10",
+   "straightKm": 12.7,
+   "at": "25/12/2026, 22:28:02",
+   "routes": 3,
+   "trafficOnRoad": true,
+   "cases": {
+    "healthy": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 1,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 2.8,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 72,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1413,
+       "trafficStress": 0.251
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 24.8,
+       "extraCurrentPct": 28.3,
+       "arrivalSocBelowBest": 4.35,
+       "arrivalSoc": 68,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.133,
+       "trafficStress": 0.02
+      },
+      "lowestEnergy": {
+       "extraTimePct": 2.8,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 72,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1413,
+       "trafficStress": 0.251
+      },
+      "withoutStress": {
+       "extraTimePct": 2.8,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 72,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1413,
+       "trafficStress": 0.251
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "worn": {
+     "level": "LOW_RESERVE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 1,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 2.8,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 6,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.3639,
+       "trafficStress": 0.251
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 24.8,
+       "extraCurrentPct": 28.3,
+       "arrivalSocBelowBest": 5.9,
+       "arrivalSoc": 0,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.4423,
+       "trafficStress": 0.02
+      },
+      "lowestEnergy": {
+       "extraTimePct": 2.8,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 6,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.3639,
+       "trafficStress": 0.251
+      },
+      "withoutStress": {
+       "extraTimePct": 2.8,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 6,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.3639,
+       "trafficStress": 0.251
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "healthyAt30": {
+     "level": "LOW_RESERVE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 1,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 2.8,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 12,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.2353,
+       "trafficStress": 0.251
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 24.8,
+       "extraCurrentPct": 28.3,
+       "arrivalSocBelowBest": 4.35,
+       "arrivalSoc": 8,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.2814,
+       "trafficStress": 0.02
+      },
+      "lowestEnergy": {
+       "extraTimePct": 2.8,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 12,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.2353,
+       "trafficStress": 0.251
+      },
+      "withoutStress": {
+       "extraTimePct": 2.8,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 12,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.2353,
+       "trafficStress": 0.251
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "hot": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 1,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 2.8,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 72,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.2448,
+       "trafficStress": 0.251
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 24.8,
+       "extraCurrentPct": 28.3,
+       "arrivalSocBelowBest": 4.35,
+       "arrivalSoc": 68,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.2631,
+       "trafficStress": 0.02
+      },
+      "lowestEnergy": {
+       "extraTimePct": 2.8,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 72,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.2448,
+       "trafficStress": 0.251
+      },
+      "withoutStress": {
+       "extraTimePct": 2.8,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 0,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 72,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.2448,
+       "trafficStress": 0.251
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    }
+   },
+   "spreadPct": {
+    "length": 55.3,
+    "time": 13.5,
+    "energy": 24.8
+   }
+  },
+  "50": {
+   "from": "Gulistan",
+   "to": "Mohakhali Bus Terminal",
+   "straightKm": 5.5,
+   "at": "25/12/2026, 22:28:02",
+   "routes": 3,
+   "trafficOnRoad": true,
+   "cases": {
+    "healthy": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 8.9,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0777,
+       "trafficStress": 0.137
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 8.9,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0777,
+       "trafficStress": 0.137
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 8.9,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0777,
+       "trafficStress": 0.137
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 8.9,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0777,
+       "trafficStress": 0.137
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "worn": {
+     "level": "LOW_RESERVE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 8.9,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 20,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1069,
+       "trafficStress": 0.137
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 8.9,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 20,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1069,
+       "trafficStress": 0.137
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 8.9,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 20,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1069,
+       "trafficStress": 0.137
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 8.9,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 20,
+       "keepsReserve": false,
+       "feasible": true,
+       "stress": 0.1069,
+       "trafficStress": 0.137
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "healthyAt30": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 8.9,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 22,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0777,
+       "trafficStress": 0.137
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 8.9,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 22,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0777,
+       "trafficStress": 0.137
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 8.9,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 22,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0777,
+       "trafficStress": 0.137
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 8.9,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 22,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.0777,
+       "trafficStress": 0.137
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    },
+    "hot": {
+     "level": "BATTERY_SAFE",
+     "picks": {
+      "greenmile": 0,
+      "fastest": 0,
+      "lowestEnergy": 0,
+      "withoutStress": 0
+     },
+     "options": {
+      "greenmile": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 8.9,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1349,
+       "trafficStress": 0.137
+      },
+      "fastest": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 8.9,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1349,
+       "trafficStress": 0.137
+      },
+      "lowestEnergy": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 8.9,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1349,
+       "trafficStress": 0.137
+      },
+      "withoutStress": {
+       "extraTimePct": 0,
+       "extraEnergyPct": 0,
+       "extraCurrentPct": 8.9,
+       "arrivalSocBelowBest": 0,
+       "arrivalSoc": 82,
+       "keepsReserve": true,
+       "feasible": true,
+       "stress": 0.1349,
+       "trafficStress": 0.137
+      }
+     },
+     "otherWeights": {
+      "Battery x 0.5": 0,
+      "Battery x 1.5": 0,
+      "Time x 0.5": 0,
+      "Time x 1.5": 0,
+      "Energy x 0.5": 0,
+      "Energy x 1.5": 0
+     }
+    }
+   },
+   "spreadPct": {
+    "length": 11.9,
+    "time": 23,
+    "energy": 12.9
+   }
+  }
+ },
+ "finishedInDhaka": "25/12/2026, 22:28:02"
+}

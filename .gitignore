@@ -4,5 +4,7 @@ node_modules
 
 .vercel
 
-# Local output of scripts/dhakaTrips.js
-/results/
+# Output of scripts/dhakaTrips.js: only the two runs of the report (Table 5.13) are kept
+/results/*
+!/results/dhaka-trips-evening.json
+!/results/dhaka-trips-night.json
